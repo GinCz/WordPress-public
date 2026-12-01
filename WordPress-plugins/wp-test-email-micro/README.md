@@ -1,5 +1,8 @@
 # WP Test Email Micro (VladiMIR+AI)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-test-email-micro.zip)
+
+
 **Version:** 2026-09__1.37
 **License:** GPL-2.0-or-later
 
@@ -32,3 +35,6 @@ The plugin has its own update checker and release package. It does not depend on
 4. After verification, deactivate and remove the old `wp-test-email` plugin.
 
 For server deployment, use WP-CLI as the website owner and verify both the plugin status and a real received message.
+
+---
+**Tags:** `#wordpress` `#wp-test-email-micro` `#micro-plugin` `#performance` `#vladimir-ai`

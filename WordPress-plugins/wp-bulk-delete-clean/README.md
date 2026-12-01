@@ -1,5 +1,8 @@
 # WP Bulk Delete Clean (VladiMIR+AI✅)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-bulk-delete-clean.zip)
+
+
 Fast, lightweight, ad-free bulk deletion plugin for WordPress and WooCommerce with real-time AJAX batch processing, zero memory limits, and zero server timeouts.
 
 ## ✨ Features
@@ -39,3 +42,6 @@ Fast, lightweight, ad-free bulk deletion plugin for WordPress and WooCommerce wi
 
 **VladiMIR ([GinCz](https://github.com/GinCz)) + AI**  
 Part of the [VladiMIR+AI WordPress Plugin Suite](https://github.com/GinCz/Linux_Server_Public/tree/main/WordPress/Plugins).
+
+---
+**Tags:** `#wordpress` `#wp-bulk-delete-clean` `#micro-plugin` `#performance` `#vladimir-ai`

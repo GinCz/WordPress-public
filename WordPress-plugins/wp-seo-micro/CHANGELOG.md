@@ -7,7 +7,7 @@ Monotonically increasing version: each update must strictly increment the build 
 ## 2026-11__1.39 — 2026-11-21
 
 - **Privacy & Authorship Safeguard in Schema.org:**
-  - Guaranteed that any listing with `author_id <= 1` is strictly emitted with author `'Пользователь'`, completely protecting site administrator personal identity from being erroneously linked to general or guest listings in search engine schema.
+  - Guaranteed that any listing with `author_id <= 1` is strictly emitted with author `'User'`, completely protecting site administrator personal identity from being erroneously linked to general or guest listings in search engine schema.
 
 ---
 ## 2026-11__1.38 — 2026-11-21
@@ -68,7 +68,7 @@ Monotonically increasing version: each update must strictly increment the build 
 
 - **Merchant Listings (Google Search Console Structured Data) & Universal Catalog Meta Engine:**
   - **100% Google Merchant Listings Compliance:**
-    - Resolved critical missing `description`, `offers`, and `image` errors in Google Search Console structured data report ("Данные о товарах продавца: структурированные данные").
+    - Resolved critical missing `description`, `offers`, and `image` errors in Google Search Console structured data report ("Merchant listings: structured data").
     - Added dynamic multi-currency detector `vladimir_seo_detect_country_currency()` across all 11 country boards (`EUR` for DE, FR, ESP, IT, GR; `PLN` for PL; `CZK` for CZ; `HUF` for HU; `MDL` for MD; `UAH` for UA; `ILS` for IL). Eliminated hardcoded CZK on non-Czech domains.
     - Guaranteed valid `offers` schema for every classified ad with real or "0.00" price, valid ISO-4217 `priceCurrency`, `priceValidUntil`, `availability` (`InStock`), and `seller` Person/Organization details.
     - Image resolver `vladimir_seo_get_post_image()` checks featured thumbnail, gallery `_vb_images`, legacy thumbnail IDs, and site icon/logo fallbacks — Schema `image` is never empty.
@@ -83,41 +83,41 @@ Monotonically increasing version: each update must strictly increment the build 
 ## 2026-11__1.32 — 2026-11-19
 
 - **Network-wide Classified & Directory SEO Engine:**
-  - Добавлена нативная поддержка кастомного типа записей доски объявлений `vb_listing` (объявления и карточки компаний) и таксономий `vb_category` (рубрики) и `vb_location` (регионы/города) в XML Карту Сайта (`/sitemap.xml`, `/sitemaps.xml`).
-  - Интеллектуальная фильтрация страниц: из sitemap автоматически исключены служебные и технические страницы (`dashboard`, `my-ads`, `kabinet`, `sign-in`, `login`, `registration`, `checkout`, `add-listing`).
-  - Устранено дублирование тега канонического адреса: отключен дефолтный хук ядра `rel_canonical`, теперь формируется ровно один валидный `<link rel="canonical">`.
-  - Полноценная поддержка микроразметки Schema.org (JSON-LD): автоматическая генерация сущностей `WebSite` с `SearchAction` и `Organization` для главной, `LocalBusiness` для карточек фирм каталога и `Product` / `Offer` для товарных объявлений.
-  - Мета-теги `Description`, `Canonical` и `Robots` теперь полноценно генерируются для всех рубрик и фильтров доски `vb_category` и `vb_location`.
+  - Added native XML Sitemap (`/sitemap.xml`, `/sitemaps.xml`) support for custom post type `vb_listing` (ads and company profiles) and taxonomies `vb_category` (categories) and `vb_location` (regions/cities).
+  - Smart page filtering: automatically excludes utility and account pages (`dashboard`, `my-ads`, `kabinet`, `sign-in`, `login`, `registration`, `checkout`, `add-listing`) from the sitemap.
+  - Eliminated duplicate canonical tags: disabled WordPress core `rel_canonical` hook so exactly one valid `<link rel="canonical">` is emitted.
+  - Full Schema.org (JSON-LD) support: automatic generation of `WebSite` with `SearchAction` and `Organization` on the homepage, `LocalBusiness` for company directory listings, and `Product` / `Offer` for product ads.
+  - `Description`, `Canonical`, and `Robots` meta tags are now generated for all `vb_category` and `vb_location` archive pages.
 
 ---
 ## 2026-09__1.24 — 2026-09-20
 
-- **Окончательное устранение аварии с HTTP 500.** Общие модули (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) больше не дублируются в каждом плагине — они поставляются только внутри `404-410-301`, остальные плагины подключают их, если файл есть, и прекрасно работают без него.
-- Почему так: копии разных выпусков, лежащие рядом, вызывали повторное объявление функций и роняли весь сайт. Правка кода не помогала — PHP-FPM отдавал старый байткод из OPcache, и спасало только физическое удаление лишних файлов. Одна копия — проблема исчезает в принципе.
-- Скрипт развёртывания `WordPress/deploy/wp_deploy_vladimir_plugins.sh` теперь сам удаляет оставшиеся копии со старых установок.
+- **Final HTTP 500 Crash Resolution.** Shared modules (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) are no longer duplicated across every plugin — they are bundled in `404-410-301`, while other plugins load them when present and operate cleanly without them.
+- Root cause: side-by-side copies from different releases triggered function redeclaration errors and crashed sites, compounded by stale PHP-FPM OPcache bytecode. Keeping a single canonical copy eliminates the issue at its root.
+- Deployment script `WordPress/deploy/wp_deploy_vladimir_plugins.sh` now automatically removes leftover duplicate copies from older installations.
 
 ---
 
 ## 2026-09__1.23 — 2026-09-20
 
-- **Исправлена фатальная ошибка, из-за которой сайты отдавали HTTP 500.** Общие модули (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) лежат копией в папке каждого плагина. Когда на сайте оказывались копии разных выпусков, защиты по константе не хватало — PHP получал повторное объявление функции (`Cannot redeclare vladimir_ai_update_manifest()`) и сайт падал целиком.
-- Теперь оба модуля проверяют не только константу, но и наличие самой функции. Несколько копий рядом больше не опасны, даже если они из разных версий или отдаются из устаревшего кэша PHP (OPcache).
+- **Fixed fatal HTTP 500 error.** Shared modules (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) previously existed as copies in each plugin folder. When mismatched release copies coexisted on a site, constant guards alone were insufficient — PHP threw `Cannot redeclare vladimir_ai_update_manifest()`.
+- Both modules now guard not only by constant, but also via `function_exists()` checks, preventing collisions even across mixed versions or stale PHP OPcache.
 
 ---
 
 ## 2026-09__1.22 — 2026-09-20
 
-- Синхронизация с релизом пакета: общий клиент обновлений и модуль переводов обновлены до этой версии.
-- Из пакета удалён плагин `wc-admin-default-sort-date` — он объединён с `wp-simple-post-order`, где сортировка списков в админке стала настраиваемой и по умолчанию не трогает товары.
+- Suite release synchronization: shared update client and i18n translation module updated to this version.
+- Removed `wc-admin-default-sort-date` from the suite — merged into `wp-simple-post-order`, where admin list sorting is configurable and leaves WooCommerce products untouched by default.
 
 ---
 
 ## 2026-09__1.21 — 2026-09-20
 
-- **Окончательный адрес плагинов.** Пакет живёт в публичном репозитории `GinCz/Linux_Server_Public`, путь `WordPress/Plugins/<плагин>`. Все ссылки внутри плагина (`Plugin URI`, кнопка «Документация», подвал страницы настроек) переписаны на это место; промежуточные адреса `Secret_Privat` и `WordPress-Plugins` больше не используются.
-- **Автообновление без токенов.** Репозиторий публичный: клиент обновлений берёт манифест обычным запросом к `raw.githubusercontent.com`, ZIP скачивается как публичный релиз. В `wp-config.php` ничего прописывать не нужно.
-- **Безопасность автообновления.** Ссылка на архив из манифеста теперь проверяется по строгому списку: устанавливается только HTTPS-релиз из `github.com/GinCz/Linux_Server_Public`. Подменённый манифест не сможет указать сайту на чужой архив.
-- Добавлен `index.php` («Silence is golden») в папку плагина — защита от листинга каталога на серверах с включённым индексом.
+- **Canonical Plugin Repository Location.** All plugin URIs, documentation links, and settings footers were standardized to the public GitHub repository. Legacy intermediate paths are no longer used.
+- **Tokenless Auto-Updates.** Because the repository is public, the update client fetches the manifest via standard HTTPS from `raw.githubusercontent.com` and downloads ZIP releases without requiring tokens in `wp-config.php`.
+- **Auto-Update Security.** Package URLs in the manifest are strictly validated against an HTTPS allow-list so a tampered manifest cannot redirect updates to untrusted origins.
+- Added `index.php` ("Silence is golden") to the plugin directory to prevent directory listing.
 
 ---
 
@@ -126,7 +126,7 @@ Monotonically increasing version: each update must strictly increment the build 
 
 - Added 8-language localization for plugin descriptions: EN, RU, CS, DE, IT, ES, FR, PL.
 - Unified localization in ladimir-ai-i18n.php using the ll_plugins hook and fallback to English.
-- Integrated branding tag (VladiMIR+AIâś…) across all language descriptions.
+- Integrated branding tag (VladiMIR+AI✅) across all language descriptions.
 
 ---
 
@@ -135,7 +135,7 @@ Monotonically increasing version: each update must strictly increment the build 
 ### Suite Standardization Release
 
 - Adopted standard versioning schema YYYY-MM__<generation>.<build> across all suite modules.
-- Standardized branding tag (VladiMIR+AIâś…) in Plugin Name.
+- Standardized branding tag (VladiMIR+AI✅) in Plugin Name.
 - Unified update mechanism with GitHub API updater: Update URI: https://vladimir-ai.updates/wp-seo-micro + ladimir-ai-updater.php.
 - Standardized metadata requirements: Requires at least: 6.0 and Requires PHP: 7.4.
 - Reorganized codebase into clean modular architecture.

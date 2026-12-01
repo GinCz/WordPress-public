@@ -1,5 +1,8 @@
 # Translit Cyr & Czech to Lat SEO (VladiMIR+AI)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/translit-cyr-lat.zip)
+
+
 **Version:** 2026.09.04  
 **Author:** VladiMIR (GinCz) + AI  
 **License:** GPL-2.0-or-later  
@@ -24,3 +27,6 @@ Converts Russian, Ukrainian, and Czech/Slovak letters (č, š, ž, ř, ď, ť, �
 ### 🚀 Installation
 1. Copy the `translit-cyr-lat` directory to `wp-content/plugins/`.
 2. Activate the plugin in **Plugins**.
+
+---
+**Tags:** `#wordpress` `#translit-cyr-lat` `#micro-plugin` `#performance` `#vladimir-ai`

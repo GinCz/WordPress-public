@@ -2,7 +2,7 @@
 
 ## [2026-11__1.04] - 2026-11-23
 ### Default Dimensions & Deep Ocean Preset
-- **Deep Ocean as Default**: Switched default authorization page canvas to the atmospheric «Deep Ocean» (Глубокий океан) gradient preset featuring midnight sapphire and neon cyan tones.
+- **Deep Ocean as Default**: Switched default authorization page canvas to the atmospheric «Deep Ocean» (Deep Ocean) gradient preset featuring midnight sapphire and neon cyan tones.
 - **Enlarged Logo Default Boundaries**: Increased default max width to `400px` (was 260px) and max height to `150px` (was 65px), providing generous HD room for horizontal emblems and prominent brand marks.
 - **Sanitization & Settings Form Sync**: Synchronized input fallback clamps and helper notes across admin settings.
 
@@ -23,15 +23,15 @@
   - Card styles: Frosted Glass Light, Dark Obsidian Frost, and Solid White.
   - Dynamic Accent Color Picker for buttons, focus rings, and glowing highlights.
 - **Admin Settings Hub**:
-  - Clean, modern administration interface under `Settings -> Брендинг входа` (`options-general.php?page=wp-login-branding`).
-  - Integrated "Предпросмотр входа" quick-access button.
+  - Clean, modern administration interface under `Settings -> Login Branding` (`options-general.php?page=wp-login-branding`).
+  - Integrated "Login Preview" quick-access button.
   - Multi-language descriptions across 8 languages in `vladimir-ai-i18n.php`.
 
 ## [2026-11__1.02] - 2026-11-23
 ### Dynamic Header Brand Title & Subtitle + Background Auto-Update Engine
 - **Two Clean Single Lines under Flag**:
-  - Line 1: Site Title (`get_bloginfo('name')`, e.g. "ДоСкА объявлений в Германии") formatted in bold white 15px with ellipsis overflow, strictly fitting in a single line.
-  - Line 2: Administration Subtitle («Вход в администрирование сайта») formatted in soft violet 12.5px, single line.
+  - Line 1: Site Title (`get_bloginfo('name')`, e.g. "Classifieds Board in Germany") formatted in bold white 15px with ellipsis overflow, strictly fitting in a single line.
+  - Line 2: Administration Subtitle ("Site Administration Login") formatted in soft violet 12.5px, single line.
   - Preserved ultra-compact vertical footprint (<35px) preventing viewport scrolling.
 - **Built-in Turnkey Auto-Update Engine**:
   - Integrated `auto_update_plugin` filter into `VB_Login_Branding` and shared `vladimir-ai-updater.php`.
@@ -41,14 +41,14 @@
 ### UI Polish & Compact Viewport
 - **Compact Vertical Dimensions**: Reduced padding, input sizes, and margins so the entire login card comfortably fits on screen without vertical scrolling or cropping the header flag.
 - **Removed Redundant Badge**: Eliminated subtitle pill under the logo with "DE" text to keep visual focus strictly on site identity.
-- **Suppressed Logout Notice**: Cleaned away the bulky white "Вы вышли из системы" notice for a seamless card presentation.
-- **Single-Line Footer Navigation**: Combined `Регистрация • Забыли пароль? • ← На главную` into a single horizontal glass row.
+- **Suppressed Logout Notice**: Cleaned away the bulky white "You are now logged out" notice for a seamless card presentation.
+- **Single-Line Footer Navigation**: Combined `Register • Lost your password? • ← Back to site` into a single horizontal glass row.
 
 ## [2026-11__1.00] - 2026-11-22
 ### Initial Release
 - **Dynamic Site Branding & Country Awareness**:
   - Automatically fetches site logo or waving national flag from theme mods / attachments.
-  - Detects portal country from domain name (`doska-de.ru` -> `🇩🇪 Германия`, `doska.cz` -> `🇨🇿 Чехия`, etc.).
+  - Detects portal country from domain name (`doska-de.ru` -> `🇩🇪 Germany`, `doska.cz` -> `🇨🇿 Czech Republic`, etc.).
   - Replaces default WordPress logo and links logo to portal homepage with site name title.
 - **Modern Glassmorphism UI**:
   - Deep atmospheric ambient glow canvas with subtle CSS animation.

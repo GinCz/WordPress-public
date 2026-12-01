@@ -1,5 +1,8 @@
 # WP WooCommerce Auto SKU-5 Digits (VladiMIR+AI)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-auto-sku.zip)
+
+
 **Version:** 2026.09.11
 **Requires:** WooCommerce
 **License:** GPL-2.0-or-later
@@ -24,3 +27,6 @@ The plugin creates no database tables, cron jobs, settings, remote requests, or 
 2. Copy the `wp-auto-sku` directory to `wp-content/plugins/`.
 3. Activate **WP WooCommerce Auto SKU-5 Digits**.
 4. Create a test product and confirm that it receives a five-digit SKU.
+
+---
+**Tags:** `#wordpress` `#wp-auto-sku` `#micro-plugin` `#performance` `#vladimir-ai`

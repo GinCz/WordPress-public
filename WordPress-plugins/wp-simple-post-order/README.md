@@ -1,5 +1,8 @@
 # wp-simple-post-order
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-simple-post-order.zip)
+
+
 Drag-and-drop post ordering for WordPress using native HTML5 DnD. Supports posts, pages, and WooCommerce products.
 
 ## Installation
@@ -22,3 +25,6 @@ Part of the [VladiMIR+AI WordPress Plugin Suite](https://github.com/GinCz) — u
 ## License
 
 GPL-2.0
+
+---
+**Tags:** `#wordpress` `#wp-simple-post-order` `#micro-plugin` `#performance` `#vladimir-ai`

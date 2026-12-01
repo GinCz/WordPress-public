@@ -1,5 +1,8 @@
 # Smart Image Resizer 1600px 95% (VladiMIR+AI)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/image-resizer.zip)
+
+
 **Version:** 2026.09.04  
 **Author:** VladiMIR (GinCz) + AI  
 **License:** GPL-2.0-or-later  
@@ -24,3 +27,6 @@ Intercepts image uploads and scales large camera images down to 1600px using Wor
 ### 🚀 Installation
 1. Copy the `image-resizer` directory to `wp-content/plugins/`.
 2. Activate the plugin in **Plugins**.
+
+---
+**Tags:** `#wordpress` `#image-resizer` `#micro-plugin` `#performance` `#vladimir-ai`

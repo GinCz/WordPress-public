@@ -1,5 +1,8 @@
 # WP Online Active Users (VladiMIR+AI)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-online-counter.zip)
+
+
 **Version:** 2026.09.12  
 **Author:** VladiMIR (GinCz) + AI  
 **License:** GPL-2.0-or-later  
@@ -31,3 +34,6 @@ Provides a clean, ultra-lightweight online activity monitor directly in the Word
 ### Option B: Manual Directory Copy
 1. Copy the `wp-online-counter` folder into `wp-content/plugins/`.
 2. Navigate to **Plugins** in WordPress Admin and click **Activate**.
+
+---
+**Tags:** `#wordpress` `#wp-online-counter` `#micro-plugin` `#performance` `#vladimir-ai`

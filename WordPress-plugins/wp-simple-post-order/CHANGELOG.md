@@ -7,47 +7,47 @@ Monotonically increasing version: each update must strictly increment the build 
 
 ## 2026-09__1.38 — 2026-09-25
 
-- **Устранена ошибка 404 на страницах категорий (`/cat/...`, `/category/...`).** При обновлении или активации плагина теперь автоматически вызывается `flush_rewrite_rules(false)`, предотвращающий рассинхронизацию карты ЧПУ WordPress.
-- **Защита `terms_clauses` от перезаписи системных запросов.** Фильтр сортировки рубрик больше не затрагивает внутренние запросы ядра (поиск по slug, name, include, подсчёт количества полей и родительские связи `id=>parent`), исключая поломку разрешения URL таксономий.
-- Добавлено `register_activation_hook` и `register_deactivation_hook` для сброса правил ЧПУ.
+- **Fixed 404 errors on category pages (`/cat/...`, `/category/...`).** On plugin activation or update, `flush_rewrite_rules(false)` is now triggered automatically to prevent permalink rewrite desynchronization.
+- **Protected `terms_clauses` from altering core system queries.** The taxonomy sorting filter now skips internal core queries (lookup by slug, name, include, field counts, and `id=>parent` hierarchies), preventing taxonomy URL resolution failures.
+- Added `register_activation_hook` and `register_deactivation_hook` to flush rewrite rules cleanly.
 
-- **Исправлена синтаксическая ошибка, из-за которой падали сайты.** В версии 1.22 при добавлении блока настроек сортировки в файл попали битые строки вида `   = '...';` — без имени переменной. PHP не мог разобрать файл (`Parse error: syntax error, unexpected token "="`), и любой сайт с активным плагином отдавал HTTP 500. Строки удалены, все файлы пакета проверены через `php -l`.
-- Причина появления: правка вставлялась скриптом, который съел имена переменных, а проверить PHP-синтаксис было нечем — на рабочей машине нет PHP. Теперь проверка выполняется на сервере перед выпуском.
+- **Fixed fatal syntax error that crashed sites.** In v1.22, malformed assignment lines without variable names caused PHP `Parse error: syntax error, unexpected token "="` (HTTP 500). Removed broken lines and verified all PHP files with `php -l`.
+- Root cause: automated script edit stripped variable names without server-side lint verification. Syntax linting on the server is now mandatory prior to release.
 
 ---
 
 ## 2026-09__1.24 — 2026-09-20
 
-- **Окончательное устранение аварии с HTTP 500.** Общие модули (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) больше не дублируются в каждом плагине — они поставляются только внутри `404-410-301`, остальные плагины подключают их, если файл есть, и прекрасно работают без него.
-- Почему так: копии разных выпусков, лежащие рядом, вызывали повторное объявление функций и роняли весь сайт. Правка кода не помогала — PHP-FPM отдавал старый байткод из OPcache, и спасало только физическое удаление лишних файлов. Одна копия — проблема исчезает в принципе.
-- Скрипт развёртывания `WordPress/deploy/wp_deploy_vladimir_plugins.sh` теперь сам удаляет оставшиеся копии со старых установок.
+- **Final HTTP 500 Crash Resolution.** Shared modules (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) are no longer duplicated across every plugin — they are bundled in `404-410-301`, while other plugins load them when present and operate cleanly without them.
+- Root cause: side-by-side copies from different releases triggered function redeclaration errors and crashed sites, compounded by stale PHP-FPM OPcache bytecode. Keeping a single canonical copy eliminates the issue at its root.
+- Deployment script `WordPress/deploy/wp_deploy_vladimir_plugins.sh` now automatically removes leftover duplicate copies from older installations.
 
 ---
 
 ## 2026-09__1.23 — 2026-09-20
 
-- **Исправлена фатальная ошибка, из-за которой сайты отдавали HTTP 500.** Общие модули (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) лежат копией в папке каждого плагина. Когда на сайте оказывались копии разных выпусков, защиты по константе не хватало — PHP получал повторное объявление функции (`Cannot redeclare vladimir_ai_update_manifest()`) и сайт падал целиком.
-- Теперь оба модуля проверяют не только константу, но и наличие самой функции. Несколько копий рядом больше не опасны, даже если они из разных версий или отдаются из устаревшего кэша PHP (OPcache).
+- **Fixed fatal HTTP 500 error.** Shared modules (`vladimir-ai-updater.php`, `vladimir-ai-i18n.php`) previously existed as copies in each plugin folder. When mismatched release copies coexisted on a site, constant guards alone were insufficient — PHP threw `Cannot redeclare vladimir_ai_update_manifest()`.
+- Both modules now guard not only by constant, but also via `function_exists()` checks, preventing collisions even across mixed versions or stale PHP OPcache.
 
 ---
 
 ## 2026-09__1.22 — 2026-09-20
 
-- **Плагин `wc-admin-default-sort-date` объединён с этим.** Отдельный плагин удалён из пакета, его задача стала строкой «Товары» в новом блоке настроек «Сортировка списков в админке».
-- **Исправлен старый косяк с товарами.** Прежняя версия безусловно навязывала списку товаров сортировку по дате DESC, независимо от настроек. Из-за этого у клиента «пропадали» только что добавленные товары, и разбираться пришлось по звонку. Теперь для товаров по умолчанию стоит `WordPress default` — плагин не вмешивается в сортировку вообще, пока это не включено вручную.
-- **Появился выбор сортировки для каждого типа.** Для записей, страниц и товаров отдельно задаются поле (дата создания, дата изменения, заголовок, ручной порядок `menu_order`, ID — либо «не вмешиваться») и направление (по возрастанию / по убыванию).
-- Явный выбор колонки пользователем (`?orderby=` в адресе) теперь всегда важнее настроек плагина.
-- Значения из формы проверяются по белому списку, а не принимаются как есть.
-- Если старый плагин `wc-admin-default-sort-date` ещё активен, в админке показывается предупреждение с указанием, что делать.
+- **Merged `wc-admin-default-sort-date` into this plugin.** Removed the standalone plugin from the suite; its functionality is now integrated as the "Products" row under the "Admin List Sorting" settings section.
+- **Fixed legacy WooCommerce product sorting issue.** Previous versions unconditionally forced DESC date sorting on products regardless of settings, causing newly added items to appear misplaced. Products now default to `WordPress default` — the plugin does not alter product sorting unless explicitly enabled.
+- **Added per-post-type sorting options.** Posts, pages, and products each have independent sort field (creation date, modified date, title, manual `menu_order`, ID, or "do not alter") and sort direction (ASC / DESC).
+- Explicit user column selection (`?orderby=` in URL) always takes precedence over plugin defaults.
+- All form values are validated against a strict allow-list.
+- Displays an admin notice with remediation steps if legacy `wc-admin-default-sort-date` is still active.
 
 ---
 
 ## 2026-09__1.21 — 2026-09-20
 
-- **Окончательный адрес плагинов.** Пакет живёт в публичном репозитории `GinCz/Linux_Server_Public`, путь `WordPress/Plugins/<плагин>`. Все ссылки внутри плагина (`Plugin URI`, кнопка «Документация», подвал страницы настроек) переписаны на это место; промежуточные адреса `Secret_Privat` и `WordPress-Plugins` больше не используются.
-- **Автообновление без токенов.** Репозиторий публичный: клиент обновлений берёт манифест обычным запросом к `raw.githubusercontent.com`, ZIP скачивается как публичный релиз. В `wp-config.php` ничего прописывать не нужно.
-- **Безопасность автообновления.** Ссылка на архив из манифеста теперь проверяется по строгому списку: устанавливается только HTTPS-релиз из `github.com/GinCz/Linux_Server_Public`. Подменённый манифест не сможет указать сайту на чужой архив.
-- Добавлен `index.php` («Silence is golden») в папку плагина — защита от листинга каталога на серверах с включённым индексом.
+- **Canonical Plugin Repository Location.** All plugin URIs, documentation links, and settings footers were standardized to the public GitHub repository. Legacy intermediate paths are no longer used.
+- **Tokenless Auto-Updates.** Because the repository is public, the update client fetches the manifest via standard HTTPS from `raw.githubusercontent.com` and downloads ZIP releases without requiring tokens in `wp-config.php`.
+- **Auto-Update Security.** Package URLs in the manifest are strictly validated against an HTTPS allow-list so a tampered manifest cannot redirect updates to untrusted origins.
+- Added `index.php` ("Silence is golden") to the plugin directory to prevent directory listing.
 
 ---
 
@@ -56,7 +56,7 @@ Monotonically increasing version: each update must strictly increment the build 
 
 - Added 8-language localization for plugin descriptions: EN, RU, CS, DE, IT, ES, FR, PL.
 - Unified localization in ladimir-ai-i18n.php using the ll_plugins hook and fallback to English.
-- Integrated branding tag (VladiMIR+AIâś…) across all language descriptions.
+- Integrated branding tag (VladiMIR+AI✅) across all language descriptions.
 
 ---
 
@@ -65,7 +65,7 @@ Monotonically increasing version: each update must strictly increment the build 
 ### Suite Standardization Release
 
 - Adopted standard versioning schema YYYY-MM__<generation>.<build> across all suite modules.
-- Standardized branding tag (VladiMIR+AIâś…) in Plugin Name.
+- Standardized branding tag (VladiMIR+AI✅) in Plugin Name.
 - Unified update mechanism with GitHub API updater: Update URI: https://vladimir-ai.updates/wp-simple-post-order + ladimir-ai-updater.php.
 - Standardized metadata requirements: Requires at least: 6.0 and Requires PHP: 7.4.
 - Reorganized codebase into clean modular architecture.

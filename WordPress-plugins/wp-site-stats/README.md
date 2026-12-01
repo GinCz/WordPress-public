@@ -45,7 +45,7 @@ Most modern WordPress analytics plugins (such as *Burst Statistics*, *MonsterIns
 - **Bot Defense:** Filters out search engine crawlers, monitoring tools, and scraper bots (Googlebot, Bingbot, SeznamBot, YandexBot, Ahrefs, SEMrush, UptimeRobot, etc.) before writing to the database.
 
 ### 📊 5. Responsive Admin Dashboard
-Located under **WP-Admin → Статистика** (`admin.php?page=site-stats`):
+Located under **WP-Admin → Statistics** (`admin.php?page=site-stats`):
 - **KPI Summary Cards:** Unique Visitors, Total Pageviews, Pages per Visit (Engagement Depth), and Primary Traffic Source.
 - **Interactive SVG Timeline Chart:** Server-rendered responsive SVG chart with daily volume and trends for **Today**, **Yesterday**, **Last 7 Days**, and **Last 30 Days**.
 - **Top Visited Pages:** Direct link previews, page titles, total hits, and unique visitor counts.
@@ -93,7 +93,7 @@ Composite indexes ensure that dashboard queries execute in single-digit millisec
 ## 📥 Installation
 
 ### Method 1: Install via WordPress Admin (ZIP)
-1. Download `wp-site-stats.zip` from the [Releases](https://github.com/GinCz/plugins/raw/main/zips/wp-site-stats.zip) section.
+1. Download `wp-site-stats.zip` from the [Releases](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-site-stats.zip) section.
 2. In your WordPress Admin, go to **Plugins** → **Add New** → **Upload Plugin**.
 3. Choose `wp-site-stats.zip` and click **Install Now**.
 4. Click **Activate Plugin**.
@@ -102,12 +102,12 @@ Composite indexes ensure that dashboard queries execute in single-digit millisec
 1. Clone or copy the `wp-site-stats` folder into your site's plugin directory:
    ```bash
    cd wp-content/plugins/
-   git clone https://github.com/GinCz/plugins.git temp_plugins
+   git clone https://github.com/GinCz/WordPress-public.git temp_plugins
    cp -r temp_plugins/wp-site-stats .
    rm -rf temp_plugins
    ```
 2. Navigate to **Plugins** in WP-Admin and click **Activate**.
-3. Access your analytics under **WP-Admin → Статистика** (`/wp-admin/admin.php?page=site-stats`).
+3. Access your analytics under **WP-Admin → Statistics** (`/wp-admin/admin.php?page=site-stats`).
 
 ---
 
@@ -126,3 +126,6 @@ This project is licensed under the **GNU General Public License v2.0 or later** 
 
 *Author:* [VladiMIR (GinCz) + AI](https://github.com/GinCz)  
 *Version:* 2026-11__1.00
+
+---
+**Tags:** `#wordpress` `#wp-site-stats` `#micro-plugin` `#performance` `#vladimir-ai`

@@ -1,140 +1,139 @@
-# 📋 Планы разработки и замены сторонних плагинов (Roadmap & Candidates)
+# 📋 Development Roadmap & Third-Party Plugin Replacement Candidates
 
-> **Проект:** [VladiMIR+AI WordPress Plugin Suite ↗](https://github.com/GinCz/plugins)  
-> **Репозиторий плагинов:** [GinCz/plugins ↗](https://github.com/GinCz/plugins)  
-> **Автор:** `VladiMIR (GinCz) + AI`  
-> **Текущий статус:** Переустановка ранних версий на боевых сайтах для нативного автообновления + Очередь микро-разработки `(VladiMIR+AI✅)`.
-
----
-
-## 🚨 ВАЖНЫЙ ПУНКТ №1 (ТОП-ПРИОРИТЕТ): Стандартизация и переустановка авторских плагинов без настроек под автообновление
-
-### 1. Проблема и цель
-На боевых серверах на части сайтов могут быть установлены ранние сборки авторских плагинов `(VladiMIR+AI✅)`, где ещё не был интегрирован встроенный клиент нативного автообновления (`vladimir-ai-updater.php`) или архивы распаковывались со старой структурой путей.
-**Цель:** Переустановить плагины начисто из официальных ZIP-релизов репозитория [GinCz/plugins ↗](https://github.com/GinCz/plugins), гарантировав бесшовное нативное обновление WordPress через `updates.json`.
+> **Project:** [VladiMIR+AI WordPress Plugin Suite](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins)  
+> **Repository:** [GinCz/WordPress-public](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins)  
+> **Author:** `VladiMIR (GinCz) + AI`  
+> **Current Status:** Production auto-update standardization + micro-plugin development queue `(VladiMIR+AI✅)`.
 
 ---
 
-### 2. Регламент стандартизации всех 13 плагинов пакета
+## 🚨 PRIORITY #1: Standardization & Reinstallation of Proprietary Plugins for Native Auto-Updates
 
-Поскольку во всех плагинах пакета используются оптимальные эталонные настройки по умолчанию (включая `wp-seo-micro`, `404-410-301`, `image-resizer` и `wp-simple-post-order`), все 13 плагинов стандартизированы для прямого обновления и чистой замены файловой структуры с сохранением данных в базе:
-1. `404-410-301` — SEO 404/410 + редиректы.
-2. `classic-editor-tinymce` — классический редактор и тулбар.
-3. `clean-head-meta` — очистка `<head>` и анти-фингерпринт.
-4. `disable-update-emails` — блокировка email-уведомлений.
-5. `image-resizer` — автоматическое масштабирование загрузок.
-6. `translit-cyr-lat` — транслитерация кириллицы/европейских символов в URL (slug).
-7. `wp-allow-html-cats` — разрешение HTML-тегов в описаниях рубрик.
-8. `wp-auto-sku` — генерация 5-значных SKU для WooCommerce.
-9. `wp-bulk-delete-clean` — утилита пакетного удаления.
-10. `wp-online-counter` — подсчет пользователей онлайн в админ-баре.
-11. `wp-seo-micro` — ультра-легкий SEO-модуль.
-12. `wp-simple-post-order` — сортировка записей и рубрик.
-13. `wp-test-email-micro` — диагностическая отправка тестовых писем.
+### 1. Problem & Objective
+Some production servers may still have early builds of proprietary `(VladiMIR+AI✅)` plugins installed prior to the integration of the native auto-update client (`vladimir-ai-updater.php`) or with legacy archive directory structures.
+**Objective:** Cleanly reinstall plugins from official ZIP releases in [GinCz/WordPress-public](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins), ensuring seamless native WordPress updates via `updates.json`.
 
 ---
 
-### 3. Строгий регламент системных прав (Non-Root Rule)
+### 2. Standardization Policy for Suite Plugins
+
+Because all plugins in the suite use optimal reference defaults (including `wp-seo-micro`, `404-410-301`, `image-resizer`, and `wp-simple-post-order`), all suite plugins are standardized for direct upgrades and clean file-structure replacement while preserving database settings:
+1. `404-410-301` — SEO 404/410 + redirects.
+2. `classic-editor-tinymce` — Classic editor and extended toolbar.
+3. `clean-head-meta` — `<head>` cleanup and anti-fingerprinting.
+4. `disable-update-emails` — Update notification email silencer.
+5. `image-resizer` — Automatic upload scaling.
+6. `translit-cyr-lat` — Cyrillic/European to Latin URL slug transliteration.
+7. `wp-allow-html-cats` — Sanitized HTML in category descriptions.
+8. `wp-auto-sku` — 5-digit SKU generation for WooCommerce.
+9. `wp-bulk-delete-clean` — Batch cleanup utility.
+10. `wp-online-counter` — Live online visitor counter in admin bar.
+11. `wp-seo-micro` — Ultra-light SEO module.
+12. `wp-simple-post-order` — Drag & drop post and taxonomy sorting.
+13. `wp-test-email-micro` — Diagnostic test email dispatch.
+
+---
+
+### 3. Strict System Permissions Policy (Non-Root Rule)
 > [!CAUTION]
-> **Категорически запрещено устанавливать или распаковывать плагины из-под пользователя `root`!**
-> Если файлы или папки в `wp-content/plugins/` будут принадлежать `root:root`, нативный апдейтер WordPress не сможет перезаписывать файлы при выходе новых версий и будет падать с ошибкой доступа.
+> **Strictly prohibited to install or unpack plugins as `root`!**
+> If files or directories in `wp-content/plugins/` are owned by `root:root`, the native WordPress updater will fail with permission errors when overwriting files during updates.
 
-* Все операции выполняются **строго от имени владельца сайта** (`chown -R <web_user>:<web_user>` и `chmod -R u=rwX,go=rX`).
+* All operations must run **strictly as the site owner** (`chown -R <web_user>:<web_user>` and `chmod -R u=rwX,go=rX`).
 
 ---
 
-### 4. Статус развертывания и результаты
+### 4. Deployment Status & Results
 
-| Сервер / Контур | Охват | Количество сайтов | Обновлено плагинов | Результат | Статус |
+| Server / Environment | Scope | Sites | Updated Modules | Result | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`DE-222`** (`[DE-MASTER-NODE]`) | Все WordPress сайты на сервере | **40 сайтов** | **481 модуль** | ✅ 100% заменено на свежие сборки с `vladimir-ai-updater.php` и `vladimir-ai-i18n.php`, права выставлены строго по пользователям FastPanel (`user:group`). | 🟢 **100% ГОТОВО** |
-| **Пилот `detailing-alex.eu`** | Пилотная валидация | 1 сайт (`alex_detailing`) | 11 модулей | ✅ Проверено: все плагины активны, HTTP 200 OK. | 🟢 **Успех** |
+| **`DE-222`** (`[DE-MASTER-NODE]`) | All WordPress sites on server | **40 sites** | **481 modules** | ✅ 100% upgraded to fresh builds with `vladimir-ai-updater.php` and `vladimir-ai-i18n.php`, permissions set per FastPanel user (`user:group`). | 🟢 **100% DONE** |
+| **Pilot `detailing-alex.eu`** | Pilot validation | 1 site (`alex_detailing`) | 11 modules | ✅ Verified: all plugins active, HTTP 200 OK. | 🟢 **Success** |
 
 ---
 
-## 🎯 Список сторонних плагинов для тестирования и создания микро-версий
+## 🎯 Third-Party Plugin Candidates for Micro-Replacements
 
-Ниже представлен перечень тяжелых сторонних плагинов, которые необходимо проанализировать на боевых сайтах, убрать из них рекламный спам, телеметрию, лишние скрипты и тяжелые таблицы БД, создав легковесные автономные микро-плагины.
+Below is a list of heavy third-party plugins targeted for analysis on live sites to eliminate ad spam, telemetry, redundant scripts, and bloated DB tables by building lightweight standalone micro-plugins.
 
 ---
 
 ### 1. 💬 wpDiscuz
-- **Оригинальный плагин:** `wpdiscuz` (gVectors Team)
-- **Проблема оригинала:** Тяжеловесная система комментариев, подгружает массивные JS/CSS библиотеки (Font Awesome, скрипты рейтингов, голосований, опросников), создает десятки лишних таблиц в MySQL и замедляет загрузку страниц.
-- **Что нужно реализовать в микро-версии (`wp-comments-micro`):**
-  - Быстрая, современная форма комментариев с AJAX отправкой без перезагрузки страницы.
-  - Древовидные ответы (nested replies) с аккуратным современным дизайном.
-  - Базовая система оценок («Мне нравится» / «лайки») на чистом Vanilla JS без внешних иконочных шрифтов.
-  - Защита от спама через скрытые поля honeypot и Cloudflare Turnstile интеграцию.
-  - 100% совместимость с нативными комментариями WordPress без создания отдельных таблиц.
+- **Original Plugin:** `wpdiscuz` (gVectors Team)
+- **Original Issues:** Heavy commenting system loading massive JS/CSS libraries (Font Awesome, rating/voting/poll scripts), creating dozens of extra MySQL tables, and slowing page loads.
+- **Micro-Version Goals (`wp-comments-micro`):**
+  - Fast, modern comment form with AJAX submission without page reloads.
+  - Nested replies with a clean modern design.
+  - Basic like/upvote system in pure Vanilla JS without external icon fonts.
+  - Anti-spam protection via honeypot fields and Cloudflare Turnstile integration.
+  - 100% compatibility with native WordPress comments without custom tables.
 
 ---
 
 ### 2. 🧩 WPCode Lite (Insert Headers and Footers)
-- **Оригинальный плагин:** `insert-headers-and-footers` (WPCode / WPBeginner)
-- **Проблема оригинала:** Агрессивный маркетинг, назойливые предложения купить Pro-версию, облачная библиотека сниппетов с удаленными запросами, телеметрия и лишняя нагрузка на админку.
-- **Что нужно реализовать в микро-версии (`wp-code-micro` / расширение `wp-seo-micro`):**
-  - Часть функционала (вставка кода в `<head>`, после `<body>` и перед `</body>`) уже успешно встроена в наш плагин `wp-seo-micro`.
-  - Для отдельных произвольных PHP/JS/CSS сниппетов: ультра-простой менеджер сниппетов на хуках WordPress без внешних облачных подключений, телеметрии и рекламы.
-  - Поддержка условных тегов (только на главной, только в товарах, только для авторизованных).
+- **Original Plugin:** `insert-headers-and-footers` (WPCode / WPBeginner)
+- **Original Issues:** Aggressive marketing, persistent Pro upsells, cloud snippet library making remote requests, telemetry, and admin overhead.
+- **Micro-Version Goals (`wp-code-micro` / `wp-seo-micro` extension):**
+  - Header/body/footer code injection is already built into `wp-seo-micro`.
+  - For arbitrary PHP/JS/CSS snippets: ultra-simple WordPress hook-based snippet manager with zero cloud connections, telemetry, or ads.
+  - Conditional tag support (homepage only, products only, logged-in users only).
 
 ---
 
 ### 3. 🧾 PDF Invoices & Packing Slips for WooCommerce
-- **Оригинальный плагин:** `woocommerce-pdf-invoices-packing-slips` (WP Overnight)
-- **Проблема оригинала:** Тяжелые сторонние библиотеки рендеринга PDF, громоздкие настройки, навязчивые предложения платных шаблонов и расширений.
-- **Что нужно реализовать в микро-версии (`woo-pdf-invoices-micro`):**
-  - Легковесная генерация счетов-фактур (PDF Invoice) и накладных (Packing Slip) в один клик из админки WooCommerce и письма клиенту.
-  - Полная поддержка чешских и европейских реквизитов (IČO, DIČ, номер заказа как вариабельный символ).
-  - Поддержка генерации чешского банковского QR-кода (QR platba) прямо на счете.
-  - Чистый HTML/CSS шаблон без раздувания памяти сервера.
+- **Original Plugin:** `woocommerce-pdf-invoices-packing-slips` (WP Overnight)
+- **Original Issues:** Heavy PDF rendering libraries, bloated settings, persistent paid template/extension upsells.
+- **Micro-Version Goals (`woo-pdf-invoices-micro`):**
+  - Lightweight 1-click PDF Invoice and Packing Slip generation from WooCommerce admin and customer emails.
+  - Full support for Czech and European business identifiers (IČO, DIČ, order number as variable symbol).
+  - Czech banking QR code (`QR platba`) generation directly on invoices.
+  - Clean HTML/CSS template without inflating server memory.
 
 ---
 
 ### 4. 🔐 LoginPress
-- **Оригинальный плагин:** `loginpress` (WPBrigade)
-- **Проблема оригинала:** Десятки ненужных скриптов в кастомайзере, баннеры апсейла аддонов (Social Login, 2FA Pro, reCAPTCHA Pro), тяжелые стили.
-- **Что нужно реализовать в микро-версии (`wp-login-micro`):**
-  - Брендирование страницы входа `wp-login.php`: загрузка логотипа, смена фона (цвет / изображение), настройка цветов формы и кнопок.
-  - Изменение URL логотипа на домашний адрес сайта (`login_headerurl`) и подсказки (`login_headertext`).
-  - Возможность безопасного скрытия / смены стандартного URL входа (`/wp-login.php` ➔ кастомный slug) для защиты от брутфорса.
-  - Код всего модуля — до 150 строк чистого PHP без лишних зависимостей.
+- **Original Plugin:** `loginpress` (WPBrigade)
+- **Original Issues:** Dozens of unnecessary customizer scripts, add-on upsell banners (Social Login, 2FA Pro, reCAPTCHA Pro), heavy styles.
+- **Status:** Replaced by [`wp-login-branding`](./wp-login-branding/)!
+  - `wp-login.php` branding: custom logo, background (color / image), form and button styling.
+  - Logo URL pointing to site home (`login_headerurl`) and title (`login_headertext`).
+  - Clean glassmorphic UI under 150 lines of pure PHP with zero dependencies.
 
 ---
 
 ### 5. 🍪 EU Cookie Law
-- **Оригинальный плагин:** `eu-cookie-law`
-- **Проблема оригинала:** Устаревшие скрипты jQuery, блокировка рендеринга страницы, отсутствие гибкой настройки внешнего вида, не всегда корректная работа с современным кэшированием (WP Rocket, Nginx FastCGI).
-- **Что нужно реализовать в микро-версии (`wp-cookie-consent-micro`):**
-  - Микро-баннер согласия на куки на чистом Vanilla JS (размер менее 3 КБ, без jQuery).
-  - Хранение согласия пользователя в `localStorage` / куки без дополнительных AJAX запросов к серверу.
-  - Нулевой сдвиг макета (CLS = 0) и полная адаптивность для мобильных экранов.
-  - Соответствие требованиям GDPR / Чешского законодательства с кнопками «Принять все», «Отклонить» и ссылкой на Политику конфиденциальности.
+- **Original Plugin:** `eu-cookie-law`
+- **Original Issues:** Outdated jQuery scripts, render-blocking behavior, limited styling flexibility, caching conflicts (WP Rocket, Nginx FastCGI).
+- **Micro-Version Goals (`wp-cookie-consent-micro`):**
+  - Pure Vanilla JS cookie consent micro-banner (< 3 KB, zero jQuery).
+  - Consent stored in `localStorage` / cookies without extra server AJAX requests.
+  - Zero layout shift (CLS = 0) and full mobile responsiveness.
+  - GDPR / Czech compliance with "Accept All", "Reject", and Privacy Policy link.
 
 ---
 
 ### 6. 🎥 Embed Plus for YouTube Gallery, Livestream and Lazy Loading with Facades
-- **Оригинальный плагин:** `youtube-embed-plus`
-- **Проблема оригинала:** Крайне раздутый плагин с сотнями опций, баннерами Pro-подписки, громоздкими API-запросами к YouTube и тяжелыми JS-плеерами, замедляющими PageSpeed.
-- **Что нужно реализовать в микро-версии (`wp-youtube-facade-micro`):**
-  - Умная отложенная загрузка видео (Lazy Load Facade): на странице выводится только легкая картинка-превью с SVG-кнопкой «Play».
-  - Настоящий тяжелый `<iframe>` YouTube подгружается **только в момент клика** пользователя.
-  - Экономия трафика: ускорение начальной загрузки страницы на 1–2 МБ и значительное повышение баллов в Google PageSpeed Insights.
-  - Поддержка адаптивных пропорций 16:9 и поддержка шорткодов/ссылок плейлистов.
+- **Original Plugin:** `youtube-embed-plus`
+- **Original Issues:** Bloated plugin with hundreds of options, Pro subscription banners, heavy YouTube API calls, and JS players hurting PageSpeed scores.
+- **Micro-Version Goals (`wp-youtube-facade-micro`):**
+  - Smart lazy-load video facade: renders only a lightweight thumbnail image with an SVG Play button.
+  - Actual heavy YouTube `<iframe>` loads **only on user click**.
+  - Bandwidth savings: speeds up initial page load by 1–2 MB and significantly improves Google PageSpeed Insights scores.
+  - Responsive 16:9 aspect ratio and playlist shortcode/URL support.
 
 ---
 
-## 📅 Статус и приоритеты
+## 📅 Status & Priorities
 
-| № | Направление / Плагин | Планируемый микро-плагин | Сложность | Приоритет |
+| # | Area / Plugin | Target Micro-Plugin | Complexity | Priority |
 |---|---|---|---|---|
-| **0** | **Стандартизация автообновлений плагинов без настроек** | *Все 13 плагинов пакета* | Средняя | 🔥 **ТОП-1 (В работе / Тест OK)** |
-| 1 | **EU Cookie Law** | `wp-cookie-consent-micro` | Низкая | 🔥 Высокий |
-| 2 | **Embed Plus for YouTube** | `wp-youtube-facade-micro` | Средняя | 🔥 Высокий |
-| 3 | **LoginPress** | `wp-login-micro` | Низкая | ⚡ Средний |
-| 4 | **WPCode Lite** | `wp-code-micro` / `wp-seo-micro` | Средняя | ⚡ Средний |
-| 5 | **PDF Invoices & Packing Slips** | `woo-pdf-invoices-micro` | Высокая | ⏳ В плане |
-| 6 | **wpDiscuz** | `wp-comments-micro` | Высокая | ⏳ В плане |
+| **0** | **Auto-update standardization for zero-config plugins** | *All 17 suite plugins* | Medium | 🔥 **TOP-1 (Done / Verified)** |
+| 1 | **EU Cookie Law** | `wp-cookie-consent-micro` | Low | 🔥 High |
+| 2 | **Embed Plus for YouTube** | `wp-youtube-facade-micro` | Medium | 🔥 High |
+| 3 | **LoginPress** | `wp-login-branding` | Low | ✅ **Completed** |
+| 4 | **WPCode Lite** | `wp-code-micro` / `wp-seo-micro` | Medium | ⚡ Medium |
+| 5 | **PDF Invoices & Packing Slips** | `woo-pdf-invoices-micro` | High | ⏳ Planned |
+| 6 | **wpDiscuz** | `wp-comments-micro` | High | ⏳ Planned |
 
 ---
-*Документ создан в рамках развития пакета плагинов [VladiMIR+AI WordPress Suite ↗](https://github.com/GinCz/plugins).*
+*Document maintained as part of the [VladiMIR+AI WordPress Suite](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins).*

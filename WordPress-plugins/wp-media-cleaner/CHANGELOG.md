@@ -20,6 +20,6 @@
   - Protection for variation images and category thumbnails (`thumbnail_id`).
   - Protection for post thumbnails, inline images (`Gutenberg`, `Flatsome`, `Elementor`), and theme assets.
 - Built-in Auto-Purge engine (`before_delete_post`): automatically deletes attached media when posts, pages, or WooCommerce products are permanently removed.
-- Admin GUI Dashboard under **Медиафайлы ➔ Очистка картинок** (`upload.php?page=wp-media-cleaner`) and **Инструменты**.
+- Admin GUI Dashboard under **Media ➔ Image Cleaner** (`upload.php?page=wp-media-cleaner`) and **Tools**.
 - WP-CLI commands: `wp media-cleaner scan` and `wp media-cleaner clean [--dry-run] [--yes]`.
 - Shared auto-update client integration (`vladimir-ai-updater.php`) and multi-language support (`vladimir-ai-i18n.php`).

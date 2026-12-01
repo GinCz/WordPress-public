@@ -1,6 +1,6 @@
 # 📋 WordPress Infrastructure & Plugin Engineering Worklog
 
-> Repository: [GinCz/WordPress](https://github.com/GinCz/WordPress)  
+> Repository: [GinCz/WordPress-public](https://github.com/GinCz/WordPress-public)  
 > Host: `DE-222` (`[DE-MASTER-NODE]`)  
 > Target Network: 11 International Classified & Business Directory Portals  
 > Author: Vladimir Bulantsev (@GinCz) & AI  
@@ -8,54 +8,54 @@
 
 ---
 
-### [2026-11-27 21:50] Полный аудит экосистемы WordPress (58 сайтов): Cloudflare Turnstile и устаревшие плагины
-- **Контекст задачи:** Проведена комплексная ревизия всех WordPress-сайтов на серверах DE-222 (40 сайтов) и RU-109 (18 сайтов) на предмет наличия и активности плагина Cloudflare Turnstile CAPTCHA, а также выявления устаревших, неактивных и потенциально небезопасных плагинов.
-- **Результаты проверки Cloudflare Turnstile (58 сайтов суммарно):**
-  - **Активен Cloudflare Turnstile:** 50 сайтов (33 на DE-222, 17 на RU-109).
-  - **Отсутствует Turnstile (7 сайтов):**
+### [2026-11-27 21:50] Full WordPress Ecosystem Audit (58 Sites): Cloudflare Turnstile & Legacy Plugins
+- **Task Context:** Comprehensive audit of all WordPress sites on servers DE-222 (40 sites) and RU-109 (18 sites) to verify Cloudflare Turnstile CAPTCHA status and identify outdated, inactive, or potentially insecure plugins.
+- **Cloudflare Turnstile Audit Results (58 sites total):**
+  - **Cloudflare Turnstile Active:** 50 sites (33 on DE-222, 17 on RU-109).
+  - **Turnstile Missing (7 sites):**
     - DE-222: `car-bus-autoservice.cz`, `megan-consult.cz`, `kadernik-olga.eu`, `eurasia-translog.cz`, `car-chip.eu`, `stopservis-vestec.cz`.
     - RU-109: `novorr-art.ru`.
-  - **Установлен, но деактивирован (1 сайт):** `lybawa.com` (DE-222) — `simple-cloudflare-turnstile` v1.44.7 [INACTIVE].
-  - **Сторонняя капча вместо Turnstile:** `car-chip.eu` — использует `hCaptcha for WP` v5.5.0 вместо единого Cloudflare Turnstile.
-- **Аудит устаревших и рискованных плагинов:**
-  - **Уязвимости / Бэкап-инструменты на боевых сайтах:**
-    - `lybawa.com`: активен `duplicator` v5.2.0.
-    - `alejandrofashion.cz`: активен `duplicator-pro` v4.5.19.1.
-  - **Устаревшие версии плагинов:**
-    - `kadernik-olga.eu`: старый `wpforms` v1.5.9.3 (на остальных сайтах унифицирован `wpforms-lite` v2.0.5.2).
-    - `novorr-art.ru`: устаревший визуальный редактор `wpueditors` v1.3.46 и `nextgen-gallery` v4.6.1.
-  - **Сайты с балластом неактивных плагинов:**
-    - `car-bus-autoservice.cz` (18 выключенных плагинов).
-    - `ekaterinburg-sro.eu` (10 выключенных плагинов).
-    - `detailing-alex.eu` (2 выключенных: `wp-reviews-plugin-for-google`, `wptelegram`).
-    - `timan-kuchyne.cz` (3 выключенных).
-    - `4ton-96.ru` (1 выключенный: `instagram-feed`).
-- **Сформированы 3 уровня системных решений:**
-  - *Уровень 1 (Тактический патч):* Активация Turnstile на `lybawa.com`, удаление Duplicator на `lybawa.com` и `alejandrofashion.cz`.
-  - *Уровень 2 (Комплексная стандартизация — Рекомендуемый):* Инсталляция и активация `simple-cloudflare-turnstile` на оставшихся 7 сайтах, замена `hCaptcha` на `car-chip.eu`, удаление `duplicator` и чистка балласта.
-  - *Уровень 3 (Автоматизация мониторинга):* Регулярный cron-скрипт целостности плагинов безопасности на DE-222 и RU-109.
+  - **Installed but Inactive (1 site):** `lybawa.com` (DE-222) — `simple-cloudflare-turnstile` v1.44.7 [INACTIVE].
+  - **Third-Party CAPTCHA Instead of Turnstile:** `car-chip.eu` — used `hCaptcha for WP` v5.5.0 instead of unified Cloudflare Turnstile.
+- **Legacy & Risky Plugins Audit:**
+  - **Vulnerabilities / Backup Tools on Production Sites:**
+    - `lybawa.com`: active `duplicator` v5.2.0.
+    - `alejandrofashion.cz`: active `duplicator-pro` v4.5.19.1.
+  - **Outdated Plugin Versions:**
+    - `kadernik-olga.eu`: legacy `wpforms` v1.5.9.3 (other sites standardized on `wpforms-lite` v2.0.5.2).
+    - `novorr-art.ru`: legacy visual editor `wpueditors` v1.3.46 and `nextgen-gallery` v4.6.1.
+  - **Sites with Inactive Plugin Bloat:**
+    - `car-bus-autoservice.cz` (18 inactive plugins).
+    - `ekaterinburg-sro.eu` (10 inactive plugins).
+    - `detailing-alex.eu` (2 inactive: `wp-reviews-plugin-for-google`, `wptelegram`).
+    - `timan-kuchyne.cz` (3 inactive).
+    - `4ton-96.ru` (1 inactive: `instagram-feed`).
+- **3-Tier Solution Plan:**
+  - *Tier 1 (Tactical Patch):* Activate Turnstile on `lybawa.com`, remove Duplicator on `lybawa.com` and `alejandrofashion.cz`.
+  - *Tier 2 (Full Standardization — Recommended):* Install and activate `simple-cloudflare-turnstile` on remaining 7 sites, replace `hCaptcha` on `car-chip.eu`, remove `duplicator` and clean inactive bloat.
+  - *Tier 3 (Automated Monitoring):* Periodic cron integrity check for security plugins on DE-222 and RU-109.
 
 ---
 
-### [2026-11-27 22:04] 100% Развёртывание Cloudflare Turnstile на всех сайтах и глубокая чистка ekaterinburg-sro.eu
-- **Контекст задачи:** По указанию Владимира выполнено 100% покрытие всех площадок официальной капчей Cloudflare Turnstile (`simple-cloudflare-turnstile` v1.44.7) с автономной привязкой ключей Cloudflare, удалением старых/сторонних капч и опасных плагинов миграции, а также полная замена устаревших тяжелых плагинов на сайте `ekaterinburg-sro.eu` на фирменный стек микроплагинов `(VladiMIR+AI✅)`.
-- **Выполненные работы:**
+### [2026-11-27 22:04] 100% Cloudflare Turnstile Deployment & Deep Cleanup of ekaterinburg-sro.eu
+- **Task Context:** Achieved 100% coverage of all sites with official Cloudflare Turnstile (`simple-cloudflare-turnstile` v1.44.7) with autonomous Cloudflare key binding, removal of legacy/third-party CAPTCHAs and risky migration plugins, and full replacement of heavy legacy plugins on `ekaterinburg-sro.eu` with the `(VladiMIR+AI✅)` micro-plugin stack.
+- **Completed Work:**
   1. **car-bus-autoservice.cz:**
-     - Подтверждена активность всех 18 рабочих плагинов ядра.
-     - Установлен, активирован и настроен плагин `simple-cloudflare-turnstile` v1.44.7 с ключами кластера автосервисов (`0x4AAAAAABctSBTWHvacBrvg`).
-  2. **Унификация Cloudflare Turnstile на всех оставшихся площадках:**
-     - `car-chip.eu`: полностью удалён устаревший `hcaptcha-for-forms-and-more`, установлен, активирован и настроен `simple-cloudflare-turnstile` v1.44.7.
-     - `kadernik-olga.eu`: развернут, активирован и сконфигурирован `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdIZ-flr4OcAjkU`).
-     - `megan-consult.cz`: развернут, активирован и сконфигурирован `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdS6C6NtVMmb6tC`).
-     - `eurasia-translog.cz`: развернут, активирован и сконфигурирован `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdS6C6NtVMmb6tC`).
-     - `stopservis-vestec.cz`: развернут, активирован и сконфигурирован `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdq0Ftpl2Ud-P2p`).
-     - `lybawa.com`: удален `duplicator`, активирован и настроен `simple-cloudflare-turnstile` v1.44.7.
-     - `alejandrofashion.cz`: удален `duplicator-pro` (закрыта потенциальная уязвимость экспорта БД).
-     - `novorr-art.ru` (RU-109): развернут, активирован и сконфигурирован `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABY6bSX_kaw6b-K-`).
-     - **Итог:** 100% сайтов (58 из 58) теперь находятся под защитой Cloudflare Turnstile с единым набором правил (login, register, comments, reset, wpforms).
-  3. **Глубокая модернизация ekaterinburg-sro.eu:**
-     - Деактивированы и физически удалены 8 тяжелых сторонних плагинов: `404-to-301`, `classic-editor`, `tinymce-advanced`, `cyr2lat`, `head-meta-data`, `imsanity`, `manage-notification-emails`, `wp-seopress`.
-     - Развернуты и активированы 10 легковесных микроплагинов `(VladiMIR+AI✅)`:
+     - Verified all 18 core plugins active.
+     - Installed, activated, and configured `simple-cloudflare-turnstile` v1.44.7 with auto-service cluster keys (`0x4AAAAAABctSBTWHvacBrvg`).
+  2. **Cloudflare Turnstile Unification Across Remaining Sites:**
+     - `car-chip.eu`: removed legacy `hcaptcha-for-forms-and-more`, installed and configured `simple-cloudflare-turnstile` v1.44.7.
+     - `kadernik-olga.eu`: deployed, activated, and configured `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdIZ-flr4OcAjkU`).
+     - `megan-consult.cz`: deployed, activated, and configured `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdS6C6NtVMmb6tC`).
+     - `eurasia-translog.cz`: deployed, activated, and configured `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdS6C6NtVMmb6tC`).
+     - `stopservis-vestec.cz`: deployed, activated, and configured `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABdq0Ftpl2Ud-P2p`).
+     - `lybawa.com`: removed `duplicator`, activated and configured `simple-cloudflare-turnstile` v1.44.7.
+     - `alejandrofashion.cz`: removed `duplicator-pro` (closed potential DB export exposure).
+     - `novorr-art.ru` (RU-109): deployed, activated, and configured `simple-cloudflare-turnstile` v1.44.7 (`0x4AAAAAABY6bSX_kaw6b-K-`).
+     - **Result:** 100% of sites (58 of 58) are now protected by Cloudflare Turnstile with unified rules (login, register, comments, reset, wpforms).
+  3. **Deep Modernization of ekaterinburg-sro.eu:**
+     - Deactivated and physically removed 8 heavy third-party plugins: `404-to-301`, `classic-editor`, `tinymce-advanced`, `cyr2lat`, `head-meta-data`, `imsanity`, `manage-notification-emails`, `wp-seopress`.
+     - Deployed and activated 10 lightweight `(VladiMIR+AI✅)` micro-plugins:
        - `404-410-301` (v2026-10__1.33)
        - `wp-allow-html-cats` (v2026-09__1.31)
        - `classic-editor-tinymce` (v2026-09__1.31)
@@ -66,28 +66,28 @@
        - `wp-online-counter` (v2026-09__1.31)
        - `wp-seo-micro` (v2026-11__1.33)
        - `wp-simple-post-order` (v2026-09__1.38)
-     - Количество неактивных плагинов сведено к 0. Нагрузка на базу данных и процессор минимизирована.
+     - Inactive plugin count reduced to 0. Database and CPU load minimized.
 
 ---
 
-### [2026-11-27 22:06] Тотальная стандартизация микроплагинов и физическая зачистка тяжелых плагинов (58 сайтов)
-- **Контекст задачи:** Проведена контрольная проверка всей экосистемы WordPress (DE-222 и RU-109) с целью гарантировать, что на каждом сайте установлены и активны все наши фирменные микроплагины `(VladiMIR+AI✅)`, а все тяжелые оригинальные плагины, которые они заменяют, полностью деактивированы и физически удалены из каталогов `wp-content/plugins`.
-- **Выполненные работы:**
+### [2026-11-27 22:06] Total Micro-Plugin Standardization & Heavy Plugin Purge (58 Sites)
+- **Task Context:** Verification pass across the entire WordPress ecosystem (DE-222 and RU-109) to guarantee that all proprietary `(VladiMIR+AI✅)` micro-plugins are installed and active on every site, and all heavy third-party equivalents are deactivated and physically deleted from `wp-content/plugins`.
+- **Completed Work:**
   1. **DE-222 (NetCup Master):**
-     - `eco-seo.cz`: деактивирован и физически удален тяжелый `cyr-and-lat` (заменен нашим активным `translit-cyr-lat`).
-     - `svetaform.eu`: развернут и активирован `classic-editor-tinymce`.
-     - Результат контрольного аудита 40 сайтов DE-222: **0 сайтов с недостающими плагинами, 0 сайтов с тяжелыми аналогами**.
+     - `eco-seo.cz`: deactivated and physically deleted heavy `cyr-and-lat` (replaced by active `translit-cyr-lat`).
+     - `svetaform.eu`: deployed and activated `classic-editor-tinymce`.
+     - Control audit result across 40 DE-222 sites: **0 sites with missing plugins, 0 sites with heavy equivalents**.
   2. **RU-109 (FirstVDS RU):**
-     - `novorr-art.ru`: деактивирован и физически удален устаревший редактор `wpueditors` (заменен нашим `classic-editor-tinymce`).
-     - `andrey-maiorov.ru`, `mtek-expert.ru`, `natal-karta.ru`: установлен и активирован микроплагин `wp-online-counter`.
-     - `tatra-ural.ru`, `stuba-dom.ru`: установлен и активирован микроплагин `classic-editor-tinymce`.
-     - `prodvig-saita.ru`: удален остаточный файл `clean-head-meta.php`.
-     - Результат контрольного аудита 18 сайтов RU-109: **0 сайтов с недостающими плагинами, 0 сайтов с тяжелыми аналогами**.
-  3. **Итоговое состояние экосистемы:**
-     - 100% сайтов (все 58) полностью стандартизированы.
-     - На каждом сайте активен полный набор фирменных микроплагинов `(VladiMIR+AI✅)`:
-       `404-410-301`, `classic-editor-tinymce`, `clean-head-meta`, `disable-update-emails`, `image-resizer`, `translit-cyr-lat`, `wp-allow-html-cats`, `wp-online-counter`, `wp-seo-micro`, `wp-simple-post-order`, `wp-login-branding`, `wp-media-cleaner`, `wp-site-stats` + официальный `simple-cloudflare-turnstile`.
-     - Все сторонние тяжелые плагины удалены физически.
+     - `novorr-art.ru`: deactivated and physically deleted legacy `wpueditors` (replaced by `classic-editor-tinymce`).
+     - `andrey-maiorov.ru`, `mtek-expert.ru`, `natal-karta.ru`: installed and activated `wp-online-counter`.
+     - `tatra-ural.ru`, `stuba-dom.ru`: installed and activated `classic-editor-tinymce`.
+     - `prodvig-saita.ru`: removed residual `clean-head-meta.php`.
+     - Control audit result across 18 RU-109 sites: **0 sites with missing plugins, 0 sites with heavy equivalents**.
+  3. **Final Ecosystem State:**
+     - 100% of sites (all 58) fully standardized.
+     - Active proprietary `(VladiMIR+AI✅)` stack on every site:
+       `404-410-301`, `classic-editor-tinymce`, `clean-head-meta`, `disable-update-emails`, `image-resizer`, `translit-cyr-lat`, `wp-allow-html-cats`, `wp-online-counter`, `wp-seo-micro`, `wp-simple-post-order`, `wp-login-branding`, `wp-media-cleaner`, `wp-site-stats` + official `simple-cloudflare-turnstile`.
+     - All heavy third-party plugins physically removed.
 
 ---
 
@@ -120,19 +120,19 @@
 ### 1. `wp-login-branding` (v1.01 & v1.02) — Authentication & Login Visual Architecture
 - **v1.02 Dual-Line Header Branding & Auto-Update Engine**:
   - Added two clean, non-wrapping single lines directly under the national flag/logo:
-    - Line 1: Site Title (`get_bloginfo('name')`, e.g. "ДоСкА объявлений в Германии") in bold white 15px with drop shadow.
-    - Line 2: Administration Subtitle («Вход в администрирование сайта») in soft violet 12.5px.
+    - Line 1: Site Title (`get_bloginfo('name')`) in bold white 15px with drop shadow.
+    - Line 2: Administration Subtitle ("Site Administration Login") in soft violet 12.5px.
   - Kept total vertical footprint under 35px so login card remains fully within the viewport without vertical scroll.
   - Integrated `auto_update_plugin` filter into `VB_Login_Branding` and `vladimir-ai-updater.php` to enable seamless WordPress background auto-updates.
 - **v1.01 Compact Viewport Polish**:
   - Reduced container, card, and input vertical margins/paddings so the entire authentication form (inputs, social buttons, Turnstile, submit button, single-line navigation, and copyright footer) fits cleanly within standard screen heights without vertical scrolling.
   - Eliminated header logo cropping on 768px/800px displays.
 - **Removed Subtitle Badge**:
-  - Eliminated redundant button under national logo containing country indicators (e.g. "DE Вход в личный кабинет"). Focus is kept purely on site brand identity.
+  - Eliminated redundant button under national logo containing country indicators. Focus is kept purely on site brand identity.
 - **Suppressed Bulky Logout Alert**:
-  - Hidden `#login-message` / `.login .message` ("Вы вышли из системы") for seamless card presentation.
+  - Hidden `#login-message` / `.login .message` for seamless card presentation.
 - **Single-Line Glass Navigation**:
-  - Replaced stacked WordPress links with a sleek single horizontal row: `Регистрация • Забыли пароль? • ← На главную`.
+  - Replaced stacked WordPress links with a sleek single horizontal row: `Register • Lost your password? • ← Back to site`.
 - **Turnkey Multi-Node Deployment**:
   - Activated and configured on all 11 portals.
 
@@ -144,16 +144,16 @@
   - Calls `wp_delete_attachment($id, true)`: unlinks original upload, all intermediate scaled crops (`-150x150`, `-300x200`, `-1024x768`), and WebP counterparts from disk.
   - Verified with automated test: 0 orphaned image files left behind upon ad or company deletion.
 - **Automated Company Submission Flow**:
-  - User cabinet «Мои компании» tab: "+ Добавить компанию" and "+ Зарегистрировать компанию" buttons point to `/add-listing/?type=company`.
-  - In `templates/submit-form.php`: automatically pre-selects and activates the «🏢 Компания / Каталог фирм» publication type card whenever `type=company` parameter is present.
-  - Dynamically updates page header to `🏢 Добавить компанию в каталог` and title input placeholder to business naming format.
+  - User cabinet "My Companies" tab: "+ Add Company" and "+ Register Company" buttons point to `/add-listing/?type=company`.
+  - In `templates/submit-form.php`: automatically pre-selects and activates the Company / Business Directory publication type card whenever `type=company` parameter is present.
+  - Dynamically updates page header and title input placeholder to business naming format.
 - **Localized Listing Page Title**:
-  - Filtered `the_title` and updated database `post_title` on page `add-listing` (ID 354) from raw English `Add Listing` to `Добавить новое объявление или компанию` across all 11 portals.
+  - Filtered `the_title` and updated database `post_title` on page `add-listing` (ID 354) across all 11 portals.
 - **Location Dropdown Typographic Sanitation (v1.32)**:
-  - Eliminated broken Unicode regional indicator flag codes (`DE`, `EU`, `RU`, `UA`) from `<optgroup>` labels in `VB_CPT::render_location_options()`. Windows font `Segoe UI Emoji` does not render flag glyphs in native HTML dropdowns, falling back to ugly dangling Latin letters.
-  - Optgroups now render with 100% clean typography: `Германия`, `Европа`, `Россия`, `Украина`.
-- **Interactive Quick-Select Location Buttons («Кнопочки»)**:
-  - Added dedicated quick-select pills (`.vb-quick-locations`) directly beneath the location dropdown in `templates/submit-form.php`: `[📍 Столица]`, `[Вся страна]`, `[🌐 OnLine]`, `[Европа]`, `[Россия]`, `[Украина]`.
+  - Eliminated broken Unicode regional indicator flag codes (`DE`, `EU`, `RU`, `UA`) from `<optgroup>` labels in `VB_CPT::render_location_options()`. Windows font `Segoe UI Emoji` does not render flag glyphs in native HTML dropdowns, falling back to dangling Latin letters.
+  - Optgroups now render with clean typography: Germany, Europe, Russia, Ukraine.
+- **Interactive Quick-Select Location Buttons**:
+  - Added dedicated quick-select pills (`.vb-quick-locations`) directly beneath the location dropdown in `templates/submit-form.php`: `[Capital]`, `[Whole Country]`, `[OnLine]`, `[Europe]`, `[Russia]`, `[Ukraine]`.
   - Implemented real-time two-way synchronization: clicking any quick pill instantly selects the corresponding option in the native `<select>`, and choosing any item in the dropdown highlights the matching pill.
 
 ### 3. VKontakte Social Login Deactivation
@@ -168,7 +168,7 @@
   - Generates dedicated individual click-to-call buttons (`tel:<digits>`) for each phone number.
   - Generates dedicated WhatsApp click-to-chat buttons (`https://wa.me/<digits>`) for each valid phone number when dedicated `_vb_whatsapp` field is empty.
 - **Author All Ads Button & Profile Links**:
-  - Added «📋 Посмотреть все объявления (N)» button inside `.vb-contact-actions` linking directly to the author's public profile/ad archive.
+  - Added "View All Listings (N)" button inside `.vb-contact-actions` linking directly to the author's public profile/ad archive.
   - Made author avatar and author display name clickable links pointing to the author archive.
 - **Dedicated Author Archive Template (`templates/author.php`)**:
   - Routed `is_author()` via `route_templates` in `includes/class-shortcodes.php` to `templates/author.php`.
@@ -181,60 +181,59 @@
 - **Author Filtering in Shortcodes & Search**:
   - Added `author` parameter support to `render_listings` (`[vb_listings]`) and `render_search` (`[vb_search]`), enabling filtered query by `author` parameter.
 - **Packaging, Manifest & Multi-Node Rollout**:
-  - Rebuilt package `plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.37.zip` and `plugins/zips/wp-board-directory.zip`.
-  - Updated manifest in `GinCz/WordPress` and `GinCz/plugins` `updates.json` to version `2026-11__1.37`.
-  - Manually deployed and verified live on `doska-cz.ru` (`https://doska-cz.ru/ad/proverennyy-tarolog-onlayn-rasklad-na-mysli-i-chuvstva-muzhchiny/` and `https://doska-cz.ru/author/gadanienatalia55/`).
+  - Rebuilt package `WordPress-plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.37.zip` and `WordPress-plugins/zips/wp-board-directory.zip`.
+  - Updated manifest in `GinCz/WordPress-public` `updates.json` to version `2026-11__1.37`.
+  - Manually deployed and verified live on `doska-cz.ru`.
   - Propagated to all 10 remaining portals on `DE-222` (`doska-de.ru`, `doska-esp.ru`, `doska-fr.ru`, `doska-gr.ru`, `doska-hun.ru`, `doska-isl.ru`, `doska-it.ru`, `doska-mld.ru`, `doska-pl.ru`, `doska-ua.ru`) with zero hanging tasks and cache flushed.
 
 ### 5. `wp-board-directory` (v1.38) — Differentiated Author vs Administrator Role Badges
 - **Context Separation for Ownership vs Moderation Privileges**:
-  - Identified logic defect where `current_user_can('edit_post')` triggered `👤 Ваша публикация` when an administrator viewed another client's listing.
+  - Identified logic defect where `current_user_can('edit_post')` triggered the "Your Listing" badge when an administrator viewed another client's listing.
   - Implemented explicit role segregation: `$is_real_author = ($author_id === $current_uid)` vs `$is_admin_mode = (!$is_real_author && current_user_can('edit_post'))`.
-  - Top management bar: real author sees `👤 Ваша публикация`, while administrator/moderator sees `🛡️ Управление (Администратор)` in indigo `.vb-admin-badge`.
-  - Sidebar block: real author sees `⚙️ Управление объявлением:`, while administrator sees `🛡️ Режим администратора:`.
+  - Top management bar: real author sees "Your Listing", while administrator/moderator sees "Manage (Administrator)" in indigo `.vb-admin-badge`.
+  - Sidebar block: real author sees "Manage Listing", while administrator sees "Administrator Mode".
   - Retained turnkey full edit/delete privileges for administrators without falsely claiming authorship of third-party ads.
 - **Packaging, Manifest & Multi-Node Rollout**:
-  - Rebuilt package `plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.38.zip` and `plugins/zips/wp-board-directory.zip`.
-  - Updated manifest in `GinCz/WordPress` and `GinCz/plugins` `updates.json` to version `2026-11__1.38`.
+  - Rebuilt package `WordPress-plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.38.zip` and `WordPress-plugins/zips/wp-board-directory.zip`.
+  - Updated manifest in `GinCz/WordPress-public` `updates.json` to version `2026-11__1.38`.
   - Deployed to `doska-cz.ru` and propagated to all 10 remaining portals on `DE-222`.
 
 ---
 
 ## 📦 Deployment Packages
-- `plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.38.zip`
-- `plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.37.zip`
-- `plugins/zips/wp-board-directory.zip`
-- `plugins/zips/WP_Login-Branding_(VladiMIR+AI)_1.01.zip`
-- `plugins/zips/WP_Login-Branding_(VladiMIR+AI)_1.00.zip`
-- `plugins/zips/wp-login-branding.zip`
+- `WordPress-plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.38.zip`
+- `WordPress-plugins/zips/WP_Board-Directory_(VladiMIR+AI)_1.37.zip`
+- `WordPress-plugins/zips/wp-board-directory.zip`
+- `WordPress-plugins/zips/WP_Login-Branding_(VladiMIR+AI)_1.04.zip`
+- `WordPress-plugins/zips/WP_Login-Branding_(VladiMIR+AI)_1.03.zip`
+- `WordPress-plugins/zips/wp-login-branding.zip`
 
-### [2026-11-27 20:56] WordPress & Analytics: Глубокий аудит Burst Statistics и разработка собственного чистого плагина wp-site-stats
-- **Контекст задачи:** Проведен детальный аудит оригинального плагина Burst Statistics (v3.7.5) по указанию Владимира. Выявлен критический оверхед (24 MB файлов, 1181 файл, 24 таблицы в базе данных, 3.4 MB база MaxMind GeoIP в uploads, постоянные баннеры "Upgrade to Pro", ограничение до 3 целей в Free-версии, тяжелый React SPA в админке). Плагин Burst Statistics полностью деинсталлирован, 24 таблицы удалены.
-- **Разработка собственного плагина wp-site-stats (v2026-11__1.00):**
-  1. **Архитектура и легковесность:** Создан собственный плагин `wp-site-stats` в репозиториях `plugins/` и `WordPress/plugins/`. Вес плагина всего 34 KB (в 700 раз легче оригинала!).
-  2. **База данных:** Ровно 1 компактная индексированная таблица `wp_site_stats` с автоматической ежедневной очисткой старше 90 дней (`vladimir_ss_daily_cleanup_cron`).
-  3. **Сбор статистики и приватность:** Асинхронный трекинг через Beacon API (`admin-ajax.php?action=vladimir_ss_track`), вес скрипта на фронтенде менее 400 байт. Полный Cookieless GDPR режим (анонимизированный ежемесячно ротируемый хэш, исключение визитов администраторов и поисковых ботов).
-  4. **Геолокация без файлов:** Мгновенное определение стран через заголовки Cloudflare (`HTTP_CF_IPCOUNTRY`), ноль нагрузки на диск и CPU.
-  5. **Панель в админке:** Нативный современный дашборд `WP-Admin -> Статистика` (`admin.php?page=site-stats`) с адаптивными KPI-карточками, легким SVG-графиком динамики, отчетами по страницам, источникам (реферерам), странам, типам устройств и браузерам. Доступен строго администраторам (`manage_options`). Ноль рекламы, ноль апселлов.
-- **Развертывание и тестирование:**
-  - Плагин развернут на сервере DE-222 на сайте `car-bus-autoservice.cz`.
-  - Успешно протестирована отправка маяка и фиксация в БД (HTTP 200 OK, `status: tracked`).
-  - Тестовые записи очищены, плагин поставлен на боевой сбор.
+### [2026-11-27 20:56] WordPress & Analytics: Deep Audit of Burst Statistics & Custom wp-site-stats Plugin
+- **Task Context:** Detailed audit of original Burst Statistics (v3.7.5) revealed critical overhead (24 MB, 1,181 files, 24 DB tables, 3.4 MB MaxMind GeoIP database in uploads, persistent "Upgrade to Pro" banners, 3-goal limit in Free tier, heavy React SPA). Burst Statistics was completely uninstalled and all 24 tables dropped.
+- **Custom `wp-site-stats` Plugin (v2026-11__1.00):**
+  1. **Lightweight Architecture:** Created `wp-site-stats` in `WordPress-plugins/` weighing only 34 KB (700x lighter than the original).
+  2. **Database:** Single compact indexed table `wp_site_stats` with automated daily 90-day retention cleanup (`vladimir_ss_daily_cleanup_cron`).
+  3. **Privacy-First Tracking:** Asynchronous Beacon API tracking (`admin-ajax.php?action=vladimir_ss_track`), frontend script under 400 bytes. Full cookieless GDPR mode (monthly rotated anonymized hash, excludes administrators and search bots).
+  4. **Zero-Disk Geolocation:** Instant country detection via Cloudflare headers (`HTTP_CF_IPCOUNTRY`), zero disk or CPU overhead.
+  5. **Admin Dashboard:** Native modern dashboard (`WP-Admin -> Statistics`, `admin.php?page=site-stats`) with responsive KPI cards, lightweight SVG trend chart, and reports for pages, referrers, countries, devices, and browsers. Restricted to administrators (`manage_options`), zero ads or upsells.
+- **Deployment & Verification:**
+  - Deployed on DE-222 (`car-bus-autoservice.cz`).
+  - Verified beacon dispatch and DB recording (HTTP 200 OK, `status: tracked`).
+  - Cleared test records and enabled production tracking.
 
-### [2026-11-27 21:05] SMM & Open Source: Фиксация публикаций Google Maps и публикация wp-site-stats в Open Source
-- **Контекст задачи:**
-  1. По указанию Владимира зафиксирован график из 5 коммерческих публикаций на Google Картах (Google Business Profile) для автосервиса CBA (`car-bus-autoservice.cz`).
-  2. Подготовлена полная англоязычная документация (`README.md`) и пакет релиза для нового плагина аналитики `wp-site-stats`, плагин выведен в публичные Open Source репозитории GitHub (`GinCz/plugins` и `GinCz/Linux_Server_Public`).
-- **Выполненные работы:**
-  1. **Google Карты (GBP) — График публикаций:**
-     - `27.11.2026 (Опубликовано):` Výměna motorového oleje s péčí o váš vůz (`/vymena-motoroveho-oleje/`).
-     - `04.12.2026 (Запланировано):` Příprava osobního vozu před prodejem – detailing (`/detailing/`).
-     - `11.12.2026 (Запланировано):` Komplexní renovace a oprava kol (`/pneuservis/`).
-     - `18.12.2026 (Запланировано):` Keramický povlak (tekuté sklo) pro osobní vozidla (`/detailing/`).
-     - `25.12.2026 (Запланировано):` Montáž a vyvážení pneumatik s důrazem na kvalitu (`/pneuservis/`).
-     - Полная таблица с прямыми ссылками добавлена в `Secret_Privat/SEO/car-bus-autoservice.cz/README.md`.
-  2. **Open Source публикация wp-site-stats:**
-     - Создан развернутый англоязычный `README.md` с описанием архитектуры, схемы БД, преимуществ перед Burst Statistics/MonsterInsights, GDPR-стандартов и инструкций по установке.
-     - Плагин синхронизирован в публичные репозитории `plugins/`, `WordPress/`, `Linux_Server_Public/`.
-     - Сгенерированы актуальные установочные архивы `wp-site-stats.zip` (25 KB) и обновлены каталоги `updates.json`.
-     - Лицензия: GPL-2.0-or-later, открытый исходный код, 100% бесплатный инструмент без рекламы и телеметрии.
+### [2026-11-27 21:05] SMM & Open Source: Google Maps Schedule & Open-Source Release of wp-site-stats
+- **Task Context:**
+  1. Scheduled 5 commercial Google Business Profile (Google Maps) posts for `car-bus-autoservice.cz`.
+  2. Prepared full English documentation (`README.md`) and release package for `wp-site-stats` in public Open Source GitHub repositories.
+- **Completed Work:**
+  1. **Google Maps (GBP) — Publication Schedule:**
+     - `2026-11-27 (Published):` Engine oil change (`Výměna motorového oleje s péčí o váš vůz`, `/vymena-motoroveho-oleje/`).
+     - `2026-12-04 (Scheduled):` Pre-sale car detailing (`Příprava osobního vozu před prodejem – detailing`, `/detailing/`).
+     - `2026-12-11 (Scheduled):` Wheel refurbishment and repair (`Komplexní renovace a oprava kol`, `/pneuservis/`).
+     - `2026-12-18 (Scheduled):` Ceramic coating (`Keramický povlak (tekuté sklo) pro osobní vozidla`, `/detailing/`).
+     - `2026-12-25 (Scheduled):` Tire mounting and balancing (`Montáž a vyvážení pneumatik s důrazem na kvalitu`, `/pneuservis/`).
+  2. **Open Source Release of `wp-site-stats`:**
+     - Created comprehensive English `README.md` covering architecture, DB schema, advantages over Burst Statistics/MonsterInsights, GDPR compliance, and installation instructions.
+     - Synchronized plugin across public repositories (`WordPress-public/WordPress-plugins/`).
+     - Built release archive `wp-site-stats.zip` and updated `updates.json`.
+     - License: GPL-2.0-or-later, 100% free open-source tool with zero ads or telemetry.

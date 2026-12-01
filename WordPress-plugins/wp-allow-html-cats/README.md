@@ -1,5 +1,8 @@
 # WP Allow Safe HTML in Categories (VladiMIR+AI)
 
+[![Download Latest ZIP](https://img.shields.io/badge/Download-Latest_ZIP-2ea44f?style=for-the-badge&logo=wordpress&logoColor=white)](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-allow-html-cats.zip)
+
+
 **Version:** 2026.09.11
 **License:** GPL-2.0-or-later
 
@@ -18,3 +21,6 @@ The plugin replaces the restrictive term-description filters with `wp_kses()` an
 3. Edit a category description and save it.
 
 Do not use the older two-line approach that removes KSES filtering completely: that permits stored XSS for users who can edit taxonomy descriptions.
+
+---
+**Tags:** `#wordpress` `#wp-allow-html-cats` `#micro-plugin` `#performance` `#vladimir-ai`

@@ -1,6 +1,6 @@
 # ⚡ WordPress Ultra-Light Plugins Suite (VladiMIR+AI)
 
-> **Repository:** [GinCz/plugins ↗](https://github.com/GinCz/plugins)  
+> **Repository:** [GinCz/WordPress-public/WordPress-plugins](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins)  
 > **Author:** `VladiMIR (GinCz) + AI`  
 > **Brand Tag:** `(VladiMIR+AI✅)`  
 > **Version Format:** `YYYY-MM__G.BB` (e.g. `2026-09__1.31`)  
@@ -29,26 +29,26 @@ All plugins in this repository automatically update directly from WordPress with
 └───────────────┬───────────────┘
                 │
                 ▼ (HTTPS GET with 6-hour Transient Cache)
-┌────────────────────────────────────────────────────────────────────────┐
-│  https://raw.githubusercontent.com/GinCz/plugins/main/updates.json    │
-└───────────────┬────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────┐
+│  https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/updates.json │
+└───────────────┬───────────────────────────────────────────────────────────────┘
                 │
                 ▼ (If new version available > installed version)
 ┌───────────────────────────────┐
-│ WordPress Core Plugin Upgrader│ ──▶ Downloads ZIP: https://raw.githubusercontent.com/.../zips/<slug>.zip
+│ WordPress Core Plugin Upgrader│ ──▶ Downloads ZIP: https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/<slug>.zip
 │                               │ ──▶ Overwrites wp-content/plugins/<slug>/ seamlessly
 └───────────────────────────────┘
 ```
 
 1. **Header Declaration:** Each plugin specifies `Update URI: https://vladimir-ai.updates/<slug>` in its main PHP header. This tells WordPress core to bypass `wordpress.org` checks for this slug and route requests to our filter hook `update_plugins_vladimir-ai.updates`.
 2. **Shared Updater Client (`vladimir-ai-updater.php`):** A byte-identical copy is included in each plugin. The first loaded plugin activates the updater, while others short-circuit, ensuring exactly one cacheable HTTP request.
-3. **Manifest (`updates.json`):** Hosted in this public repository at `https://raw.githubusercontent.com/GinCz/plugins/main/updates.json`. WordPress caches the manifest in `_vladimir_ai_manifest` site transient for 6 hours.
-4. **Security & Validation:** `vladimir_ai_update_package_allowed()` strictly enforces an allow-list: packages must originate from `https://github.com/GinCz/plugins/` or `https://raw.githubusercontent.com/GinCz/plugins/`.
+3. **Manifest (`updates.json`):** Hosted in this public repository at [`updates.json`](https://github.com/GinCz/WordPress-public/blob/main/WordPress-plugins/updates.json). WordPress caches the manifest in `_vladimir_ai_manifest` site transient for 6 hours.
+4. **Security & Validation:** `vladimir_ai_update_package_allowed()` strictly enforces an allow-list for trusted GitHub release origins.
 5. **Admin Details Modal:** The updater hooks into `plugins_api` to render full plugin information, changelogs, and author details inside the native WordPress update dialog.
 
 ---
 
-## 📦 Plugins Catalog (13 Modules)
+## 📦 Plugins Catalog (17 Modules)
 
 | # | Plugin Slug | Name | Replaces | Action Links |
 | :-: | :--- | :--- | :--- | :--- |
@@ -61,10 +61,14 @@ All plugins in this repository automatically update directly from WordPress with
 | **7** | [`wp-allow-html-cats`](./wp-allow-html-cats/) | `Allow HTML in Category & Taxonomy Descriptions (VladiMIR+AI✅)` | *Allow HTML in Category Descriptions* | Settings • Docs |
 | **8** | [`wp-auto-sku`](./wp-auto-sku/) | `WooCommerce Auto SKU Generator & SKU Search (VladiMIR+AI✅)` | *Easy Auto SKU Generator* | Settings • Docs |
 | **9** | [`wp-bulk-delete-clean`](./wp-bulk-delete-clean/) | `WP Bulk Delete Clean (VladiMIR+AI✅)` | *WP Bulk Delete, Bulk Delete* | Tools • Docs |
-| **10** | [`wp-online-counter`](./wp-online-counter/) | `Live Active Users & Visitors Counter (VladiMIR+AI✅)` | *Online Active Users, WP Online Counter* | Settings • Docs |
-| **11** | [`wp-seo-micro`](./wp-seo-micro/) | `WP SEO Micro (VladiMIR+AI✅)` | *Yoast SEO, Rank Math, SEOPress* | Settings • Docs |
-| **12** | [`wp-simple-post-order`](./wp-simple-post-order/) | `WP Simple Post & Category Order (VladiMIR+AI✅)` | *Simple Custom Post Order, Post Types Order* | Settings • Docs |
-| **13** | [`wp-test-email-micro`](./wp-test-email-micro/) | `WP Test Email Micro (VladiMIR+AI✅)` | *WP Test Email* | Tools • Docs |
+| **10** | [`wp-login-branding`](./wp-login-branding/) | `WP Login Branding (VladiMIR+AI✅)` | *LoginPress, Custom Login* | Settings • Docs |
+| **11** | [`wp-media-cleaner`](./wp-media-cleaner/) | `WP Media Cleaner (VladiMIR+AI✅)` | *Media Cleaner* | Tools • Docs |
+| **12** | [`wp-online-counter`](./wp-online-counter/) | `Live Active Users & Visitors Counter (VladiMIR+AI✅)` | *Online Active Users, WP Online Counter* | Settings • Docs |
+| **13** | [`wp-seo-micro`](./wp-seo-micro/) | `WP SEO Micro (VladiMIR+AI✅)` | *Yoast SEO, Rank Math, SEOPress* | Settings • Docs |
+| **14** | [`wp-simple-post-order`](./wp-simple-post-order/) | `WP Simple Post & Category Order (VladiMIR+AI✅)` | *Simple Custom Post Order, Post Types Order* | Settings • Docs |
+| **15** | [`wp-site-stats`](./wp-site-stats/) | `WP Site Stats (VladiMIR+AI✅)` | *Burst Statistics, MonsterInsights* | Stats • Docs |
+| **16** | [`wp-test-email-micro`](./wp-test-email-micro/) | `WP Test Email Micro (VladiMIR+AI✅)` | *WP Test Email* | Tools • Docs |
+| **17** | [`wp-weather-holidays`](./wp-weather-holidays/) | `WP Weather & Holidays (VladiMIR+AI✅)` | *WP Weather* | Settings • Docs |
 
 ---
 
@@ -74,19 +78,23 @@ All plugins can be downloaded as standalone `.zip` archives ready for immediate 
 
 | # | Plugin Name | Slug | Version | 1-Click Download | Documentation |
 | :-: | :--- | :--- | :-: | :--- | :--- |
-| **1** | 404-410-301 SEO & Redirect | `404-410-301` | `1.33` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/404-410-301.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/404-410-301) |
-| **2** | Classic Editor - TinyMCE | `classic-editor-tinymce` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/classic-editor-tinymce.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/classic-editor-tinymce) |
-| **3** | Clean Head Meta & Anti-Fingerprint | `clean-head-meta` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/clean-head-meta.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/clean-head-meta) |
-| **4** | Disable Update Notification Emails | `disable-update-emails` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/disable-update-emails.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/disable-update-emails) |
-| **5** | Image Resizer on Upload | `image-resizer` | `1.41` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/image-resizer.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/image-resizer) |
-| **6** | Cyrillic & European to Latin SEO Transliteration | `translit-cyr-lat` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/translit-cyr-lat.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/translit-cyr-lat) |
-| **7** | Allow HTML in Categories & Taxonomies | `wp-allow-html-cats` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-allow-html-cats.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-allow-html-cats) |
-| **8** | WooCommerce Auto SKU Generator | `wp-auto-sku` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-auto-sku.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-auto-sku) |
-| **9** | WP Bulk Delete Clean | `wp-bulk-delete-clean` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-bulk-delete-clean.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-bulk-delete-clean) |
-| **10** | Live Active Users & Visitors Counter | `wp-online-counter` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-online-counter.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-online-counter) |
-| **11** | WP SEO Micro | `wp-seo-micro` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-seo-micro.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-seo-micro) |
-| **12** | WP Simple Post & Category Order | `wp-simple-post-order` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-simple-post-order.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-simple-post-order) |
-| **13** | WP Test Email Micro | `wp-test-email-micro` | `1.31` | [📥 Download ZIP](https://raw.githubusercontent.com/GinCz/plugins/main/zips/wp-test-email-micro.zip) | [Readme](https://github.com/GinCz/plugins/tree/main/wp-test-email-micro) |
+| **1** | 404-410-301 SEO & Redirect | `404-410-301` | `1.33` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/404-410-301.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/404-410-301) |
+| **2** | Classic Editor - TinyMCE | `classic-editor-tinymce` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/classic-editor-tinymce.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/classic-editor-tinymce) |
+| **3** | Clean Head Meta & Anti-Fingerprint | `clean-head-meta` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/clean-head-meta.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/clean-head-meta) |
+| **4** | Disable Update Notification Emails | `disable-update-emails` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/disable-update-emails.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/disable-update-emails) |
+| **5** | Image Resizer on Upload | `image-resizer` | `1.41` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/image-resizer.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/image-resizer) |
+| **6** | Cyrillic & European to Latin SEO Transliteration | `translit-cyr-lat` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/translit-cyr-lat.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/translit-cyr-lat) |
+| **7** | Allow HTML in Categories & Taxonomies | `wp-allow-html-cats` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-allow-html-cats.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-allow-html-cats) |
+| **8** | WooCommerce Auto SKU Generator | `wp-auto-sku` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-auto-sku.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-auto-sku) |
+| **9** | WP Bulk Delete Clean | `wp-bulk-delete-clean` | `1.37` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-bulk-delete-clean.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-bulk-delete-clean) |
+| **10** | WP Login Branding | `wp-login-branding` | `1.04` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-login-branding.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-login-branding) |
+| **11** | WP Media Cleaner | `wp-media-cleaner` | `1.04` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-media-cleaner.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-media-cleaner) |
+| **12** | Live Active Users & Visitors Counter | `wp-online-counter` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-online-counter.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-online-counter) |
+| **13** | WP SEO Micro | `wp-seo-micro` | `1.31` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-seo-micro.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-seo-micro) |
+| **14** | WP Simple Post & Category Order | `wp-simple-post-order` | `1.38` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-simple-post-order.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-simple-post-order) |
+| **15** | WP Site Stats | `wp-site-stats` | `1.00` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-site-stats.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats) |
+| **16** | WP Test Email Micro | `wp-test-email-micro` | `1.46` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-test-email-micro.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-test-email-micro) |
+| **17** | WP Weather & Holidays | `wp-weather-holidays` | `1.02` | [📥 Download ZIP](https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-weather-holidays.zip) | [Readme](https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-weather-holidays) |
 
 ---
 
@@ -124,7 +132,7 @@ All plugins include native gettext internationalization (`.pot`, `.po`, `.mo`) a
 
 ## 🏷️ Keywords, Topics & Search Metadata
 
-           
+`#wordpress` `#wordpress-plugins` `#woocommerce` `#micro-plugins` `#seo` `#performance` `#gdpr-analytics` `#php8` `#open-source` `#vladimir-ai`
 
 <br/>
 
@@ -150,6 +158,6 @@ All plugins are released under the [GPL-2.0-or-later](https://www.gnu.org/licens
 
 <br/><br/>
 
-<sub>plugins &copy; 2026. VladiMIR + AI</sub>
+<sub>WordPress-plugins &copy; 2026. VladiMIR + AI</sub>
 
 </div>
