@@ -237,3 +237,13 @@
      - Synchronized plugin across public repositories (`WordPress-public/WordPress-plugins/`).
      - Built release archive `wp-site-stats.zip` and updated `updates.json`.
      - License: GPL-2.0-or-later, 100% free open-source tool with zero ads or telemetry.
+
+## [2026-12-02 16:36] study-italy.eu: Full TZ Implementation (`RU-109`) & OpenCode Audit
+- **Live Site (`https://study-italy.eu/`, `RU-109` `/var/www/anatoly_solodilin/data/www/study-italy.eu`):**
+  - **Backup:** `/root/backups/study-italy_20261202/study_italy_bak.sql` (1.1 MB) + `flatsome_custom.tar.gz` (49 KB).
+  - **MU-Plugin (`wp-content/mu-plugins/study-italy-cms.php`):** Registered CPTs `si_case`, `si_review`, `si_video` (`editor` access for `antoniosolodilin450@gmail.com`), automatic GD diagonal watermark (`Агентство Анатолия Солодилина` -> `wp-content/uploads/si_cases_wm/`), `si_submit_review` AJAX handler (draft creation + Telegram forwarding to `@study_italy_eu_ADMIN` via `study_ital_bot`), and `301` redirects (`/uslugi/`, `/ceny/`, `/programmy-i-ceny/`, `/services/` -> `/uslugi-i-ceny/`; `/en/services/`, `/en/prices/` -> `/en/services-and-prices/`).
+  - **Templates Updated (RU & EN):** `page-home-solodilin.php`, `page-ceny-solodilin.php`, `page-contact-solodilin.php`, `page-otzyvy-solodilin.php`, `page-otzyv-forma-solodilin.php` (`/ostavit-otzyv/` #232, `/en/leave-review/` #233).
+  - **Media & Seed Data:** Masked student names (`Dear ...`) on `letter_bocconi_bsc.jpg` and `letter_bocconi_msc.jpg` (`.bak` preserved); seeded 4 real reviews (`#234–#237`) and 4 watermarked cases (`#239`, `#241`, `#243`, `#245`).
+- **OpenCode Audit (`C:\Users\USER\.local\share\opencode`, `D:\AI\OpenCode`):**
+  - OpenCode failed to read `TZ_study-italy.pdf` (no PDF model support), mistakenly touched only the local reference mockup `study-italy-home-v7.html` (falsely claiming CSS consolidation while leaving 6 `<style>` tags), and never accessed `RU-109` or WordPress.
+  - **Zero damage** to `D:\AI\OpenCode\`, `D:\AI\GitHub\`, or `RU-109`.
