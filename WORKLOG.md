@@ -10,9 +10,9 @@
 
 ### [2026-12-04] TSTwist — расширение сетки видео
 - **Задача:** Увеличить видимый размер видео на странице `https://tstwist.cz/video/`, сохранив две колонки на десктопе и одну на мобильных устройствах.
-- **Изменение:** В production MU-плагине `tstwist-video-grid.php` для breakpoint от 768 px добавлены `width: calc(100% + 30px)` и `margin-left: -15px` для использования полной ширины строки Flatsome; `gap` изменён с `30px` на `50px`; колонки переведены на `repeat(2, minmax(0, 1fr))`.
-- **Бэкап/откат:** Перед изменением создан `/var/www/tstwist/data/www/tstwist.cz/wp-content/mu-plugins/tstwist-video-grid.php.bak_20261204_195952`. Откат — восстановить этот файл поверх текущего.
-- **Проверка:** HTTPS-ответ страницы содержит обновлённые правила `width: calc(100% + 30px)`, `grid-template-columns: repeat(2, minmax(0, 1fr))` и `gap: 50px`; браузерная проверка на мобильном breakpoint показала одну колонку и отсутствие ошибок консоли.
+- **Изменение:** В production MU-плагине `tstwist-video-grid.php` для breakpoint от 768 px добавлены `width: calc(100% + 30px)` и `margin-left: -15px` для использования полной ширины строки Flatsome; `gap` изменён с `30px` на `50px`; колонки используют `repeat(2, minmax(0, 1fr))`. После сообщения владельца выявлено, что шорткод оборачивает iframe в `<p>` с shrink-to-fit шириной: добавлены `width: 100%` для `.video-grid p` и `.video-grid strong`, чтобы iframe занимал ширину колонки.
+- **Бэкап/откат:** Перед исправлением ограничения iframe создан `/var/www/tstwist/data/www/tstwist.cz/wp-content/mu-plugins/tstwist-video-grid.php.bak_20261204_200403`. Откат — восстановить этот файл поверх текущего.
+- **Проверка:** В браузере ширина каждого iframe и его колонки совпала — 467.5 px при двух колонках и `gap: 50px`; HTTPS отдаёт обновлённый CSS. Мобильное правило оставлено без изменения.
 
 ### [2026-11-27 21:50] Full WordPress Ecosystem Audit (58 Sites): Cloudflare Turnstile & Legacy Plugins
 - **Task Context:** Comprehensive audit of all WordPress sites on servers DE-222 (40 sites) and RU-109 (18 sites) to verify Cloudflare Turnstile CAPTCHA status and identify outdated, inactive, or potentially insecure plugins.
