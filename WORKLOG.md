@@ -253,3 +253,11 @@
 - **OpenCode Audit (`C:\Users\USER\.local\share\opencode`, `D:\AI\OpenCode`):**
   - OpenCode failed to read `TZ_study-italy.pdf` (no PDF model support), mistakenly touched only the local reference mockup `study-italy-home-v7.html` (falsely claiming CSS consolidation while leaving 6 `<style>` tags), and never accessed `RU-109` or WordPress.
   - **Zero damage** to `D:\AI\OpenCode\`, `D:\AI\GitHub\`, or `RU-109`.
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.1) — UI Grid Fix & EDEM OTT Fields
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `assets/css/admin.css`: Fixed `.rutv-grid-2` / `.rutv-grid-3` horizontal overflow caused by WordPress `.regular-text` (`25em`) inside modal grids (`min-width: 0`, `width: 100%; max-width: 100%; box-sizing: border-box`).
+  - `templates/subscriber-modal.php`: Added single-line `OTT ключ EDEM` (`ott_edem_key`) and right-hand `E-mail OTT кабинета EDEM` (`ott_edem_email`) in the `IPTV & OTT` tab.
+  - `includes/class-db.php`, `includes/class-subscribers.php`, `includes/class-export.php`, `ru-tv-subscribers.php`: Added `ott_edem_key` and `ott_edem_email` DB columns, `admin_init` auto-migration (`rutv_maybe_upgrade_db`), AJAX save handling, search filtering, CSV export, and bumped version to `1.2.1`.
+- **Verification:** `php -l` passed on all modified PHP files; `wp db query "SHOW COLUMNS FROM wp_rutv_subscribers LIKE 'ott_edem%';"` confirmed both columns exist.
