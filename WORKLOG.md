@@ -285,3 +285,11 @@
   - `includes/class-notifications.php`, `templates/settings.php`: Added `45` days (1.5 months) notification interval (`[45, 30, 21, 14, 7, 0]`); updated default client email template to official `GIN-TV` branding (`From: GIN-TV <info@ru-tv.eu>`) with zero mention of EDEM.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.4`.
 - **Verification:** `php -l` passed on all 5 modified PHP files; ownership set to `gincz:gincz`.
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.5) — Single-Row Tariffs & Additional Info (3-Row)
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/subscriber-modal.php`, `assets/css/admin.css`: Arranged `За 12 мес`, `За 6 мес`, `Валюта`, and `Обычно оплачивает` into a single 4-column row (`.rutv-grid-4`); added 3-row scrollable/unlimited-line `Дополнительная информация` (`additional_info`) textarea on Tab 1.
+  - `includes/class-db.php`, `includes/class-subscribers.php`: Added `additional_info` (`TEXT NULL`) column to schema, DB table (`ALTER TABLE`), `save_subscriber()`, and search filter.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.5`.
+- **Verification:** `SHOW COLUMNS` confirmed `additional_info` exists; `php -l` passed on all modified PHP files.
