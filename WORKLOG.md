@@ -277,3 +277,11 @@
   - `templates/dashboard.php`: Changed default `status_filter` from `all` to `active` (`Оплачены / Активны`), moved `Оплачены / Активны` to 1st position in stat cards and filter pills, moved `status_filter=all` to 2nd position and renamed from `На обслуживании` to `Все`.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.3`.
 - **Verification:** `php -l` passed on `templates/dashboard.php` and `ru-tv-subscribers.php`.
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.4) — GIN-TV Official Client Email (45 Days) & Admin-Only OTT Email
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/subscriber-modal.php`, `includes/class-subscribers.php`: Added `ott_edem_key` and admin-only `ott_edem_email` in `IPTV & OTT` tab with save/search support; clarified Tab 1 `email` as subscriber's personal email for GIN-TV billing reminders.
+  - `includes/class-notifications.php`, `templates/settings.php`: Added `45` days (1.5 months) notification interval (`[45, 30, 21, 14, 7, 0]`); updated default client email template to official `GIN-TV` branding (`From: GIN-TV <info@ru-tv.eu>`) with zero mention of EDEM.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.4`.
+- **Verification:** `php -l` passed on all 5 modified PHP files; ownership set to `gincz:gincz`.
