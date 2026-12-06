@@ -261,3 +261,12 @@
   - `templates/subscriber-modal.php`: Added single-line `OTT ключ EDEM` (`ott_edem_key`) and right-hand `E-mail OTT кабинета EDEM` (`ott_edem_email`) in the `IPTV & OTT` tab.
   - `includes/class-db.php`, `includes/class-subscribers.php`, `includes/class-export.php`, `ru-tv-subscribers.php`: Added `ott_edem_key` and `ott_edem_email` DB columns, `admin_init` auto-migration (`rutv_maybe_upgrade_db`), AJAX save handling, search filtering, CSV export, and bumped version to `1.2.1`.
 - **Verification:** `php -l` passed on all modified PHP files; `wp db query "SHOW COLUMNS FROM wp_rutv_subscribers LIKE 'ott_edem%';"` confirmed both columns exist.
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.2) — OTT EDEM Key Column & Table Widths
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/dashboard.php`: Added dedicated `Ключ OTT EDEM` column (`.col-ott-key`) between `Телефон / Контакты` and `Устройства & OTT` displaying `ott_edem_key` and `ott_keys` as monospace badges; updated empty-state `colspan` from `7` to `8`.
+  - `templates/dashboard.php`: Adjusted column widths — widened `Абонент / Город` (`230px` -> `260px`) and narrowed `Оплачено до` (`170px` -> `130px`).
+  - `assets/css/admin.css`: Added `.rutv-ott-key-list`, `.rutv-ott-key-badge`, and mobile `.rutv-row .col-ott-key` styles.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.2`.
+- **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `templates/dashboard.php`; file ownership verified (`gincz:gincz`).
