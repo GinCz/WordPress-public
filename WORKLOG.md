@@ -301,3 +301,10 @@
   - `templates/subscriber-modal.php`: Removed `Stalker Portal Key / MAC` (`portal_key`) and `Логины и пароли к сервисам` (`ott_logins`) fields from Tab 2 (`IPTV & OTT`).
   - `ru-tv-subscribers.php`, `includes/class-subscribers.php`: Preserved legacy `ott_logins` and `portal_key` DB values when omitted from POST on update; added missing `ott_edem_key`, `ott_edem_email`, and `additional_info` pass-through in `rutv_ajax_save_subscriber()`; bumped plugin version to `1.2.6`.
 - **Verification:** `php -l` passed on all 4 modified PHP files; `wp eval` confirmed `expiring_stat=1 expiring_rows=1` (`id=12`, `paid_until=2027-01-26`).
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.7) — Remove `ott_balance` & Reorganize Tab 1/Tab 2
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/subscriber-modal.php`: Placed `email`, `paid_until`, and `status` into `.rutv-grid-3`; placed `city` and `address` into `.rutv-grid-2`; removed `ott_balance` and `ott_keys` from Tab 2 (keeping `ott_edem_key` left and `ott_edem_email` right).
+  - `includes/class-db.php`, `includes/class-subscribers.php`, `includes/class-export.php`, `includes/class-notifications.php`, `includes/class-migrator.php`, `templates/dashboard.php`, `templates/settings.php`, `ru-tv-subscribers.php`: Completely removed `ott_balance` from code and dropped `ott_balance` column from `wp_rutv_subscribers`; preserved legacy `ott_keys` on save; bumped plugin version to `1.2.7`.
+- **Verification:** `php -l` passed on all 13 PHP files; `SHOW COLUMNS` confirmed `has_ott_balance=NO`.
