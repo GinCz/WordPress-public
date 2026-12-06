@@ -270,3 +270,10 @@
   - `assets/css/admin.css`: Added `.rutv-ott-key-list`, `.rutv-ott-key-badge`, and mobile `.rutv-row .col-ott-key` styles.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.2`.
 - **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `templates/dashboard.php`; file ownership verified (`gincz:gincz`).
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.3) — Default Active Filter & "Все" Card
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/dashboard.php`: Changed default `status_filter` from `all` to `active` (`Оплачены / Активны`), moved `Оплачены / Активны` to 1st position in stat cards and filter pills, moved `status_filter=all` to 2nd position and renamed from `На обслуживании` to `Все`.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.3`.
+- **Verification:** `php -l` passed on `templates/dashboard.php` and `ru-tv-subscribers.php`.
