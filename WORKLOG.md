@@ -293,3 +293,11 @@
   - `includes/class-db.php`, `includes/class-subscribers.php`: Added `additional_info` (`TEXT NULL`) column to schema, DB table (`ALTER TABLE`), `save_subscriber()`, and search filter.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped plugin version to `1.2.5`.
 - **Verification:** `SHOW COLUMNS` confirmed `additional_info` exists; `php -l` passed on all modified PHP files.
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.6) — Expiring 2-Month Filter & Tab 2 Cleanup
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `includes/class-subscribers.php`, `templates/dashboard.php`: Expanded `expiring` ("Скоро") filter and stat card window from `+30 days` to `+2 months` (`strtotime('+2 months', ...)`), and updated stat card label to `Заканчиваются (до 2 мес.)`.
+  - `templates/subscriber-modal.php`: Removed `Stalker Portal Key / MAC` (`portal_key`) and `Логины и пароли к сервисам` (`ott_logins`) fields from Tab 2 (`IPTV & OTT`).
+  - `ru-tv-subscribers.php`, `includes/class-subscribers.php`: Preserved legacy `ott_logins` and `portal_key` DB values when omitted from POST on update; added missing `ott_edem_key`, `ott_edem_email`, and `additional_info` pass-through in `rutv_ajax_save_subscriber()`; bumped plugin version to `1.2.6`.
+- **Verification:** `php -l` passed on all 4 modified PHP files; `wp eval` confirmed `expiring_stat=1 expiring_rows=1` (`id=12`, `paid_until=2027-01-26`).
