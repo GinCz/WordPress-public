@@ -308,3 +308,10 @@
   - `templates/subscriber-modal.php`: Placed `email`, `paid_until`, and `status` into `.rutv-grid-3`; placed `city` and `address` into `.rutv-grid-2`; removed `ott_balance` and `ott_keys` from Tab 2 (keeping `ott_edem_key` left and `ott_edem_email` right).
   - `includes/class-db.php`, `includes/class-subscribers.php`, `includes/class-export.php`, `includes/class-notifications.php`, `includes/class-migrator.php`, `templates/dashboard.php`, `templates/settings.php`, `ru-tv-subscribers.php`: Completely removed `ott_balance` from code and dropped `ott_balance` column from `wp_rutv_subscribers`; preserved legacy `ott_keys` on save; bumped plugin version to `1.2.7`.
 - **Verification:** `php -l` passed on all 13 PHP files; `SHOW COLUMNS` confirmed `has_ott_balance=NO`.
+
+## [2026-12-06] Ru-TV CRM (`ru-tv-subscribers` v1.2.8) — Payments Table Width & Modal Vertical Scroll Fix
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `assets/css/admin.css`, `templates/subscriber-modal.php`, `assets/js/admin.js`: Widened `.rutv-modal-lg` to `980px`; wrapped `#rutv-payments-table` in `.rutv-table-scroll` with `table-layout: fixed` and `width: 100%; min-width: 0;` inputs/selects; narrowed `Метод` column to `85px`; fixed modal vertical scroll by adding flex column layout + `min-height: 0` on `#edit-modal-content`, `.rutv-modal-dialog form`, and `.rutv-modal-body`.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.8` for asset cache-busting.
+- **Verification:** `php -l` and `node -c` passed with zero errors.
