@@ -340,3 +340,11 @@
   - `templates/dashboard.php`: Replaced `#` prefix in `.col-id` with status emoji (`✅` active, `🛑` stopped, `⚠️` expired), added tooltip `title` and `white-space: nowrap`, and widened `ID` header to `62px`.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.11`.
 - **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `templates/dashboard.php`; ownership set to `gincz:gincz`.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.12) — Phone Number Whitespace Normalization
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - Stripped whitespace from existing `wp_rutv_subscribers.phone` rows (`#20` `+420775190860`, `#35` `+420776888778`).
+  - `includes/class-subscribers.php`: Normalized `phone` with `preg_replace('/\s+/u', '', ...)` in `RuTV_Subscribers::save_subscriber()`.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.12`.
+- **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `includes/class-subscribers.php`; ownership set to `gincz:gincz`.
