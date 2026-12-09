@@ -315,3 +315,12 @@
   - `assets/css/admin.css`, `templates/subscriber-modal.php`, `assets/js/admin.js`: Widened `.rutv-modal-lg` to `980px`; wrapped `#rutv-payments-table` in `.rutv-table-scroll` with `table-layout: fixed` and `width: 100%; min-width: 0;` inputs/selects; narrowed `Метод` column to `85px`; fixed modal vertical scroll by adding flex column layout + `min-height: 0` on `#edit-modal-content`, `.rutv-modal-dialog form`, and `.rutv-modal-body`.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.8` for asset cache-busting.
 - **Verification:** `php -l` and `node -c` passed with zero errors.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.9) — Sortable Subscriber Columns & Default Name Sort
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `includes/class-subscribers.php`: Added `phone` to `$allowed_orders`, changed default `RuTV_Subscribers::get_all()` sorting from `paid_until ASC` to `full_name ASC`, and added `full_name ASC` secondary tie-breaker when sorting by other columns.
+  - `templates/dashboard.php`: Made `Абонент / Город` (`full_name`), `Телефон / Контакты` (`phone`), and `Оплачено до` (`paid_until`) table headers clickable with ASC/DESC toggle and active dashicon indicators; preserved `orderby`, `order`, and `s` across status filter cards and pills.
+  - `assets/css/admin.css`: Added `.rutv-sort-link` and `.rutv-sort-icon` styles for sortable table headers.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.9`.
+- **Verification:** `php -l` passed on `ru-tv-subscribers.php`, `includes/class-subscribers.php`, and `templates/dashboard.php`; `wp eval` verified sorting for default (`full_name ASC`), `phone DESC`, and `paid_until ASC` (24 active rows); ownership set to `gincz:gincz`.
