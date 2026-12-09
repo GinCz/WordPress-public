@@ -348,3 +348,11 @@
   - `includes/class-subscribers.php`: Normalized `phone` with `preg_replace('/\s+/u', '', ...)` in `RuTV_Subscribers::save_subscriber()`.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.12`.
 - **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `includes/class-subscribers.php`; ownership set to `gincz:gincz`.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.13) — EDEM Email Under OTT Key Column
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/dashboard.php`: Rendered `ott_edem_email` directly below the OTT key badges in `.col-ott-key` (also shown if key is empty).
+  - `assets/css/admin.css`: Added `.rutv-ott-edem-email` styling.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.13`.
+- **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `templates/dashboard.php`; ownership set to `gincz:gincz`.
