@@ -356,3 +356,10 @@
   - `assets/css/admin.css`: Added `.rutv-ott-edem-email` styling.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.13`.
 - **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `templates/dashboard.php`; ownership set to `gincz:gincz`.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.14) — Silent Modal Save Without Alert
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `assets/js/admin.js`: Removed `alert('✅ Карточка успешно сохранена!')` on `#rutv-subscriber-form` submit success; calls `self.closeModal()` and `window.location.reload()` directly.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.14`.
+- **Verification:** `node -c` and `php -l` passed; ownership set to `gincz:gincz`.
