@@ -363,3 +363,10 @@
   - `assets/js/admin.js`: Removed `alert('✅ Карточка успешно сохранена!')` on `#rutv-subscriber-form` submit success; calls `self.closeModal()` and `window.location.reload()` directly.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.14`.
 - **Verification:** `node -c` and `php -l` passed; ownership set to `gincz:gincz`.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.15) — Fix `closeModals()` Typo on Save
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `assets/js/admin.js`: Fixed `self.closeModal()` -> `self.closeModals()` on `#rutv-subscriber-form` submit success and added `.fail()` fallback to re-enable the submit button.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.15`.
+- **Verification:** `node -c` and `php -l` passed; ownership set to `gincz:gincz`.
