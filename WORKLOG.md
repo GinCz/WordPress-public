@@ -333,3 +333,10 @@
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.10`.
   - Also updated DB records: moved all 4 expired subscribers (`#4`, `#26`, `#36`, `#38`) to `stopped`, added payment `#445` (`3000.00 CZK`) and missing device/email/tariff fields for `#35` (Svetlana Tukhkanen).
 - **Verification:** `php -l` passed; `wp eval` confirmed `active=25` and `all=89`; ownership set to `gincz:gincz`.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.11) — Status Emoji in First ID Column
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `templates/dashboard.php`: Replaced `#` prefix in `.col-id` with status emoji (`✅` active, `🛑` stopped, `⚠️` expired), added tooltip `title` and `white-space: nowrap`, and widened `ID` header to `62px`.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.11`.
+- **Verification:** `php -l` passed on `ru-tv-subscribers.php` and `templates/dashboard.php`; ownership set to `gincz:gincz`.
