@@ -324,3 +324,12 @@
   - `assets/css/admin.css`: Added `.rutv-sort-link` and `.rutv-sort-icon` styles for sortable table headers.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.9`.
 - **Verification:** `php -l` passed on `ru-tv-subscribers.php`, `includes/class-subscribers.php`, and `templates/dashboard.php`; `wp eval` verified sorting for default (`full_name ASC`), `phone DESC`, and `paid_until ASC` (24 active rows); ownership set to `gincz:gincz`.
+
+## [2026-12-09] Ru-TV CRM (`ru-tv-subscribers` v1.2.10) — Unified "Все" Filter & Archive Button Removal
+- **Site:** `https://ru-tv.eu/` (`/var/www/gincz/data/www/ru-tv.eu/wp-content/plugins/ru-tv-subscribers`)
+- **Changes:**
+  - `includes/class-subscribers.php`: Updated `RuTV_Subscribers::get_all()` so `all` (and empty filter) returns all subscribers including `stopped` records.
+  - `templates/dashboard.php`: Removed `📁 Архив / Стоп` stat card and `📁 Архив` / `Все в базе` filter pills; updated `Все` stat card and pill to display `$stats['total']` (`89`); kept `active` as default filter.
+  - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.10`.
+  - Also updated DB records: moved all 4 expired subscribers (`#4`, `#26`, `#36`, `#38`) to `stopped`, added payment `#445` (`3000.00 CZK`) and missing device/email/tariff fields for `#35` (Svetlana Tukhkanen).
+- **Verification:** `php -l` passed; `wp eval` confirmed `active=25` and `all=89`; ownership set to `gincz:gincz`.
