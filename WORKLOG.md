@@ -8,6 +8,11 @@
 
 ---
 
+### [2026-12-15] study-italy.eu — GeoIP links in Telegram contact notifications
+- Updated the production Flatsome template `wp-content/themes/flatsome/page-contact-solodilin.php` on `RU-109`. Only WP Telegram notifications from the contact form receive emoji, labeled fields, and a separate `Открыть в GeoIP` link to IPinfo for public IPv4/IPv6 addresses. Link previews are disabled. The original email is preserved.
+- Backed up the original template to `/root/backups/study-italy-contact-20261215/page-contact-solodilin.v001.php` and deployed the validated `v002` template atomically. To roll back, restore the original template with its existing ownership and mode.
+- Verified PHP syntax and the WordPress/WP Telegram path for EN and RU submissions, public IPv4 and IPv6, private and invalid addresses, and long text. Telegram returned HTTP 200 and a `text_link` entity for a labeled test notification. IPinfo returned a browser HTML page with the test IP's city and country. Public contact-page HTTP probes from the available hosts were reset or timed out; the notification was verified through the deployed PHP template.
+
 ### [2026-12-04] TSTwist — расширение сетки видео
 - **Задача:** Увеличить видимый размер видео на странице `https://tstwist.cz/video/`, сохранив две колонки на десктопе и одну на мобильных устройствах.
 - **Изменение:** В production MU-плагине `tstwist-video-grid.php` для breakpoint от 768 px добавлены `width: calc(100% + 30px)` и `margin-left: -15px` для использования полной ширины строки Flatsome; `gap` изменён с `30px` на `50px`; колонки используют `repeat(2, minmax(0, 1fr))`. После сообщения владельца выявлено, что шорткод оборачивает iframe в `<p>` с shrink-to-fit шириной: добавлены `width: 100%` для `.video-grid p` и `.video-grid strong`, чтобы iframe занимал ширину колонки.
