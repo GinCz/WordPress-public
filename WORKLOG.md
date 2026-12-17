@@ -8,6 +8,16 @@
 
 ---
 
+### [2026-12-18 00:28] AntiCapture (`gin-local-captcha`) v2026-12__1.10 — Universal English AntiSpam & Deployment to tstwist.cz
+- **Plugin Upgrade (`gin-local-captcha` 1.0.3 -> `2026-12__1.10`):**
+  - Migrated `gin-local-captcha` into `WordPress-plugins/gin-local-captcha/` with `vladimir-ai-updater.php`, `vladimir-ai-i18n.php`, `updates.json`, `CHANGELOG.md`, `README.md`, and `zips/gin-local-captcha.zip`.
+  - Replaced all Russian UI/error strings with universal English `AntiSpam:` challenge label + math expression (`0` Cyrillic characters verified).
+  - Implemented Cloudflare-grade multi-layer defense: HMAC-SHA256 one-time JTI replay protection (`gin_lc_used_<jti>`), stealth honeypot, behavioral time-trap, inline JS browser integrity & `navigator.webdriver` headless bot check, `CF-Connecting-IP`-aware IP rate limiting (WAF-Lite), XML-RPC disablement, anonymous REST `/wp/v2/users` enumeration block, and guest comment link-flood guard.
+  - Added Admin Settings (`Settings -> AntiSpam Shield`) with live telemetry counters, appearance customizer, and toggleable checkboxes + live `Active` / `Not installed` status badges for WordPress Core (Login, Register, Lost Password, Comments), WooCommerce (Login, Register, Checkout, Lost Password), WPForms, Contact Form 7, Elementor Pro Forms, Fluent Forms, Gravity Forms, and Ninja Forms.
+- **Deployment (`tstwist.cz` on `DE-222`):**
+  - Installed and activated `gin-local-captcha` v`2026-12__1.10` on `/var/www/tstwist/data/www/tstwist.cz` with `tstwist:tstwist` ownership.
+  - Verified via WP-CLI `eval` that `gin_lc_render_fields(true)` renders `AntiSpam:` and detected active integrations (`wp_login`, `wp_register`, `wp_lostpassword`, `wp_comments`, `wpforms`).
+
 ### [2026-12-15] study-italy.eu — GeoIP links in Telegram contact notifications
 - Updated the production Flatsome template `wp-content/themes/flatsome/page-contact-solodilin.php` on `RU-109`. Only WP Telegram notifications from the contact form receive emoji, labeled fields, and a separate `Открыть в GeoIP` link to IPinfo for public IPv4/IPv6 addresses. Link previews are disabled. The original email is preserved.
 - Backed up the original template to `/root/backups/study-italy-contact-20261215/page-contact-solodilin.v001.php` and deployed the validated `v002` template atomically. To roll back, restore the original template with its existing ownership and mode.
