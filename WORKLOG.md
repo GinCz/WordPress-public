@@ -8,6 +8,15 @@
 
 ---
 
+### [2026-12-18 00:46] GIN-Gallery-Micro (`gin-gallery-micro`) v2026-12__1.00 — Created & Deployed to tstwist.cz
+- **New Plugin (`gin-gallery-micro` v`2026-12__1.00`):**
+  - Created ultra-lightweight gallery plugin in `WordPress-plugins/gin-gallery-micro/` with `vladimir-ai-updater.php`, `vladimir-ai-i18n.php`, `updates.json`, `CHANGELOG.md`, `README.md`, and `zips/gin-gallery-micro.zip`.
+  - Features `GIN Galleries` admin CPT with Media Library multi-select, reordering, and optional per-photo captions (empty by default).
+  - Frontend renders proportional uncropped thumbnail grids (`[gin_gallery id="..." columns="4"]` / `[gin_gallery ids="..."]`), hover caption overlays only when non-empty, and a native vanilla JS fullscreen lightbox with bottom caption, keyboard navigation, and touch swipe.
+- **Deployment (`tstwist.cz` on `DE-222`):**
+  - Installed and activated `gin-gallery-micro` v`2026-12__1.00` (`tstwist:tstwist`).
+  - Created gallery ID `747` ("Finalisty mistrovství světa") with attachments `742,743,744,745` and updated post `237` to `[gin_gallery id="747" columns="4"]`. Verified `CARDS=4`, `EMPTY_HOVER_CAPTIONS=0`.
+
 ### [2026-12-18 00:43] tstwist.cz — Removed NextGEN Gallery & Migrated Post 237 to Native Gallery
 - **Root Cause & Audit:** NextGEN Gallery v4.8.0 (`nextgen-gallery`) triggered Nginx `.htaccess` warnings for `/wp-content/uploads/ngg-originals/` and `*_backup` files while being used on only 1 published post (ID `237`) with 1 gallery (4 images).
 - **Backup:** Exported `wp_ngg_gallery`, `wp_ngg_pictures`, `wp_ngg_album`, `wp_posts` and copied `/wp-content/gallery/` + `/wp-content/uploads/ngg-originals/` to `/root/backups/tstwist_ngg_20261218/` on `DE-222`.
