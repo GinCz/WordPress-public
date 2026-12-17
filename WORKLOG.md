@@ -8,6 +8,11 @@
 
 ---
 
+### [2026-12-18 00:43] tstwist.cz — Removed NextGEN Gallery & Migrated Post 237 to Native Gallery
+- **Root Cause & Audit:** NextGEN Gallery v4.8.0 (`nextgen-gallery`) triggered Nginx `.htaccess` warnings for `/wp-content/uploads/ngg-originals/` and `*_backup` files while being used on only 1 published post (ID `237`) with 1 gallery (4 images).
+- **Backup:** Exported `wp_ngg_gallery`, `wp_ngg_pictures`, `wp_ngg_album`, `wp_posts` and copied `/wp-content/gallery/` + `/wp-content/uploads/ngg-originals/` to `/root/backups/tstwist_ngg_20261218/` on `DE-222`.
+- **Migration & Cleanup:** Imported the 4 images (`MCCS_Slama_Vanisova1.jpg`, `Formace_Girls1.jpg`, `Parova_formace1.jpg`, `Formace_Madonna1.jpg`) into WP Media Library (IDs `742,743,744,745`, ownership `tstwist:tstwist`), replaced `[ngg ...]` in post `237` with `[gallery ids="742,743,744,745" link="file" columns="4" size="medium"]`, deactivated and deleted `nextgen-gallery`, removed `/wp-content/gallery` and `/wp-content/uploads/ngg-originals`, and dropped `wp_ngg_*` tables.
+
 ### [2026-12-18 00:28] AntiCapture (`gin-local-captcha`) v2026-12__1.10 — Universal English AntiSpam & Deployment to tstwist.cz
 - **Plugin Upgrade (`gin-local-captcha` 1.0.3 -> `2026-12__1.10`):**
   - Migrated `gin-local-captcha` into `WordPress-plugins/gin-local-captcha/` with `vladimir-ai-updater.php`, `vladimir-ai-i18n.php`, `updates.json`, `CHANGELOG.md`, `README.md`, and `zips/gin-local-captcha.zip`.
