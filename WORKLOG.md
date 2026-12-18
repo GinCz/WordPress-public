@@ -419,3 +419,8 @@
 - **Behavior when enabled:** Inside `#vladimir-ss-tracker`, listens for clicks on `tel:` links (`phone_click` with `phone_number`, `link_url`, `page_path`) and Google Maps links (`maps_click` with `link_url`, `page_path`), forwarding them to `window.gtag` / `window.dataLayer`.
 - **Packaging:** Updated `WordPress-plugins/updates.json` to `2026-12__1.02` and rebuilt `WordPress-plugins/zips/wp-site-stats.zip`.
 - **Live Deployment (`autoservis-praha.eu` on `DE-222`):** Deployed `wp-site-stats` v2026-12__1.02, enabled `vladimir_ss_ga4_clicks_enabled = 1`, removed temporary `mu-plugins/gin-ads-conversions.php`, flushed cache, and verified live HTML.
+
+## 2026-12-18 16:34 — `wp-site-stats` v2026-12__1.03: 9-Language GA4 ↔ Google Ads Linking Guide
+
+- **UI Enhancement (`wp-site-stats.php`):** Added a 3-step GA4 ↔ Google Ads linking & conversion import guide (`phone_click`, `maps_click`) inside the Site Stats settings box in all **9 languages** (`en`, `ru`, `uk`, `cs`, `de`, `fr`, `es`, `it`, `pl`) with direct buttons to `analytics.google.com`, `ads.google.com/aw/datamanager`, and `ads.google.com/aw/conversions/all`.
+- **Packaging & Deployment:** Updated `updates.json` to `2026-12__1.03`, rebuilt `zips/wp-site-stats.zip`, and deployed via binary `scp` (UTF-8 without BOM) to `autoservis-praha.eu` on `DE-222`.

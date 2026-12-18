@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/plugins/tree/main/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.02
+ * Version:     2026-12__1.03
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -483,6 +483,84 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'es' => 'Ajustes guardados.',
                 'it' => 'Impostazioni salvate.',
                 'pl' => 'Ustawienia zapisane.',
+            ),
+            'ga4_guide_title' => array(
+                'en' => 'How to link GA4 with Google Ads (one-time setup):',
+                'ru' => 'Как один раз связать GA4 с Google Ads:',
+                'uk' => 'Як один раз звʼязати GA4 з Google Ads:',
+                'cs' => 'Jak jednorázově propojit GA4 s Google Ads:',
+                'de' => 'So verknüpfen Sie GA4 einmalig mit Google Ads:',
+                'fr' => 'Comment lier GA4 à Google Ads (une seule fois) :',
+                'es' => 'Cómo vincular GA4 con Google Ads (una sola vez):',
+                'it' => 'Come collegare GA4 a Google Ads (una tantum):',
+                'pl' => 'Jak jednorazowo połączyć GA4 z Google Ads:',
+            ),
+            'ga4_guide_step1' => array(
+                'en' => 'Open Google Analytics → Admin → Product links → Google Ads links → Link your Ads ID.',
+                'ru' => 'Откройте Google Analytics → Администратор → Связи с продуктами → Связи с Google Рекламой → Связать аккаунт Ads.',
+                'uk' => 'Відкрийте Google Analytics → Адміністратор → Звʼязки з продуктами → Звʼязки з Google Ads → Звʼязати акаунт Ads.',
+                'cs' => 'Otevřete Google Analytics → Správce → Propojení služeb → Propojení s Google Ads → Propojit účet Ads.',
+                'de' => 'Öffnen Sie Google Analytics → Verwaltung → Produktverknüpfungen → Google Ads-Verknüpfungen → Ads-Konto verknüpfen.',
+                'fr' => 'Ouvrez Google Analytics → Admin → Associations de produits → Associations Google Ads → Associer votre compte Ads.',
+                'es' => 'Abra Google Analytics → Administrar → Enlaces de productos → Enlaces de Google Ads → Vincular cuenta de Ads.',
+                'it' => 'Apri Google Analytics → Amministrazione → Collegamenti dei prodotti → Collegamenti Google Ads → Collega account Ads.',
+                'pl' => 'Otwórz Google Analytics → Administracja → Połączenia usług → Połączenia z Google Ads → Połącz konto Ads.',
+            ),
+            'ga4_guide_step2' => array(
+                'en' => 'In GA4 → Admin → Events, mark "phone_click" and "maps_click" as Key Events.',
+                'ru' => 'В GA4 → Администратор → События отметьте "phone_click" и "maps_click" как ключевые события.',
+                'uk' => 'У GA4 → Адміністратор → Події позначте "phone_click" та "maps_click" як ключові події.',
+                'cs' => 'V GA4 → Správce → Události označte "phone_click" a "maps_click" jako klíčové události.',
+                'de' => 'Markieren Sie in GA4 → Verwaltung → Ereignisse "phone_click" und "maps_click" als Schlüsselereignisse.',
+                'fr' => 'Dans GA4 → Admin → Événements, marquez "phone_click" et "maps_click" comme événements clés.',
+                'es' => 'En GA4 → Administrar → Eventos, marque "phone_click" y "maps_click" como eventos clave.',
+                'it' => 'In GA4 → Amministrazione → Eventi, contrassegna "phone_click" e "maps_click" come eventi chiave.',
+                'pl' => 'W GA4 → Administracja → Zdarzenia oznacz "phone_click" i "maps_click" jako kluczowe zdarzenia.',
+            ),
+            'ga4_guide_step3' => array(
+                'en' => 'In Google Ads → Goals → Conversions → + New conversion action → Import from GA4 (Web) as Primary.',
+                'ru' => 'В Google Ads → Цели → Конверсии → + Новое действие-конверсия → Импорт из GA4 (веб) как Основные.',
+                'uk' => 'У Google Ads → Цілі → Конверсії → + Нова дія-конверсія → Імпорт з GA4 (веб) як Основні.',
+                'cs' => 'V Google Ads → Cíle → Konverze → + Nová konverzní akce → Importovat z GA4 (Web) jako Primární.',
+                'de' => 'In Google Ads → Zielvorhaben → Conversions → + Neue Conversion-Aktion → Aus GA4 (Web) als Primär importieren.',
+                'fr' => 'Dans Google Ads → Objectifs → Conversions → + Nouvelle action → Importer depuis GA4 (Web) en Principal.',
+                'es' => 'En Google Ads → Objetivos → Conversiones → + Nueva acción → Importar de GA4 (Web) como Principal.',
+                'it' => 'In Google Ads → Obiettivi → Conversioni → + Nuova azione → Importa da GA4 (Web) come Principale.',
+                'pl' => 'W Google Ads → Cele → Konwersje → + Nowe działanie → Importuj z GA4 (Web) jako Podstawowe.',
+            ),
+            'ga4_btn_analytics' => array(
+                'en' => 'Open Google Analytics',
+                'ru' => 'Открыть Google Analytics',
+                'uk' => 'Відкрити Google Analytics',
+                'cs' => 'Otevřít Google Analytics',
+                'de' => 'Google Analytics öffnen',
+                'fr' => 'Ouvrir Google Analytics',
+                'es' => 'Abrir Google Analytics',
+                'it' => 'Apri Google Analytics',
+                'pl' => 'Otwórz Google Analytics',
+            ),
+            'ga4_btn_ads_link' => array(
+                'en' => 'Google Ads: Data Manager',
+                'ru' => 'Google Ads: Менеджер данных',
+                'uk' => 'Google Ads: Менеджер даних',
+                'cs' => 'Google Ads: Správce dat',
+                'de' => 'Google Ads: Datenmanager',
+                'fr' => 'Google Ads : Gestionnaire',
+                'es' => 'Google Ads: Gestor de datos',
+                'it' => 'Google Ads: Gestione dati',
+                'pl' => 'Google Ads: Menedżer danych',
+            ),
+            'ga4_btn_ads_conv' => array(
+                'en' => 'Google Ads: Conversions',
+                'ru' => 'Google Ads: Конверсии',
+                'uk' => 'Google Ads: Конверсії',
+                'cs' => 'Google Ads: Konverze',
+                'de' => 'Google Ads: Conversions',
+                'fr' => 'Google Ads : Conversions',
+                'es' => 'Google Ads: Conversiones',
+                'it' => 'Google Ads: Conversioni',
+                'pl' => 'Google Ads: Konwersje',
+            ),
             ),
             'reset_confirm' => array(
                 'en' => 'Are you sure you want to permanently clear all site statistics history?',
@@ -1254,6 +1332,19 @@ function vladimir_ss_render_dashboard() {
                 </div>
                 <button type="submit" class="button button-primary"><?php echo esc_html( vladimir_ss_t( 'save_settings' ) ); ?></button>
             </form>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f1; font-size: 13px; color: #3c434a;">
+                <strong><?php echo esc_html( vladimir_ss_t( 'ga4_guide_title' ) ); ?></strong>
+                <ol style="margin: 6px 0 10px 20px; line-height: 1.55;">
+                    <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step1' ) ); ?></li>
+                    <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step2' ) ); ?></li>
+                    <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step3' ) ); ?></li>
+                </ol>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener" class="button button-secondary">📊 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_analytics' ) ); ?></a>
+                    <a href="https://ads.google.com/aw/datamanager" target="_blank" rel="noopener" class="button button-secondary">🔗 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_link' ) ); ?></a>
+                    <a href="https://ads.google.com/aw/conversions/all" target="_blank" rel="noopener" class="button button-secondary">🎯 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_conv' ) ); ?></a>
+                </div>
+            </div>
         </div>
 
         <!-- MAINTENANCE & RESET -->
