@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
- * Plugin URI:  https://github.com/GinCz/plugins/tree/main/wp-site-stats
+ * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.03
+ * Version:     2026-12__1.04
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -373,6 +373,61 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'es' => 'Navegadores:',
                 'it' => 'Browser:',
                 'pl' => 'Przeglądarki:',
+            ),
+            'operating_systems' => array(
+                'en' => '💻 Operating Systems (OS)',
+                'ru' => '💻 Операционные системы (ОС)',
+                'uk' => '💻 Операційні системи (ОС)',
+                'cs' => '💻 Operační systémy (OS)',
+                'de' => '💻 Betriebssysteme (OS)',
+                'fr' => '💻 Systèmes d’exploitation (OS)',
+                'es' => '💻 Sistemas operativos (SO)',
+                'it' => '💻 Sistemi operativi (OS)',
+                'pl' => '💻 Systemy operacyjne (OS)',
+            ),
+            'os_col' => array(
+                'en' => 'OS',
+                'ru' => 'ОС',
+                'uk' => 'ОС',
+                'cs' => 'OS',
+                'de' => 'OS',
+                'fr' => 'OS',
+                'es' => 'SO',
+                'it' => 'OS',
+                'pl' => 'OS',
+            ),
+            'peak_hours' => array(
+                'en' => '🕒 Activity by Hour',
+                'ru' => '🕒 Активность по часам',
+                'uk' => '🕒 Активність по годинах',
+                'cs' => '🕒 Aktivita podle hodin',
+                'de' => '🕒 Aktivität nach Stunden',
+                'fr' => '🕒 Activité par heure',
+                'es' => '🕒 Actividad por horas',
+                'it' => '🕒 Attività per ora',
+                'pl' => '🕒 Aktywność godzinowa',
+            ),
+            'recent_visits' => array(
+                'en' => '⚡ Recent Visits',
+                'ru' => '⚡ Последние визиты',
+                'uk' => '⚡ Останні візити',
+                'cs' => '⚡ Poslední návštěvy',
+                'de' => '⚡ Letzte Besuche',
+                'fr' => '⚡ Visites récentes',
+                'es' => '⚡ Visitas recientes',
+                'it' => '⚡ Visite recenti',
+                'pl' => '⚡ Ostatnie wizyty',
+            ),
+            'time_col' => array(
+                'en' => 'Time',
+                'ru' => 'Время',
+                'uk' => 'Час',
+                'cs' => 'Čas',
+                'de' => 'Zeit',
+                'fr' => 'Heure',
+                'es' => 'Hora',
+                'it' => 'Ora',
+                'pl' => 'Czas',
             ),
             'no_data_period' => array(
                 'en' => 'No pageviews recorded for this period yet.',
@@ -1057,6 +1112,48 @@ function vladimir_ss_render_dashboard() {
         $start_date, $today
     ), ARRAY_A );
 
+    // Operating Systems
+    $top_os = $wpdb->get_results( $wpdb->prepare(
+        "SELECT os, COUNT(*) as count
+         FROM $table_name
+         WHERE hit_date >= %s AND hit_date <= %s
+         GROUP BY os
+         ORDER BY count DESC
+         LIMIT 8",
+        $start_date, $today
+    ), ARRAY_A );
+
+    // Hourly Activity (0-23)
+    $hourly_raw = $wpdb->get_results( $wpdb->prepare(
+        "SELECT FLOOR((hit_time % 86400) / 3600) as hr, COUNT(*) as views
+         FROM $table_name
+         WHERE hit_date >= %s AND hit_date <= %s
+         GROUP BY hr
+         ORDER BY hr ASC",
+        $start_date, $today
+    ), ARRAY_A );
+    $hourly_map = array_fill( 0, 24, 0 );
+    if ( is_array( $hourly_raw ) ) {
+        foreach ( $hourly_raw as $hrow ) {
+            $hr_idx = (int) $hrow['hr'];
+            if ( $hr_idx >= 0 && $hr_idx < 24 ) {
+                $hourly_map[$hr_idx] = (int) $hrow['views'];
+            }
+        }
+    }
+    $hourly_max = max( 1, max( $hourly_map ) );
+    $peak_hr = array_search( max( $hourly_map ), $hourly_map, true );
+
+    // Recent Visits
+    $recent_visits = $wpdb->get_results( $wpdb->prepare(
+        "SELECT hit_time, page_url, country, device_type
+         FROM $table_name
+         WHERE hit_date >= %s AND hit_date <= %s
+         ORDER BY hit_time DESC, id DESC
+         LIMIT 8",
+        $start_date, $today
+    ), ARRAY_A );
+
     $flag_names = array(
         'CZ' => '🇨🇿 Czech Republic (Česko)',
         'SK' => '🇸🇰 Slovakia (Slovensko)',
@@ -1196,49 +1293,51 @@ function vladimir_ss_render_dashboard() {
 
         <!-- DETAILS GRID -->
         <div class="vladimir-ss-grid">
-            <!-- Top Pages -->
+            <!-- 1. Devices & Browsers (Leftmost Square) -->
             <div class="vladimir-ss-box">
-                <h2><?php echo esc_html( vladimir_ss_t( 'top_pages' ) ); ?></h2>
-                <?php if ( empty( $top_pages ) ): ?>
-                    <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data_period' ) ); ?></p>
-                <?php else: ?>
-                    <table class="widefat striped">
-                        <thead>
-                            <tr>
-                                <th><?php echo esc_html( vladimir_ss_t( 'page' ) ); ?></th>
-                                <th style="width: 90px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'hits' ) ); ?></th>
-                                <th style="width: 90px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'uniques' ) ); ?></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ( $top_pages as $p ): ?>
-                            <tr>
-                                <td>
-                                    <a href="<?php echo esc_url( home_url( $p['page_url'] ) ); ?>" target="_blank" style="font-weight: 500;">
-                                        <?php echo esc_html( ! empty( $p['page_title'] ) ? $p['page_title'] : $p['page_url'] ); ?>
-                                    </a>
-                                    <div class="page-slug" style="font-size: 11px; color: #888;"><?php echo esc_html( $p['page_url'] ); ?></div>
-                                </td>
-                                <td style="text-align: right; font-weight: 600; color: #2271b1;"><?php echo number_format_i18n( $p['views'] ); ?></td>
-                                <td style="text-align: right; color: #00a32a;"><?php echo number_format_i18n( $p['visitors'] ); ?></td>
-                            </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                <?php endif; ?>
+                <h2><?php echo esc_html( vladimir_ss_t( 'devices_browsers' ) ); ?></h2>
+                <div style="margin-bottom: 10px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 12px; color: #646970; text-transform: uppercase;"><?php echo esc_html( vladimir_ss_t( 'devices' ) ); ?></h4>
+                    <?php if ( empty( $devices ) ): ?>
+                        <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
+                    <?php else: ?>
+                        <?php foreach ( $devices as $dev ):
+                            $icon = $dev['device_type'] === 'mobile' ? '📱 Mobile' : ( $dev['device_type'] === 'tablet' ? '📟 Tablet' : '💻 Desktop' );
+                        ?>
+                            <div class="vladimir-ss-kv-row">
+                                <span><?php echo esc_html( $icon ); ?></span>
+                                <span style="font-weight: 600;"><?php echo number_format_i18n( $dev['count'] ); ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+
+                <div>
+                    <h4 style="margin: 10px 0 6px 0; font-size: 12px; color: #646970; text-transform: uppercase;"><?php echo esc_html( vladimir_ss_t( 'browsers' ) ); ?></h4>
+                    <?php if ( empty( $browsers ) ): ?>
+                        <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
+                    <?php else: ?>
+                        <?php foreach ( $browsers as $b ): ?>
+                            <div class="vladimir-ss-kv-row">
+                                <span>🌐 <?php echo esc_html( $b['browser'] ); ?></span>
+                                <span style="font-weight: 600;"><?php echo number_format_i18n( $b['count'] ); ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
             </div>
 
-            <!-- Top Referrers -->
+            <!-- 2. Top Referrers -->
             <div class="vladimir-ss-box">
                 <h2><?php echo esc_html( vladimir_ss_t( 'referrers' ) ); ?></h2>
                 <?php if ( empty( $top_referrers ) ): ?>
                     <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_referrers' ) ); ?></p>
                 <?php else: ?>
-                    <table class="widefat striped">
+                    <table class="widefat striped vladimir-ss-compact-table">
                         <thead>
                             <tr>
                                 <th><?php echo esc_html( vladimir_ss_t( 'source' ) ); ?></th>
-                                <th style="width: 100px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'views' ) ); ?></th>
+                                <th style="width: 80px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'views' ) ); ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1253,13 +1352,13 @@ function vladimir_ss_render_dashboard() {
                 <?php endif; ?>
             </div>
 
-            <!-- Countries -->
+            <!-- 3. Countries -->
             <div class="vladimir-ss-box">
                 <h2><?php echo esc_html( vladimir_ss_t( 'geography' ) ); ?></h2>
                 <?php if ( empty( $top_countries ) ): ?>
                     <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_countries' ) ); ?></p>
                 <?php else: ?>
-                    <table class="widefat striped">
+                    <table class="widefat striped vladimir-ss-compact-table">
                         <thead>
                             <tr>
                                 <th><?php echo esc_html( vladimir_ss_t( 'country' ) ); ?></th>
@@ -1280,38 +1379,146 @@ function vladimir_ss_render_dashboard() {
                 <?php endif; ?>
             </div>
 
-            <!-- Devices & Browsers -->
+            <!-- 4. Operating Systems -->
             <div class="vladimir-ss-box">
-                <h2><?php echo esc_html( vladimir_ss_t( 'devices_browsers' ) ); ?></h2>
-                <div style="margin-bottom: 15px;">
-                    <h4 style="margin: 0 0 8px 0;"><?php echo esc_html( vladimir_ss_t( 'devices' ) ); ?></h4>
-                    <?php if ( empty( $devices ) ): ?>
-                        <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
-                    <?php else: ?>
-                        <?php foreach ( $devices as $dev ):
-                            $icon = $dev['device_type'] === 'mobile' ? '📱 Mobile' : ( $dev['device_type'] === 'tablet' ? '📟 Tablet' : '💻 Desktop' );
-                        ?>
-                            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f0f0f1;">
-                                <span><?php echo esc_html( $icon ); ?></span>
-                                <span style="font-weight: 600;"><?php echo number_format_i18n( $dev['count'] ); ?></span>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </div>
+                <h2><?php echo esc_html( vladimir_ss_t( 'operating_systems' ) ); ?></h2>
+                <?php if ( empty( $top_os ) ): ?>
+                    <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
+                <?php else:
+                    $os_icons = array(
+                        'Windows' => '🪟',
+                        'Android' => '🤖',
+                        'iOS'     => '🍎',
+                        'macOS'   => '🍏',
+                        'Linux'   => '🐧',
+                        'ChromeOS'=> '💻',
+                    );
+                ?>
+                    <table class="widefat striped vladimir-ss-compact-table">
+                        <thead>
+                            <tr>
+                                <th><?php echo esc_html( vladimir_ss_t( 'os_col' ) ); ?></th>
+                                <th style="width: 80px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'views' ) ); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ( $top_os as $o ):
+                                $os_name = ! empty( $o['os'] ) ? $o['os'] : 'Other';
+                                $os_icon = isset( $os_icons[$os_name] ) ? $os_icons[$os_name] : '🖥️';
+                            ?>
+                            <tr>
+                                <td><strong><?php echo esc_html( $os_icon . ' ' . $os_name ); ?></strong></td>
+                                <td style="text-align: right; font-weight: 600; color: #2271b1;"><?php echo number_format_i18n( $o['count'] ); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+            </div>
 
-                <div>
-                    <h4 style="margin: 15px 0 8px 0;"><?php echo esc_html( vladimir_ss_t( 'browsers' ) ); ?></h4>
-                    <?php if ( empty( $browsers ) ): ?>
-                        <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
-                    <?php else: ?>
-                        <?php foreach ( $browsers as $b ): ?>
-                            <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f0f0f1;">
-                                <span>🌐 <?php echo esc_html( $b['browser'] ); ?></span>
-                                <span style="font-weight: 600;"><?php echo number_format_i18n( $b['count'] ); ?></span>
+            <!-- 5. Top Pages (Span 2 Squares) -->
+            <div class="vladimir-ss-box vladimir-ss-span-2">
+                <h2><?php echo esc_html( vladimir_ss_t( 'top_pages' ) ); ?></h2>
+                <?php if ( empty( $top_pages ) ): ?>
+                    <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data_period' ) ); ?></p>
+                <?php else: ?>
+                    <table class="widefat striped vladimir-ss-compact-table vladimir-ss-pages-table">
+                        <thead>
+                            <tr>
+                                <th><?php echo esc_html( vladimir_ss_t( 'page' ) ); ?></th>
+                                <th style="width: 80px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'hits' ) ); ?></th>
+                                <th style="width: 80px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'uniques' ) ); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ( $top_pages as $p ): ?>
+                            <tr>
+                                <td class="vladimir-ss-page-cell">
+                                    <a href="<?php echo esc_url( home_url( $p['page_url'] ) ); ?>" target="_blank" class="vladimir-ss-page-title" title="<?php echo esc_attr( ! empty( $p['page_title'] ) ? $p['page_title'] : $p['page_url'] ); ?>">
+                                        <?php echo esc_html( ! empty( $p['page_title'] ) ? $p['page_title'] : $p['page_url'] ); ?>
+                                    </a>
+                                    <span class="vladimir-ss-page-slug"><?php echo esc_html( $p['page_url'] ); ?></span>
+                                </td>
+                                <td style="text-align: right; font-weight: 600; color: #2271b1;"><?php echo number_format_i18n( $p['views'] ); ?></td>
+                                <td style="text-align: right; color: #00a32a;"><?php echo number_format_i18n( $p['visitors'] ); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+            </div>
+
+            <!-- 6. Hourly Activity -->
+            <div class="vladimir-ss-box">
+                <h2><?php echo esc_html( vladimir_ss_t( 'peak_hours' ) ); ?></h2>
+                <?php if ( array_sum( $hourly_map ) === 0 ): ?>
+                    <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
+                <?php else:
+                    $buckets = array(
+                        array( 'label' => '🌅 06–12', 'sum' => array_sum( array_slice( $hourly_map, 6, 6 ) ) ),
+                        array( 'label' => '☀️ 12–18', 'sum' => array_sum( array_slice( $hourly_map, 12, 6 ) ) ),
+                        array( 'label' => '🌆 18–24', 'sum' => array_sum( array_slice( $hourly_map, 18, 6 ) ) ),
+                        array( 'label' => '🌙 00–06', 'sum' => array_sum( array_slice( $hourly_map, 0, 6 ) ) ),
+                    );
+                ?>
+                    <div class="vladimir-ss-hourly-bars" title="00:00 – 23:59">
+                        <?php for ( $h = 0; $h < 24; $h++ ):
+                            $val = $hourly_map[$h];
+                            $pct = round( ( $val / $hourly_max ) * 100 );
+                            $is_peak = ( $h === $peak_hr && $val > 0 );
+                        ?>
+                        <div class="vladimir-ss-hbar-col" title="<?php echo esc_attr( sprintf( '%02d:00 — %d', $h, $val ) ); ?>">
+                            <div class="vladimir-ss-hbar <?php echo $is_peak ? 'is-peak' : ''; ?>" style="height: <?php echo max( 4, $pct ); ?>%;"></div>
+                        </div>
+                        <?php endfor; ?>
+                    </div>
+                    <div class="vladimir-ss-hourly-axis">
+                        <span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <?php foreach ( $buckets as $bk ): ?>
+                            <div class="vladimir-ss-kv-row">
+                                <span><?php echo esc_html( $bk['label'] ); ?></span>
+                                <span style="font-weight: 600;"><?php echo number_format_i18n( $bk['sum'] ); ?></span>
                             </div>
                         <?php endforeach; ?>
-                    <?php endif; ?>
-                </div>
+                        <div class="vladimir-ss-kv-row" style="border-bottom: none; color: #2271b1; font-weight: 600; margin-top: 4px;">
+                            <span>🔥 Peak</span>
+                            <span><?php echo esc_html( sprintf( '%02d:00 (%d)', (int) $peak_hr, (int) $hourly_map[$peak_hr] ) ); ?></span>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <!-- 7. Recent Visits -->
+            <div class="vladimir-ss-box">
+                <h2><?php echo esc_html( vladimir_ss_t( 'recent_visits' ) ); ?></h2>
+                <?php if ( empty( $recent_visits ) ): ?>
+                    <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_data' ) ); ?></p>
+                <?php else: ?>
+                    <table class="widefat striped vladimir-ss-compact-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 52px;"><?php echo esc_html( vladimir_ss_t( 'time_col' ) ); ?></th>
+                                <th><?php echo esc_html( vladimir_ss_t( 'page' ) ); ?></th>
+                                <th style="width: 46px; text-align: right;">#</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ( $recent_visits as $rv ):
+                                $rv_time = gmdate( 'H:i', (int) $rv['hit_time'] );
+                                $rv_dev  = $rv['device_type'] === 'mobile' ? '📱' : ( $rv['device_type'] === 'tablet' ? '📟' : '💻' );
+                                $rv_cc   = ! empty( $rv['country'] ) ? $rv['country'] : 'XX';
+                            ?>
+                            <tr>
+                                <td style="color: #646970; font-size: 12px;"><?php echo esc_html( $rv_time ); ?></td>
+                                <td class="vladimir-ss-recent-url" title="<?php echo esc_attr( $rv['page_url'] ); ?>"><?php echo esc_html( $rv['page_url'] ); ?></td>
+                                <td style="text-align: right; white-space: nowrap; font-size: 12px;"><?php echo esc_html( $rv_dev . ' ' . $rv_cc ); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -1362,7 +1569,7 @@ function vladimir_ss_render_dashboard() {
     </div>
 
     <style>
-    .vladimir-ss-wrap { max-width: 1200px; margin-top: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
+    .vladimir-ss-wrap { max-width: 1440px; margin-top: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
     .vladimir-ss-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
     .vladimir-ss-header h1 { margin: 0 0 5px 0; font-size: 24px; font-weight: 700; color: #1d2327; }
     .vladimir-ss-range-nav .button { padding: 4px 14px; height: 34px; font-weight: 500; }
@@ -1371,9 +1578,25 @@ function vladimir_ss_render_dashboard() {
     .vladimir-ss-card .card-label { font-size: 13px; color: #646970; font-weight: 600; margin-bottom: 8px; }
     .vladimir-ss-card .card-val { font-size: 32px; font-weight: 700; color: #1d2327; line-height: 1.1; margin-bottom: 6px; }
     .vladimir-ss-card .card-sub { font-size: 12px; color: #8c8f94; }
-    .vladimir-ss-box { background: #fff; border: 1px solid #c3c4c7; border-radius: 8px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .vladimir-ss-box h2 { margin: 0 0 15px 0; font-size: 16px; font-weight: 600; color: #1d2327; border-bottom: 1px solid #f0f0f1; padding-bottom: 10px; }
-    .vladimir-ss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; }
+    .vladimir-ss-box { background: #fff; border: 1px solid #c3c4c7; border-radius: 8px; padding: 18px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .vladimir-ss-box h2 { margin: 0 0 12px 0; font-size: 15px; font-weight: 600; color: #1d2327; border-bottom: 1px solid #f0f0f1; padding-bottom: 10px; }
+    .vladimir-ss-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .vladimir-ss-grid .vladimir-ss-box { margin-bottom: 0; display: flex; flex-direction: column; }
+    .vladimir-ss-span-2 { grid-column: span 2; }
+    .vladimir-ss-kv-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f0f0f1; font-size: 13px; }
+    .vladimir-ss-compact-table th, .vladimir-ss-compact-table td { padding: 7px 10px; font-size: 13px; }
+    .vladimir-ss-pages-table { table-layout: fixed; width: 100%; }
+    .vladimir-ss-page-cell { overflow: hidden; }
+    .vladimir-ss-page-title { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+    .vladimir-ss-page-slug { display: block; font-size: 11px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vladimir-ss-recent-url { max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+    .vladimir-ss-hourly-bars { display: flex; align-items: flex-end; gap: 2px; height: 64px; padding: 6px 2px 0; border-bottom: 1px solid #dcdcde; }
+    .vladimir-ss-hbar-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+    .vladimir-ss-hbar { width: 100%; background: #9ec2e6; border-radius: 2px 2px 0 0; min-height: 2px; transition: background 0.15s; }
+    .vladimir-ss-hbar.is-peak { background: #2271b1; }
+    .vladimir-ss-hourly-axis { display: flex; justify-content: space-between; font-size: 10px; color: #8c8f94; margin-top: 3px; }
+    @media (max-width: 1200px) { .vladimir-ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 782px) { .vladimir-ss-grid { grid-template-columns: 1fr; } .vladimir-ss-span-2 { grid-column: span 1; } }
     .vladimir-ss-chart-container { width: 100%; overflow-x: auto; }
     .vladimir-ss-svg { width: 100%; height: auto; max-height: 250px; }
     .vladimir-ss-chart-legend { display: flex; justify-content: center; gap: 25px; margin-top: 10px; font-size: 13px; font-weight: 500; }

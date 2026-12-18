@@ -424,3 +424,12 @@
 
 - **UI Enhancement (`wp-site-stats.php`):** Added a 3-step GA4 ↔ Google Ads linking & conversion import guide (`phone_click`, `maps_click`) inside the Site Stats settings box in all **9 languages** (`en`, `ru`, `uk`, `cs`, `de`, `fr`, `es`, `it`, `pl`) with direct buttons to `analytics.google.com`, `ads.google.com/aw/datamanager`, and `ads.google.com/aw/conversions/all`.
 - **Packaging & Deployment:** Updated `updates.json` to `2026-12__1.03`, rebuilt `zips/wp-site-stats.zip`, and deployed via binary `scp` (UTF-8 without BOM) to `autoservis-praha.eu` on `DE-222`.
+
+### 2026-12-18 16:45 — `wp-site-stats` v2026-12__1.04: 4-Column Dashboard Grid & New Widgets
+- **Target:** `WordPress-plugins/wp-site-stats/wp-site-stats.php`, `WordPress-plugins/zips/wp-site-stats.zip`, `README.md`, live deploy to `https://autoservis-praha.eu/` (`DE-222`).
+- **Changes:**
+  1. Upgraded `.vladimir-ss-grid` to a responsive 4-column CSS Grid (`repeat(4, minmax(0, 1fr))`, `max-width: 1440px`, `align-items: stretch`).
+  2. **Row 1 (4 equal-height squares):** `Devices & Browsers` (leftmost), `Top Referrers`, `Geography`, and new `Operating Systems (OS)` widget.
+  3. **Row 2:** `Top Pages` (`span 2` width with single-line title/slug ellipsis), `Activity by Hour` (24h bar chart + 4 time-of-day buckets + peak hour), and `Recent Visits` (latest 8 hits).
+  4. Added 9-language i18n strings and rebuilt `zips/wp-site-stats.zip`.
+- **Verification:** `php -l` passed locally and on `DE-222`.
