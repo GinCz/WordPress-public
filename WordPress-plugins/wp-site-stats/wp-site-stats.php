@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.04
+ * Version:     2026-12__1.05
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -616,6 +616,28 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'it' => 'Google Ads: Conversioni',
                 'pl' => 'Google Ads: Konwersje',
             ),
+            'ga4_aw_id_label' => array(
+                'en' => 'Google Ads Tag ID (optional, e.g. AW-123456789):',
+                'ru' => 'ID тега Google Ads (необязательно, напр. AW-123456789):',
+                'uk' => 'ID тегу Google Ads (необовʼязково, напр. AW-123456789):',
+                'cs' => 'ID značky Google Ads (volitelné, např. AW-123456789):',
+                'de' => 'Google Ads-Tag-ID (optional, z. B. AW-123456789):',
+                'fr' => 'ID balise Google Ads (optionnel, ex. AW-123456789) :',
+                'es' => 'ID etiqueta Google Ads (opcional, ej. AW-123456789):',
+                'it' => 'ID tag Google Ads (opzionale, es. AW-123456789):',
+                'pl' => 'ID tagu Google Ads (opcjonalnie, np. AW-123456789):',
+            ),
+            'ga4_btn_google_tag' => array(
+                'en' => 'Google Tag (Find AW-ID)',
+                'ru' => 'Тег Google (Найти AW-ID)',
+                'uk' => 'Тег Google (Знайти AW-ID)',
+                'cs' => 'Značka Google (Najít AW-ID)',
+                'de' => 'Google-Tag (AW-ID finden)',
+                'fr' => 'Balise Google (Trouver AW-ID)',
+                'es' => 'Etiqueta Google (Buscar AW-ID)',
+                'it' => 'Tag Google (Trova AW-ID)',
+                'pl' => 'Tag Google (Znajdź AW-ID)',
+            ),
             'reset_confirm' => array(
                 'en' => 'Are you sure you want to permanently clear all site statistics history?',
                 'ru' => 'Вы уверены, что хотите полностью очистить всю историю статистики?',
@@ -750,6 +772,10 @@ function vladimir_ss_render_tracking_script() {
     $ajax_url = admin_url( 'admin-ajax.php?action=vladimir_ss_track' );
     $nonce    = wp_create_nonce( 'vladimir_ss_track_nonce' );
     $ga4_clicks_enabled = ( get_option( 'vladimir_ss_ga4_clicks_enabled', '0' ) === '1' );
+    $ads_aw_id          = preg_replace( '/[^A-Z0-9\-]/', '', strtoupper( (string) get_option( 'vladimir_ss_ads_aw_id', '' ) ) );
+    if ( 0 !== strpos( $ads_aw_id, 'AW-' ) ) {
+        $ads_aw_id = '';
+    }
     ?>
     <script id="vladimir-ss-tracker">
     (function(){
@@ -777,6 +803,14 @@ function vladimir_ss_render_tracking_script() {
                 xhr.send(payload);
             }
 <?php if ( $ga4_clicks_enabled ) : ?>
+<?php if ( ! empty( $ads_aw_id ) ) : ?>
+            if (typeof window.gtag === 'function') {
+                window.gtag('config', '<?php echo esc_js( $ads_aw_id ); ?>');
+            } else {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push(['config', '<?php echo esc_js( $ads_aw_id ); ?>']);
+            }
+<?php endif; ?>
             document.addEventListener('click', function(e) {
                 var el = e.target && e.target.closest ? e.target.closest('a[href]') : null;
                 if (!el) return;
@@ -988,6 +1022,12 @@ function vladimir_ss_render_dashboard() {
     if ( isset( $_POST['vladimir_ss_save_settings'] ) && check_admin_referer( 'vladimir_ss_settings_nonce' ) ) {
         $ga4_clicks_val = isset( $_POST['vladimir_ss_ga4_clicks_enabled'] ) ? '1' : '0';
         update_option( 'vladimir_ss_ga4_clicks_enabled', $ga4_clicks_val, true );
+        $raw_aw = isset( $_POST['vladimir_ss_ads_aw_id'] ) ? sanitize_text_field( wp_unslash( $_POST['vladimir_ss_ads_aw_id'] ) ) : '';
+        $clean_aw = preg_replace( '/[^A-Z0-9\-]/', '', strtoupper( trim( $raw_aw ) ) );
+        if ( '' !== $clean_aw && 0 !== strpos( $clean_aw, 'AW-' ) ) {
+            $clean_aw = 'AW-' . ltrim( $clean_aw, '-' );
+        }
+        update_option( 'vladimir_ss_ads_aw_id', $clean_aw, true );
         echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( vladimir_ss_t( 'settings_saved' ) ) . '</p></div>';
     }
 
@@ -1523,18 +1563,25 @@ function vladimir_ss_render_dashboard() {
         </div>
 
         <!-- GOOGLE ADS / GA4 CONVERSION SETTINGS -->
-        <?php $ga4_clicks_enabled = ( get_option( 'vladimir_ss_ga4_clicks_enabled', '0' ) === '1' ); ?>
+        <?php
+        $ga4_clicks_enabled = ( get_option( 'vladimir_ss_ga4_clicks_enabled', '0' ) === '1' );
+        $ads_aw_id          = (string) get_option( 'vladimir_ss_ads_aw_id', '' );
+        ?>
         <div class="vladimir-ss-box" style="margin-top: 20px;">
             <h2><?php echo esc_html( vladimir_ss_t( 'ga4_clicks_title' ) ); ?></h2>
-            <form method="post" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <form method="post" style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
                 <?php wp_nonce_field( 'vladimir_ss_settings_nonce' ); ?>
                 <input type="hidden" name="vladimir_ss_save_settings" value="1">
-                <div>
+                <div style="flex: 1; min-width: 300px;">
                     <label style="font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="checkbox" name="vladimir_ss_ga4_clicks_enabled" value="1" <?php checked( $ga4_clicks_enabled ); ?>>
                         <?php echo esc_html( vladimir_ss_t( 'ga4_clicks_label' ) ); ?>
                     </label>
-                    <p class="description" style="margin: 6px 0 0 24px;"><?php echo esc_html( vladimir_ss_t( 'ga4_clicks_desc' ) ); ?></p>
+                    <p class="description" style="margin: 6px 0 10px 24px;"><?php echo esc_html( vladimir_ss_t( 'ga4_clicks_desc' ) ); ?></p>
+                    <div style="margin-left: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <label for="vladimir_ss_ads_aw_id" style="font-size: 13px; font-weight: 500;"><?php echo esc_html( vladimir_ss_t( 'ga4_aw_id_label' ) ); ?></label>
+                        <input type="text" id="vladimir_ss_ads_aw_id" name="vladimir_ss_ads_aw_id" value="<?php echo esc_attr( $ads_aw_id ); ?>" placeholder="AW-XXXXXXXXXX" style="width: 170px;" class="regular-text">
+                    </div>
                 </div>
                 <button type="submit" class="button button-primary"><?php echo esc_html( vladimir_ss_t( 'save_settings' ) ); ?></button>
             </form>
@@ -1547,6 +1594,7 @@ function vladimir_ss_render_dashboard() {
                 </ol>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                     <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener" class="button button-secondary">📊 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_analytics' ) ); ?></a>
+                    <a href="https://ads.google.com/aw/tag" target="_blank" rel="noopener" class="button button-secondary">🏷️ <?php echo esc_html( vladimir_ss_t( 'ga4_btn_google_tag' ) ); ?></a>
                     <a href="https://ads.google.com/aw/datamanager" target="_blank" rel="noopener" class="button button-secondary">🔗 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_link' ) ); ?></a>
                     <a href="https://ads.google.com/aw/conversions/all" target="_blank" rel="noopener" class="button button-secondary">🎯 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_conv' ) ); ?></a>
                 </div>
