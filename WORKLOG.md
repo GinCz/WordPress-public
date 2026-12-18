@@ -454,3 +454,8 @@
   - Added `vladimir_ss_aggregate_referrers()`: fetches top 50 raw referrers, groups & sums views by formatted display domain, preserves original domains in the `title` hover tooltip, and slices top 10.
   - Updated both the **Traffic Sources (Referrers)** table and **Top Source** KPI card to use formatted domains + `title` tooltip + `table-layout: fixed` / `text-overflow: ellipsis` CSS guard (`.vladimir-ss-referrers-table`, `.vladimir-ss-ref-cell`).
 - **Packaging & Deployment:** Bumped `updates.json` and plugin header to `2026-12__1.07`, rebuilt `zips/wp-site-stats.zip`, deployed via `scp` to `autoservis-praha.eu` (`DE-222`), and verified `php -l` + CLI domain test cases.
+
+## 2026-12-18 17:38 — `wp-site-stats` v2026-12__1.08: Simplified 4-Step Guide & Working AW-ID / Site Kit Links
+
+- **UX Simplification (`wp-site-stats.php`):** Replaced the 404 `/aw/tag` button with working direct links (`Google Site Kit` inside WP Admin, `ads.google.com/aw/datamanager` with `(AW-ID)` hint, `analytics.google.com`, `ads.google.com/aw/conversions/all`) and rewrote the 9-language guide into 4 crystal-clear numbered steps showing exactly where to copy `AW-XXXXXXXXXX`.
+- **Packaging & Deployment:** Bumped `updates.json` to `2026-12__1.08`, rebuilt `zips/wp-site-stats.zip` (preserving `1.07` referrer domain masking), deployed via binary `scp` (UTF-8) to `autoservis-praha.eu` (`DE-222`), and verified `php -l` + `charset=utf-8`.

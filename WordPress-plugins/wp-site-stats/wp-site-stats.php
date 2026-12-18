@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.07
+ * Version:     2026-12__1.08
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -540,48 +540,59 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'pl' => 'Ustawienia zapisane.',
             ),
             'ga4_guide_title' => array(
-                'en' => 'How to link GA4 with Google Ads (one-time setup):',
-                'ru' => 'Как один раз связать GA4 с Google Ads:',
-                'uk' => 'Як один раз звʼязати GA4 з Google Ads:',
-                'cs' => 'Jak jednorázově propojit GA4 s Google Ads:',
-                'de' => 'So verknüpfen Sie GA4 einmalig mit Google Ads:',
-                'fr' => 'Comment lier GA4 à Google Ads (une seule fois) :',
-                'es' => 'Cómo vincular GA4 con Google Ads (una sola vez):',
-                'it' => 'Come collegare GA4 a Google Ads (una tantum):',
-                'pl' => 'Jak jednorazowo połączyć GA4 z Google Ads:',
+                'en' => 'Quick 4-step setup (for Site Kit + GA4 + Google Ads):',
+                'ru' => 'Простая пошаговая настройка (Site Kit + GA4 + Google Ads):',
+                'uk' => 'Просте покрокове налаштування (Site Kit + GA4 + Google Ads):',
+                'cs' => 'Jednoduché nastavení ve 4 krocích (Site Kit + GA4 + Google Ads):',
+                'de' => 'Einfache 4-Schritte-Einrichtung (Site Kit + GA4 + Google Ads):',
+                'fr' => 'Configuration simple en 4 étapes (Site Kit + GA4 + Google Ads) :',
+                'es' => 'Configuración rápida en 4 pasos (Site Kit + GA4 + Google Ads):',
+                'it' => 'Configurazione rapida in 4 passaggi (Site Kit + GA4 + Google Ads):',
+                'pl' => 'Prosta konfiguracja w 4 krokach (Site Kit + GA4 + Google Ads):',
+            ),
+            'ga4_guide_step0' => array(
+                'en' => 'Connect GA4 & Search Console in Google Site Kit first (button below).',
+                'ru' => 'Сначала подключите GA4 и Search Console в плагине Google Site Kit (кнопка ниже).',
+                'uk' => 'Спочатку підключіть GA4 і Search Console у плагіні Google Site Kit (кнопка нижче).',
+                'cs' => 'Nejprve propojte GA4 a Search Console v pluginu Google Site Kit (tlačítko níže).',
+                'de' => 'Verbinden Sie zuerst GA4 & Search Console im Plugin Google Site Kit (Button unten).',
+                'fr' => 'Connectez d’abord GA4 et Search Console dans Google Site Kit (bouton ci-dessous).',
+                'es' => 'Primero conecte GA4 y Search Console en Google Site Kit (botón abajo).',
+                'it' => 'Collega prima GA4 e Search Console in Google Site Kit (pulsante qui sotto).',
+                'pl' => 'Najpierw połącz GA4 i Search Console w Google Site Kit (przycisk poniżej).',
             ),
             'ga4_guide_step1' => array(
-                'en' => 'Open Google Analytics → Admin → Product links → Google Ads links → Link your Ads ID.',
-                'ru' => 'Откройте Google Analytics → Администратор → Связи с продуктами → Связи с Google Рекламой → Связать аккаунт Ads.',
-                'uk' => 'Відкрийте Google Analytics → Адміністратор → Звʼязки з продуктами → Звʼязки з Google Ads → Звʼязати акаунт Ads.',
-                'cs' => 'Otevřete Google Analytics → Správce → Propojení služeb → Propojení s Google Ads → Propojit účet Ads.',
-                'de' => 'Öffnen Sie Google Analytics → Verwaltung → Produktverknüpfungen → Google Ads-Verknüpfungen → Ads-Konto verknüpfen.',
-                'fr' => 'Ouvrez Google Analytics → Admin → Associations de produits → Associations Google Ads → Associer votre compte Ads.',
-                'es' => 'Abra Google Analytics → Administrar → Enlaces de productos → Enlaces de Google Ads → Vincular cuenta de Ads.',
-                'it' => 'Apri Google Analytics → Amministrazione → Collegamenti dei prodotti → Collegamenti Google Ads → Collega account Ads.',
-                'pl' => 'Otwórz Google Analytics → Administracja → Połączenia usług → Połączenia z Google Ads → Połącz konto Ads.',
+                'en' => 'Find AW-ID: open Google Ads → Data Manager → Google Tag → Configure → Install manually → copy "AW-XXXXXXXXXX", paste above and Save.',
+                'ru' => 'Где взять AW-ID: Google Ads → Менеджер данных → Тег Google → Настроить → Установить вручную → скопируйте "AW-XXXXXXXXXX", вставьте выше и сохраните.',
+                'uk' => 'Де взяти AW-ID: Google Ads → Менеджер даних → Тег Google → Налаштувати → Встановити вручну → скопіюйте "AW-XXXXXXXXXX", вставте вище і збережіть.',
+                'cs' => 'Kde najít AW-ID: Google Ads → Správce dat → Značka Google → Nastavit → Instalovat ručně → zkopírujte "AW-XXXXXXXXXX", vložte výše a uložte.',
+                'de' => 'AW-ID finden: Google Ads → Datenmanager → Google-Tag → Konfigurieren → Manuell installieren → "AW-XXXXXXXXXX" kopieren, oben einfügen & speichern.',
+                'fr' => 'Trouver AW-ID : Google Ads → Gestionnaire de données → Balise Google → Configurer → Installer manuellement → copier "AW-XXXXXXXXXX", coller ci-dessus.',
+                'es' => 'Buscar AW-ID: Google Ads → Gestor de datos → Etiqueta de Google → Configurar → Instalar manualmente → copie "AW-XXXXXXXXXX", pegue arriba y guarde.',
+                'it' => 'Trova AW-ID: Google Ads → Gestione dati → Tag Google → Configura → Installa manualmente → copia "AW-XXXXXXXXXX", incolla sopra e salva.',
+                'pl' => 'Znajdź AW-ID: Google Ads → Menedżer danych → Tag Google → Konfiguruj → Zainstaluj ręcznie → skopiuj "AW-XXXXXXXXXX", wklej wyżej i zapisz.',
             ),
             'ga4_guide_step2' => array(
-                'en' => 'In GA4 → Admin → Events, mark "phone_click", "whatsapp_click", "maps_click" and "contact_page_view" as Key Events.',
-                'ru' => 'В GA4 → Администратор → События отметьте "phone_click", "whatsapp_click", "maps_click" и "contact_page_view" как ключевые события.',
-                'uk' => 'У GA4 → Адміністратор → Події позначте "phone_click", "whatsapp_click", "maps_click" та "contact_page_view" як ключові події.',
-                'cs' => 'V GA4 → Správce → Události označte "phone_click", "whatsapp_click", "maps_click" a "contact_page_view" jako klíčové události.',
-                'de' => 'Markieren Sie in GA4 → Verwaltung → Ereignisse "phone_click", "whatsapp_click", "maps_click" und "contact_page_view" als Schlüsselereignisse.',
-                'fr' => 'Dans GA4 → Admin → Événements, marquez "phone_click", "whatsapp_click", "maps_click" et "contact_page_view" comme événements clés.',
-                'es' => 'En GA4 → Administrar → Eventos, marque "phone_click", "whatsapp_click", "maps_click" y "contact_page_view" como eventos clave.',
-                'it' => 'In GA4 → Amministrazione → Eventi, contrassegna "phone_click", "whatsapp_click", "maps_click" e "contact_page_view" come eventi chiave.',
-                'pl' => 'W GA4 → Administracja → Zdarzenia oznacz "phone_click", "whatsapp_click", "maps_click" i "contact_page_view" jako kluczowe zdarzenia.',
+                'en' => 'Link GA4 ↔ Google Ads (Data Manager → Link GA4) and star "phone_click", "whatsapp_click", "maps_click", "contact_page_view" in GA4 → Admin → Events → Recent events.',
+                'ru' => 'Свяжите GA4 ↔ Google Ads (Менеджер данных → Подключить GA4) и отметьте звёздочкой (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" в GA4 → Администратор → События → Recent events.',
+                'uk' => 'Звʼяжіть GA4 ↔ Google Ads (Менеджер даних → Підключити GA4) і позначте зірочкою (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" у GA4 → Адміністратор → Події → Recent events.',
+                'cs' => 'Propojte GA4 ↔ Google Ads (Správce dat → Připojit GA4) a označte hvězdičkou (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" v GA4 → Správce → Události → Recent events.',
+                'de' => 'Verknüpfen Sie GA4 ↔ Google Ads (Datenmanager → GA4 verknüpfen) und markieren Sie "phone_click", "whatsapp_click", "maps_click", "contact_page_view" in GA4 → Verwaltung → Ereignisse mit ★.',
+                'fr' => 'Liez GA4 ↔ Google Ads (Gestionnaire de données) et marquez d’une étoile (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" dans GA4 → Admin → Événements.',
+                'es' => 'Vincule GA4 ↔ Google Ads (Gestor de datos) y marque con estrella (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" en GA4 → Administrar → Eventos.',
+                'it' => 'Collega GA4 ↔ Google Ads (Gestione dati) e contrassegna con stella (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" in GA4 → Amministrazione → Eventi.',
+                'pl' => 'Połącz GA4 ↔ Google Ads (Menedżer danych) i oznacz gwiazdką (★) "phone_click", "whatsapp_click", "maps_click", "contact_page_view" w GA4 → Administracja → Zdarzenia.',
             ),
             'ga4_guide_step3' => array(
-                'en' => 'In Google Ads → Goals → Conversions → + New conversion action → Import from GA4 (Web) as Primary.',
-                'ru' => 'В Google Ads → Цели → Конверсии → + Новое действие-конверсия → Импорт из GA4 (веб) как Основные.',
-                'uk' => 'У Google Ads → Цілі → Конверсії → + Нова дія-конверсія → Імпорт з GA4 (веб) як Основні.',
-                'cs' => 'V Google Ads → Cíle → Konverze → + Nová konverzní akce → Importovat z GA4 (Web) jako Primární.',
-                'de' => 'In Google Ads → Zielvorhaben → Conversions → + Neue Conversion-Aktion → Aus GA4 (Web) als Primär importieren.',
-                'fr' => 'Dans Google Ads → Objectifs → Conversions → + Nouvelle action → Importer depuis GA4 (Web) en Principal.',
-                'es' => 'En Google Ads → Objetivos → Conversiones → + Nueva acción → Importar de GA4 (Web) como Principal.',
-                'it' => 'In Google Ads → Obiettivi → Conversioni → + Nuova azione → Importa da GA4 (Web) come Principale.',
-                'pl' => 'W Google Ads → Cele → Konwersje → + Nowe działanie → Importuj z GA4 (Web) jako Podstawowe.',
+                'en' => 'Import those 4 Key Events into Google Ads → Goals → Conversions → + New → Import → GA4 (Web) as Primary.',
+                'ru' => 'Импортируйте эти 4 события в Google Ads → Цели → Конверсии → + Новое → Импорт → GA4 (Веб) как Основные.',
+                'uk' => 'Імпортуйте ці 4 події в Google Ads → Цілі → Конверсії → + Нова → Імпорт → GA4 (Веб) як Основні.',
+                'cs' => 'Importujte tyto 4 události do Google Ads → Cíle → Konverze → + Nová → Import → GA4 (Web) jako Primární.',
+                'de' => 'Importieren Sie diese 4 Ereignisse in Google Ads → Zielvorhaben → Conversions → + Neu → Importieren → GA4 (Web) als Primär.',
+                'fr' => 'Importez ces 4 événements dans Google Ads → Objectifs → Conversions → + Nouveau → Importer → GA4 (Web) en Principal.',
+                'es' => 'Importe esos 4 eventos en Google Ads → Objetivos → Conversiones → + Nueva → Importar → GA4 (Web) como Principal.',
+                'it' => 'Importa questi 4 eventi in Google Ads → Obiettivi → Conversioni → + Nuovo → Importa → GA4 (Web) come Principale.',
+                'pl' => 'Zaimportuj te 4 zdarzenia do Google Ads → Cele → Konwersje → + Nowe → Importuj → GA4 (Web) jako Podstawowe.',
             ),
             'ga4_btn_analytics' => array(
                 'en' => 'Open Google Analytics',
@@ -1701,15 +1712,18 @@ function vladimir_ss_render_dashboard() {
             </form>
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f1; font-size: 13px; color: #3c434a;">
                 <strong><?php echo esc_html( vladimir_ss_t( 'ga4_guide_title' ) ); ?></strong>
-                <ol style="margin: 6px 0 10px 20px; line-height: 1.55;">
+                <ol style="margin: 6px 0 10px 20px; line-height: 1.6;">
+                    <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step0' ) ); ?></li>
                     <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step1' ) ); ?></li>
                     <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step2' ) ); ?></li>
                     <li><?php echo esc_html( vladimir_ss_t( 'ga4_guide_step3' ) ); ?></li>
                 </ol>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <?php if ( is_plugin_active( 'google-site-kit/google-site-kit.php' ) ) : ?>
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=googlesitekit-dashboard' ) ); ?>" class="button button-secondary">🔌 Google Site Kit</a>
+                    <?php endif; ?>
+                    <a href="https://ads.google.com/aw/datamanager" target="_blank" rel="noopener" class="button button-secondary">🔗 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_link' ) ); ?> (AW-ID)</a>
                     <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener" class="button button-secondary">📊 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_analytics' ) ); ?></a>
-                    <a href="https://ads.google.com/aw/tag" target="_blank" rel="noopener" class="button button-secondary">🏷️ <?php echo esc_html( vladimir_ss_t( 'ga4_btn_google_tag' ) ); ?></a>
-                    <a href="https://ads.google.com/aw/datamanager" target="_blank" rel="noopener" class="button button-secondary">🔗 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_link' ) ); ?></a>
                     <a href="https://ads.google.com/aw/conversions/all" target="_blank" rel="noopener" class="button button-secondary">🎯 <?php echo esc_html( vladimir_ss_t( 'ga4_btn_ads_conv' ) ); ?></a>
                 </div>
             </div>
