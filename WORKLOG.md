@@ -403,3 +403,12 @@
   - `assets/js/admin.js`: Fixed `self.closeModal()` -> `self.closeModals()` on `#rutv-subscriber-form` submit success and added `.fail()` fallback to re-enable the submit button.
   - `ru-tv-subscribers.php`, `CHANGELOG.md`: Bumped `RUTV_VERSION` to `1.2.15`.
 - **Verification:** `node -c` and `php -l` passed; ownership set to `gincz:gincz`.
+
+## [2026-12-18] AntiCapture (`gin-local-captcha` v2026-12__1.11) — Cache-Proof REST/AJAX Challenge, JS PoW & Larger Typography
+- **Repos:** `WordPress` & `WordPress-public` (`WordPress-plugins/gin-local-captcha`)
+- **Changes:**
+  - `gin-local-captcha.php`: Added `GET /wp-json/gin-lc/v1/challenge` REST route and `admin-ajax.php?action=gin_lc_challenge` fallback with `no-store` headers so cached pages and AJAX forms always get a fresh `jti` and math challenge.
+  - `gin-local-captcha.php`: Added `gin_lc_fnv1a32()` and upgraded `gin_lc_js` to `v2:<jti>:<nonce>:<webdriver>:<mask>:<ms>` requiring a 10-bit `FNV-1a` Proof-of-Work bound directly to the one-time `jti`.
+  - `gin-local-captcha.php`: Increased widget font sizes (`19px` label, `21px` equation/input, `44px` input height) with `max-width:100%` and `box-sizing:border-box` for clean fit without overflow.
+  - `CHANGELOG.md`, `README.md`, `updates.json`, `zips/gin-local-captcha.zip`: Bumped version to `2026-12__1.11` and rebuilt release ZIP for automatic WordPress suite updates.
+- **Verification:** `php -l` passed with zero syntax errors; PHP `gin_lc_fnv1a32()` and JS `fnv()` parity verified (`nonce=406`, `hash=996537344`).

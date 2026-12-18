@@ -164,7 +164,7 @@
             "tested": "6.8"
         },
         "gin-local-captcha": {
-            "version": "2026-12__1.10",
+            "version": "2026-12__1.11",
             "package": "https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/gin-local-captcha.zip",
             "url": "https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/gin-local-captcha",
             "name": "AntiCapture — Zero-External AntiSpam Shield (VladiMIR+AI✅)",

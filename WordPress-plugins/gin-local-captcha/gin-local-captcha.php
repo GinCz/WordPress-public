@@ -3,7 +3,7 @@
  * Plugin Name: AntiCapture — Zero-External AntiSpam Shield (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/gin-local-captcha
  * Description: Universal zero-external-request Cloudflare-grade anti-spam & bot protection (HMAC-SHA256 one-time math challenge, honeypot, time-trap, JS browser integrity, IP rate limiting, XML-RPC/REST hardening) for WordPress, WooCommerce, WPForms, CF7, Elementor, Fluent Forms, Gravity Forms, and Ninja Forms.
- * Version:     2026-12__1.10
+ * Version:     2026-12__1.11
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -25,7 +25,7 @@ if ( file_exists( __DIR__ . '/vladimir-ai-i18n.php' ) ) {
 	require_once __DIR__ . '/vladimir-ai-i18n.php';
 }
 
-define( 'GIN_LC_VERSION', '2026-12__1.10' );
+define( 'GIN_LC_VERSION', '2026-12__1.11' );
 define( 'GIN_LC_OPTION', 'gin_lc_settings' );
 define( 'GIN_LC_STATS_OPTION', 'gin_lc_stats' );
 
@@ -214,6 +214,19 @@ function gin_lc_record_failure( $ip_hash, $s ) {
 }
 
 /**
+ * Compute unsigned 32-bit FNV-1a hash (matches client-side JS PoW).
+ */
+function gin_lc_fnv1a32( $str ) {
+	$h   = 0x811c9dc5;
+	$len = strlen( $str );
+	for ( $i = 0; $i < $len; $i++ ) {
+		$h ^= ord( $str[ $i ] );
+		$h  = ( $h * 0x01000193 ) & 0xffffffff;
+	}
+	return $h;
+}
+
+/**
  * Generate a signed math challenge + unique one-time JTI token.
  */
 function gin_lc_generate_challenge() {
@@ -226,8 +239,31 @@ function gin_lc_generate_challenge() {
 	return array(
 		'expr'  => sprintf( '%d + %d =', $a, $b ),
 		'token' => base64_encode( $ts . '|' . $jti . '|' . $sig ),
+		'jti'   => $jti,
 	);
 }
+
+/**
+ * REST API & AJAX endpoints for cache-proof fresh challenge delivery.
+ */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'gin-lc/v1', '/challenge', array(
+		'methods'             => 'GET',
+		'callback'            => function () {
+			$res = new WP_REST_Response( gin_lc_generate_challenge(), 200 );
+			$res->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+			return $res;
+		},
+		'permission_callback' => '__return_true',
+	) );
+} );
+
+function gin_lc_ajax_challenge() {
+	nocache_headers();
+	wp_send_json_success( gin_lc_generate_challenge() );
+}
+add_action( 'wp_ajax_nopriv_gin_lc_challenge', 'gin_lc_ajax_challenge' );
+add_action( 'wp_ajax_gin_lc_challenge', 'gin_lc_ajax_challenge' );
 
 /**
  * Verify submitted honeypot, rate-limit, JS browser integrity, timing, one-time token, and math answer.
@@ -260,10 +296,27 @@ function gin_lc_verify_submission() {
 		return $request_verified;
 	}
 
-	// 3. JS Browser Integrity & Headless WebDriver check
+	// 3. JS Browser Integrity, Proof-of-Work & Headless WebDriver check
+	$js_jti_verified = '';
 	if ( ! empty( $s['js_check'] ) ) {
 		$js_val = isset( $_POST['gin_lc_js'] ) ? sanitize_text_field( wp_unslash( $_POST['gin_lc_js'] ) ) : '';
-		if ( strpos( $js_val, 'ok:' ) !== 0 || substr( $js_val, -2 ) === ':1' ) {
+		$js_ok  = false;
+		if ( strpos( $js_val, 'v2:' ) === 0 ) {
+			$parts = explode( ':', $js_val );
+			if ( count( $parts ) >= 5 ) {
+				$js_jti   = preg_replace( '/[^a-zA-Z0-9]/', '', $parts[1] );
+				$js_nonce = (int) $parts[2];
+				$js_wd    = $parts[3];
+				if ( $js_jti !== '' && $js_nonce >= 0 && $js_wd === '0' ) {
+					$pow_hash = gin_lc_fnv1a32( $js_jti . '|' . $js_nonce );
+					if ( ( $pow_hash & 0x3FF ) === 0 ) {
+						$js_ok           = true;
+						$js_jti_verified = $js_jti;
+					}
+				}
+			}
+		}
+		if ( ! $js_ok ) {
 			gin_lc_record_failure( $ip_hash, $s );
 			gin_lc_bump_stat( 'blocked_js' );
 			$request_verified = new WP_Error( 'gin_lc_js', 'AntiSpam browser check failed. Please enable JavaScript and try again.' );
@@ -293,6 +346,13 @@ function gin_lc_verify_submission() {
 	list( $ts, $jti, $sig ) = explode( '|', $decoded, 3 );
 	$ts  = (int) $ts;
 	$jti = preg_replace( '/[^a-zA-Z0-9]/', '', $jti );
+
+	if ( ! empty( $s['js_check'] ) && ( $js_jti_verified === '' || ! hash_equals( $jti, $js_jti_verified ) ) ) {
+		gin_lc_record_failure( $ip_hash, $s );
+		gin_lc_bump_stat( 'blocked_js' );
+		$request_verified = new WP_Error( 'gin_lc_js', 'AntiSpam browser check mismatch. Please refresh the page and try again.' );
+		return $request_verified;
+	}
 
 	// 5. Behavioral Time-Trap
 	$elapsed = time() - $ts;
@@ -337,25 +397,27 @@ function gin_lc_render_fields( $return = false ) {
 	$ch       = gin_lc_generate_challenge();
 	$s        = gin_lc_get_settings();
 	$input_id = function_exists( 'wp_unique_id' ) ? wp_unique_id( 'gin_lc_answer_' ) : 'gin_lc_answer_' . wp_rand( 100, 9999 );
+	$rest_url = function_exists( 'rest_url' ) ? rest_url( 'gin-lc/v1/challenge' ) : '';
+	$ajax_url = function_exists( 'admin_url' ) ? admin_url( 'admin-ajax.php?action=gin_lc_challenge' ) : '';
 
 	ob_start();
 	?>
-	<div class="gin-lc-box" style="width:100%;margin:12px 0 16px;padding:12px 16px;border:1px solid <?php echo esc_attr( $s['border_color'] ); ?>;border-radius:6px;background:<?php echo esc_attr( $s['bg_color'] ); ?>;color:<?php echo esc_attr( $s['text_color'] ); ?>;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;">
+	<div class="gin-lc-box" data-jti="<?php echo esc_attr( $ch['jti'] ); ?>" data-rest-url="<?php echo esc_url( $rest_url ); ?>" data-ajax-url="<?php echo esc_url( $ajax_url ); ?>" style="width:100%;max-width:100%;margin:14px 0 18px;padding:14px 16px;border:1px solid <?php echo esc_attr( $s['border_color'] ); ?>;border-radius:8px;background:<?php echo esc_attr( $s['bg_color'] ); ?>;color:<?php echo esc_attr( $s['text_color'] ); ?>;display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;box-sizing:border-box;">
 		<div style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden;" aria-hidden="true">
 			<label>Website URL (leave blank): <input type="text" name="gin_lc_hp" value="" tabindex="-1" autocomplete="off" /></label>
 		</div>
-		<span style="font-size:16px;font-weight:600;color:<?php echo esc_attr( $s['text_color'] ); ?>;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">
-			<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+		<span style="font-size:19px;font-weight:700;line-height:1.25;color:<?php echo esc_attr( $s['text_color'] ); ?>;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 			AntiSpam:
 		</span>
-		<label for="<?php echo esc_attr( $input_id ); ?>" style="margin:0;font-size:16px;font-weight:700;color:<?php echo esc_attr( $s['text_color'] ); ?>;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;">
-			<span><?php echo esc_html( $ch['expr'] ); ?></span>
-			<input type="number" name="gin_lc_answer" id="<?php echo esc_attr( $input_id ); ?>" required min="20" max="50" autocomplete="off" style="width:70px;height:36px;padding:4px 8px;margin:0;border:1px solid #9ca3af;border-radius:4px;background:#ffffff;font-size:16px;font-weight:700;text-align:center;color:#111827;" placeholder="?" />
+		<label for="<?php echo esc_attr( $input_id ); ?>" style="margin:0;font-size:21px;font-weight:800;line-height:1.25;color:<?php echo esc_attr( $s['text_color'] ); ?>;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;max-width:100%;flex-wrap:nowrap;">
+			<span class="gin-lc-expr" style="letter-spacing:0.5px;white-space:nowrap;"><?php echo esc_html( $ch['expr'] ); ?></span>
+			<input type="number" name="gin_lc_answer" id="<?php echo esc_attr( $input_id ); ?>" required min="20" max="50" autocomplete="off" style="width:82px;min-width:74px;max-width:100%;height:44px;padding:4px 10px;margin:0;border:1.5px solid #9ca3af;border-radius:6px;background:#ffffff;font-size:21px;font-weight:800;text-align:center;color:#111827;box-sizing:border-box;" placeholder="?" />
 		</label>
-		<input type="hidden" name="gin_lc_token" value="<?php echo esc_attr( $ch['token'] ); ?>" />
+		<input type="hidden" name="gin_lc_token" class="gin-lc-token" value="<?php echo esc_attr( $ch['token'] ); ?>" />
 		<input type="hidden" name="gin_lc_js" class="gin-lc-js" value="" />
 	</div>
-	<script>(function(){var s=document.currentScript;if(!s)return;var b=s.previousElementSibling;if(!b)return;var f=b.querySelector('.gin-lc-js');if(f){f.value='ok:'+Date.now()+':'+(navigator.webdriver?'1':'0');}})();</script>
+	<script>(function(){var s=document.currentScript;if(!s)return;var b=s.previousElementSibling;if(!b)return;var jsEl=b.querySelector('.gin-lc-js'),tokEl=b.querySelector('.gin-lc-token'),expEl=b.querySelector('.gin-lc-expr'),ansEl=b.querySelector('input[name="gin_lc_answer"]');var mask=0,t0=Date.now();function mark(bit){mask|=bit;updateJs();}if(ansEl){ansEl.addEventListener('focus',function(){mark(4);},{once:true});ansEl.addEventListener('input',function(){mark(2);},{once:true});}window.addEventListener('pointerdown',function(){mark(1);},{once:true,passive:true});window.addEventListener('keydown',function(){mark(2);},{once:true,passive:true});function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}return h>>>0;}function solvePow(jti){var n=0;while((fnv(jti+'|'+n)&0x3ff)!==0){n++;if(n>200000)break;}return n;}var curJti=b.getAttribute('data-jti')||'',curNonce=0;function updateJs(){if(!jsEl||!curJti)return;var wd=(navigator.webdriver||window._phantom||window.__nightmare||window.callPhantom)?'1':'0';jsEl.value='v2:'+curJti+':'+curNonce+':'+wd+':'+mask+':'+(Date.now()-t0);}function applyChallenge(d){if(!d||!d.jti||!d.token||!d.expr)return;curJti=d.jti;curNonce=solvePow(curJti);b.setAttribute('data-jti',curJti);if(tokEl)tokEl.value=d.token;if(expEl&&(!ansEl||ansEl.value===''))expEl.textContent=d.expr;updateJs();}curNonce=solvePow(curJti);updateJs();function refresh(){if(typeof fetch!=='function')return;var rUrl=b.getAttribute('data-rest-url'),aUrl=b.getAttribute('data-ajax-url');var sep=rUrl&&rUrl.indexOf('?')!==-1?'&':'?';if(rUrl){fetch(rUrl+sep+'_='+Date.now(),{method:'GET',cache:'no-store',credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('rest');return r.json();}).then(function(d){if(d&&d.jti)applyChallenge(d);}).catch(function(){if(!aUrl)return;var aSep=aUrl.indexOf('?')!==-1?'&':'?';fetch(aUrl+aSep+'_='+Date.now(),{method:'GET',cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json();}).then(function(res){if(res&&res.success&&res.data)applyChallenge(res.data);}).catch(function(){});});}}if(document.documentElement&&!b.closest('#wpbody-content')){refresh();var frm=b.closest('form');if(frm){frm.addEventListener('submit',function(){setTimeout(function(){if(document.body.contains(b)){if(ansEl)ansEl.value='';refresh();}},1800);});}}})();</script>
 	<?php
 	$html = ob_get_clean();
 	if ( $return ) {
