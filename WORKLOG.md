@@ -438,3 +438,10 @@
 
 - **Enhancement (`wp-site-stats.php`):** Added optional `vladimir_ss_ads_aw_id` input (`AW-XXXXXXXXXX`) inside the Site Stats settings box (localized in all 9 languages) plus a direct button `🏷️ Google Tag (Find AW-ID)` (`https://ads.google.com/aw/tag`). When enabled + `AW-...` set, emits `gtag('config', 'AW-...')` automatically without requiring manual Site Kit Ads setup.
 - **Packaging & Deployment:** Updated `updates.json` to `2026-12__1.05`, rebuilt `zips/wp-site-stats.zip` (preserving `1.04` 4-column grid + `1.05` Ads `AW-ID`), deployed via binary `scp` (UTF-8) to `autoservis-praha.eu` on `DE-222`, and verified `php -l` + `charset=utf-8`.
+
+## 2026-12-18 17:10 — `wp-site-stats` v2026-12__1.06: Added `whatsapp_click` & `contact_page_view` (All 3 Languages)
+
+- **Added Events:**
+  - `whatsapp_click`: tracks clicks on `whatsapp://`, `wa.me/`, `api.whatsapp.com`, `chat.whatsapp.com`, `web.whatsapp.com`.
+  - `contact_page_view`: fires automatically on `/kontakt/`, `/kontakty/`, `/contact/`, `/contacts/` (Czech, English, Russian).
+- **Updated:** 9-language labels & step-2 guide in `wp-site-stats.php`, bumped `updates.json` to `2026-12__1.06`, rebuilt `zips/wp-site-stats.zip`, deployed via binary `scp` to `autoservis-praha.eu` (`DE-222`), and verified live HTML.

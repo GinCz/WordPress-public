@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.05
+ * Version:     2026-12__1.06
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -496,15 +496,15 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'pl' => 'Kliknięcia konwersji Google Ads / GA4',
             ),
             'ga4_clicks_label' => array(
-                'en' => 'Track Phone (tel:) and Google Maps clicks as GA4 events (phone_click, maps_click)',
-                'ru' => 'Отслеживать клики по телефону (tel:) и Google Картам в GA4 (phone_click, maps_click)',
-                'uk' => 'Відстежувати кліки по телефону (tel:) і Google Картах у GA4 (phone_click, maps_click)',
-                'cs' => 'Sledovat kliknutí na telefon (tel:) a Google Mapy v GA4 (phone_click, maps_click)',
-                'de' => 'Telefon- (tel:) und Google-Maps-Klicks als GA4-Ereignisse erfassen (phone_click, maps_click)',
-                'fr' => 'Suivre les clics téléphone (tel:) et Google Maps dans GA4 (phone_click, maps_click)',
-                'es' => 'Registrar clics en teléfono (tel:) y Google Maps en GA4 (phone_click, maps_click)',
-                'it' => 'Traccia clic su telefono (tel:) e Google Maps in GA4 (phone_click, maps_click)',
-                'pl' => 'Śledź kliknięcia telefonu (tel:) i Map Google w GA4 (phone_click, maps_click)',
+                'en' => 'Track Phone, WhatsApp, Google Maps & Contacts page as GA4 events (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'ru' => 'Отслеживать телефон, WhatsApp, Google Карты и страницу контактов в GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'uk' => 'Відстежувати телефон, WhatsApp, Google Карти та сторінку контактів у GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'cs' => 'Sledovat telefon, WhatsApp, Google Mapy a stránku kontaktů v GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'de' => 'Telefon, WhatsApp, Google Maps & Kontaktseite als GA4-Ereignisse erfassen (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'fr' => 'Suivre téléphone, WhatsApp, Google Maps et page contacts dans GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'es' => 'Registrar teléfono, WhatsApp, Google Maps y página de contactos en GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'it' => 'Traccia telefono, WhatsApp, Google Maps e pagina contatti in GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
+                'pl' => 'Śledź telefon, WhatsApp, Mapy Google i stronę kontaktów w GA4 (phone_click, whatsapp_click, maps_click, contact_page_view)',
             ),
             'ga4_clicks_desc' => array(
                 'en' => 'Disabled by default. Enable only on sites running Google Ads / GA4 conversion tracking via gtag/Site Kit.',
@@ -562,15 +562,15 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'pl' => 'Otwórz Google Analytics → Administracja → Połączenia usług → Połączenia z Google Ads → Połącz konto Ads.',
             ),
             'ga4_guide_step2' => array(
-                'en' => 'In GA4 → Admin → Events, mark "phone_click" and "maps_click" as Key Events.',
-                'ru' => 'В GA4 → Администратор → События отметьте "phone_click" и "maps_click" как ключевые события.',
-                'uk' => 'У GA4 → Адміністратор → Події позначте "phone_click" та "maps_click" як ключові події.',
-                'cs' => 'V GA4 → Správce → Události označte "phone_click" a "maps_click" jako klíčové události.',
-                'de' => 'Markieren Sie in GA4 → Verwaltung → Ereignisse "phone_click" und "maps_click" als Schlüsselereignisse.',
-                'fr' => 'Dans GA4 → Admin → Événements, marquez "phone_click" et "maps_click" comme événements clés.',
-                'es' => 'En GA4 → Administrar → Eventos, marque "phone_click" y "maps_click" como eventos clave.',
-                'it' => 'In GA4 → Amministrazione → Eventi, contrassegna "phone_click" e "maps_click" come eventi chiave.',
-                'pl' => 'W GA4 → Administracja → Zdarzenia oznacz "phone_click" i "maps_click" jako kluczowe zdarzenia.',
+                'en' => 'In GA4 → Admin → Events, mark "phone_click", "whatsapp_click", "maps_click" and "contact_page_view" as Key Events.',
+                'ru' => 'В GA4 → Администратор → События отметьте "phone_click", "whatsapp_click", "maps_click" и "contact_page_view" как ключевые события.',
+                'uk' => 'У GA4 → Адміністратор → Події позначте "phone_click", "whatsapp_click", "maps_click" та "contact_page_view" як ключові події.',
+                'cs' => 'V GA4 → Správce → Události označte "phone_click", "whatsapp_click", "maps_click" a "contact_page_view" jako klíčové události.',
+                'de' => 'Markieren Sie in GA4 → Verwaltung → Ereignisse "phone_click", "whatsapp_click", "maps_click" und "contact_page_view" als Schlüsselereignisse.',
+                'fr' => 'Dans GA4 → Admin → Événements, marquez "phone_click", "whatsapp_click", "maps_click" et "contact_page_view" comme événements clés.',
+                'es' => 'En GA4 → Administrar → Eventos, marque "phone_click", "whatsapp_click", "maps_click" y "contact_page_view" como eventos clave.',
+                'it' => 'In GA4 → Amministrazione → Eventi, contrassegna "phone_click", "whatsapp_click", "maps_click" e "contact_page_view" come eventi chiave.',
+                'pl' => 'W GA4 → Administracja → Zdarzenia oznacz "phone_click", "whatsapp_click", "maps_click" i "contact_page_view" jako kluczowe zdarzenia.',
             ),
             'ga4_guide_step3' => array(
                 'en' => 'In Google Ads → Goals → Conversions → + New conversion action → Import from GA4 (Web) as Primary.',
@@ -811,6 +811,14 @@ function vladimir_ss_render_tracking_script() {
                 window.dataLayer.push(['config', '<?php echo esc_js( $ads_aw_id ); ?>']);
             }
 <?php endif; ?>
+            if (/\/(kontakt|kontakty|contact|contacts)(\/|$)/i.test(window.location.pathname || '')) {
+                var cParams = { page_path: window.location.pathname || '/' };
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'contact_page_view', cParams);
+                } else if (Array.isArray(window.dataLayer)) {
+                    window.dataLayer.push(Object.assign({ event: 'contact_page_view' }, cParams));
+                }
+            }
             document.addEventListener('click', function(e) {
                 var el = e.target && e.target.closest ? e.target.closest('a[href]') : null;
                 if (!el) return;
@@ -823,6 +831,8 @@ function vladimir_ss_render_tracking_script() {
                 if (/^tel:/i.test(href)) {
                     ev = 'phone_click';
                     params.phone_number = href.replace(/^tel:/i, '').trim();
+                } else if (/^whatsapp:|wa\.me\/|api\.whatsapp\.com|chat\.whatsapp\.com|web\.whatsapp\.com/i.test(href)) {
+                    ev = 'whatsapp_click';
                 } else if (/maps\.google\.|google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl/i.test(href)) {
                     ev = 'maps_click';
                 }
