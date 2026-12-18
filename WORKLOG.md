@@ -412,3 +412,10 @@
   - `gin-local-captcha.php`: Increased widget font sizes (`19px` label, `21px` equation/input, `44px` input height) with `max-width:100%` and `box-sizing:border-box` for clean fit without overflow.
   - `CHANGELOG.md`, `README.md`, `updates.json`, `zips/gin-local-captcha.zip`: Bumped version to `2026-12__1.11` and rebuilt release ZIP for automatic WordPress suite updates.
 - **Verification:** `php -l` passed with zero syntax errors; PHP `gin_lc_fnv1a32()` and JS `fnv()` parity verified (`nonce=406`, `hash=996537344`).
+
+## 2026-12-18 16:28 — `wp-site-stats` v2026-12__1.02: Optional GA4 Phone & Google Maps Click Tracking
+
+- **Feature (`wp-site-stats.php`):** Added an optional toggle (`vladimir_ss_ga4_clicks_enabled`, **disabled by default**) in the Site Stats admin dashboard (`Google Ads / GA4 Conversion Clicks`).
+- **Behavior when enabled:** Inside `#vladimir-ss-tracker`, listens for clicks on `tel:` links (`phone_click` with `phone_number`, `link_url`, `page_path`) and Google Maps links (`maps_click` with `link_url`, `page_path`), forwarding them to `window.gtag` / `window.dataLayer`.
+- **Packaging:** Updated `WordPress-plugins/updates.json` to `2026-12__1.02` and rebuilt `WordPress-plugins/zips/wp-site-stats.zip`.
+- **Live Deployment (`autoservis-praha.eu` on `DE-222`):** Deployed `wp-site-stats` v2026-12__1.02, enabled `vladimir_ss_ga4_clicks_enabled = 1`, removed temporary `mu-plugins/gin-ads-conversions.php`, flushed cache, and verified live HTML.

@@ -137,7 +137,7 @@
             "tested": "6.8"
         },
         "wp-site-stats": {
-            "version": "2026-11__1.01",
+            "version": "2026-12__1.02",
             "package": "https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/wp-site-stats.zip",
             "url": "https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats",
             "name": "Site Traffic & Visitor Analytics (VladiMIR+AI✅)",

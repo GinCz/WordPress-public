@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/plugins/tree/main/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-11__1.01
+ * Version:     2026-12__1.02
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -429,6 +429,61 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'it' => '🗑️ Azzera tutte le statistiche',
                 'pl' => '🗑️ Zresetuj wszystkie statystyki',
             ),
+            'ga4_clicks_title' => array(
+                'en' => 'Google Ads / GA4 Conversion Clicks',
+                'ru' => 'Конверсии Google Ads / GA4 (клики)',
+                'uk' => 'Конверсії Google Ads / GA4 (кліки)',
+                'cs' => 'Konverze Google Ads / GA4 (kliky)',
+                'de' => 'Google Ads / GA4 Conversion-Klicks',
+                'fr' => 'Clics de conversion Google Ads / GA4',
+                'es' => 'Clics de conversión Google Ads / GA4',
+                'it' => 'Clic di conversione Google Ads / GA4',
+                'pl' => 'Kliknięcia konwersji Google Ads / GA4',
+            ),
+            'ga4_clicks_label' => array(
+                'en' => 'Track Phone (tel:) and Google Maps clicks as GA4 events (phone_click, maps_click)',
+                'ru' => 'Отслеживать клики по телефону (tel:) и Google Картам в GA4 (phone_click, maps_click)',
+                'uk' => 'Відстежувати кліки по телефону (tel:) і Google Картах у GA4 (phone_click, maps_click)',
+                'cs' => 'Sledovat kliknutí na telefon (tel:) a Google Mapy v GA4 (phone_click, maps_click)',
+                'de' => 'Telefon- (tel:) und Google-Maps-Klicks als GA4-Ereignisse erfassen (phone_click, maps_click)',
+                'fr' => 'Suivre les clics téléphone (tel:) et Google Maps dans GA4 (phone_click, maps_click)',
+                'es' => 'Registrar clics en teléfono (tel:) y Google Maps en GA4 (phone_click, maps_click)',
+                'it' => 'Traccia clic su telefono (tel:) e Google Maps in GA4 (phone_click, maps_click)',
+                'pl' => 'Śledź kliknięcia telefonu (tel:) i Map Google w GA4 (phone_click, maps_click)',
+            ),
+            'ga4_clicks_desc' => array(
+                'en' => 'Disabled by default. Enable only on sites running Google Ads / GA4 conversion tracking via gtag/Site Kit.',
+                'ru' => 'По умолчанию выключено. Включайте только на сайтах с активной рекламой Google Ads / GA4.',
+                'uk' => 'За замовчуванням вимкнено. Вмикайте лише на сайтах з активною рекламою Google Ads / GA4.',
+                'cs' => 'Ve výchozím nastavení vypnuto. Zapínejte pouze na webech s aktivní reklamou Google Ads / GA4.',
+                'de' => 'Standardmäßig deaktiviert. Nur auf Websites mit aktivem Google Ads / GA4 Tracking aktivieren.',
+                'fr' => 'Désactivé par défaut. Activer uniquement sur les sites utilisant Google Ads / GA4.',
+                'es' => 'Desactivado por defecto. Activar solo en sitios con Google Ads / GA4 activo.',
+                'it' => 'Disattivato per impostazione predefinita. Attiva solo sui siti con Google Ads / GA4.',
+                'pl' => 'Domyślnie wyłączone. Włącz tylko na stronach z aktywnym Google Ads / GA4.',
+            ),
+            'save_settings' => array(
+                'en' => 'Save Settings',
+                'ru' => 'Сохранить настройки',
+                'uk' => 'Зберегти налаштування',
+                'cs' => 'Uložit nastavení',
+                'de' => 'Einstellungen speichern',
+                'fr' => 'Enregistrer',
+                'es' => 'Guardar ajustes',
+                'it' => 'Salva impostazioni',
+                'pl' => 'Zapisz ustawienia',
+            ),
+            'settings_saved' => array(
+                'en' => 'Settings saved.',
+                'ru' => 'Настройки сохранены.',
+                'uk' => 'Налаштування збережено.',
+                'cs' => 'Nastavení uloženo.',
+                'de' => 'Einstellungen gespeichert.',
+                'fr' => 'Paramètres enregistrés.',
+                'es' => 'Ajustes guardados.',
+                'it' => 'Impostazioni salvate.',
+                'pl' => 'Ustawienia zapisane.',
+            ),
             'reset_confirm' => array(
                 'en' => 'Are you sure you want to permanently clear all site statistics history?',
                 'ru' => 'Вы уверены, что хотите полностью очистить всю историю статистики?',
@@ -562,6 +617,7 @@ function vladimir_ss_render_tracking_script() {
 
     $ajax_url = admin_url( 'admin-ajax.php?action=vladimir_ss_track' );
     $nonce    = wp_create_nonce( 'vladimir_ss_track_nonce' );
+    $ga4_clicks_enabled = ( get_option( 'vladimir_ss_ga4_clicks_enabled', '0' ) === '1' );
     ?>
     <script id="vladimir-ss-tracker">
     (function(){
@@ -588,6 +644,30 @@ function vladimir_ss_render_tracking_script() {
                 xhr.setRequestHeader('Content-Type', 'application/json');
                 xhr.send(payload);
             }
+<?php if ( $ga4_clicks_enabled ) : ?>
+            document.addEventListener('click', function(e) {
+                var el = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!el) return;
+                var href = el.getAttribute('href') || '';
+                var ev = null;
+                var params = {
+                    link_url: href,
+                    page_path: window.location.pathname || '/'
+                };
+                if (/^tel:/i.test(href)) {
+                    ev = 'phone_click';
+                    params.phone_number = href.replace(/^tel:/i, '').trim();
+                } else if (/maps\.google\.|google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl/i.test(href)) {
+                    ev = 'maps_click';
+                }
+                if (!ev) return;
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', ev, params);
+                } else if (Array.isArray(window.dataLayer)) {
+                    window.dataLayer.push(Object.assign({ event: ev }, params));
+                }
+            }, true);
+<?php endif; ?>
         } catch(e) {}
     })();
     </script>
@@ -771,6 +851,13 @@ function vladimir_ss_render_dashboard() {
 
     global $wpdb;
     $table_name = $wpdb->prefix . 'site_stats';
+
+    // Handle settings save if requested
+    if ( isset( $_POST['vladimir_ss_save_settings'] ) && check_admin_referer( 'vladimir_ss_settings_nonce' ) ) {
+        $ga4_clicks_val = isset( $_POST['vladimir_ss_ga4_clicks_enabled'] ) ? '1' : '0';
+        update_option( 'vladimir_ss_ga4_clicks_enabled', $ga4_clicks_val, true );
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( vladimir_ss_t( 'settings_saved' ) ) . '</p></div>';
+    }
 
     // Handle stats reset if requested
     if ( isset( $_POST['vladimir_ss_reset_action'] ) && check_admin_referer( 'vladimir_ss_reset_nonce' ) ) {
@@ -1149,6 +1236,24 @@ function vladimir_ss_render_dashboard() {
                     <?php endif; ?>
                 </div>
             </div>
+        </div>
+
+        <!-- GOOGLE ADS / GA4 CONVERSION SETTINGS -->
+        <?php $ga4_clicks_enabled = ( get_option( 'vladimir_ss_ga4_clicks_enabled', '0' ) === '1' ); ?>
+        <div class="vladimir-ss-box" style="margin-top: 20px;">
+            <h2><?php echo esc_html( vladimir_ss_t( 'ga4_clicks_title' ) ); ?></h2>
+            <form method="post" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <?php wp_nonce_field( 'vladimir_ss_settings_nonce' ); ?>
+                <input type="hidden" name="vladimir_ss_save_settings" value="1">
+                <div>
+                    <label style="font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" name="vladimir_ss_ga4_clicks_enabled" value="1" <?php checked( $ga4_clicks_enabled ); ?>>
+                        <?php echo esc_html( vladimir_ss_t( 'ga4_clicks_label' ) ); ?>
+                    </label>
+                    <p class="description" style="margin: 6px 0 0 24px;"><?php echo esc_html( vladimir_ss_t( 'ga4_clicks_desc' ) ); ?></p>
+                </div>
+                <button type="submit" class="button button-primary"><?php echo esc_html( vladimir_ss_t( 'save_settings' ) ); ?></button>
+            </form>
         </div>
 
         <!-- MAINTENANCE & RESET -->
