@@ -180,6 +180,24 @@
             "requires": "6.0",
             "requires_php": "7.4",
             "tested": "6.8"
+        },
+        "gin-cookie-consent": {
+            "version": "2026-12__1.21",
+            "package": "https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/gin-cookie-consent.zip",
+            "url": "https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/gin-cookie-consent",
+            "name": "GIN Universal Cookie Consent (RF + EU)",
+            "requires": "6.0",
+            "requires_php": "7.4",
+            "tested": "6.8"
+        },
+        "gin-reviews-pro": {
+            "version": "2026-12__1.15",
+            "package": "https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/gin-reviews-pro.zip",
+            "url": "https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/gin-reviews-pro",
+            "name": "GIN Reviews Pro",
+            "requires": "6.0",
+            "requires_php": "8.0",
+            "tested": "6.8"
         }
     }
 }
