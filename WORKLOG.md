@@ -8,6 +8,10 @@
 
 ---
 
+### [2026-12-18 01:33] GIN-Gallery-Micro (`gin-gallery-micro`) v2026-12__1.01 — Uniform Thumbnail Row Height
+- **Fix:** Image `744` (`1600x1110`) had a taller aspect ratio (`1.44:1`) than `742/743/745` (`1.60–1.76:1`), causing uneven card height in the grid. Updated `.gin-gm-card` to `aspect-ratio: 16 / 10` with `object-fit: cover` so all thumbnails in a row align identically while the fullscreen lightbox continues to display full uncropped images.
+- **Release & Deploy:** Bumped `gin-gallery-micro` to `2026-12__1.01`, rebuilt `zips/gin-gallery-micro.zip`, updated `updates.json` and `CHANGELOG.md`, and deployed to `tstwist.cz` (`DE-222`).
+
 ### [2026-12-18 00:46] GIN-Gallery-Micro (`gin-gallery-micro`) v2026-12__1.00 — Created & Deployed to tstwist.cz
 - **New Plugin (`gin-gallery-micro` v`2026-12__1.00`):**
   - Created ultra-lightweight gallery plugin in `WordPress-plugins/gin-gallery-micro/` with `vladimir-ai-updater.php`, `vladimir-ai-i18n.php`, `updates.json`, `CHANGELOG.md`, `README.md`, and `zips/gin-gallery-micro.zip`.

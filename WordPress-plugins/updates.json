@@ -173,7 +173,7 @@
             "tested": "6.8"
         },
         "gin-gallery-micro": {
-            "version": "2026-12__1.00",
+            "version": "2026-12__1.01",
             "package": "https://github.com/GinCz/WordPress-public/raw/main/WordPress-plugins/zips/gin-gallery-micro.zip",
             "url": "https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/gin-gallery-micro",
             "name": "GIN-Gallery-Micro (VladiMIR+AI✅)",

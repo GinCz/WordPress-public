@@ -3,7 +3,7 @@
  * Plugin Name: GIN-Gallery-Micro (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/gin-gallery-micro
  * Description: Ultra-lightweight, zero-bloat WordPress photo gallery with proportional thumbnails, optional hover captions, and a native fullscreen lightbox with bottom captions.
- * Version:     2026-12__1.00
+ * Version:     2026-12__1.01
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -25,7 +25,7 @@ if ( file_exists( __DIR__ . '/vladimir-ai-i18n.php' ) ) {
 	require_once __DIR__ . '/vladimir-ai-i18n.php';
 }
 
-define( 'GIN_GM_VERSION', '2026-12__1.00' );
+define( 'GIN_GM_VERSION', '2026-12__1.01' );
 define( 'GIN_GM_CPT', 'gin_gallery' );
 define( 'GIN_GM_META', '_gin_gm_items' );
 
@@ -342,6 +342,7 @@ final class GIN_Gallery_Micro {
 			.gin-gm-card {
 				position: relative;
 				display: block;
+				aspect-ratio: 16 / 10;
 				overflow: hidden;
 				border-radius: 6px;
 				background: #f3f4f6;
@@ -351,7 +352,9 @@ final class GIN_Gallery_Micro {
 			}
 			.gin-gm-card img {
 				width: 100%;
-				height: auto;
+				height: 100%;
+				object-fit: cover;
+				object-position: center;
 				display: block;
 				transition: transform 0.25s ease;
 			}
