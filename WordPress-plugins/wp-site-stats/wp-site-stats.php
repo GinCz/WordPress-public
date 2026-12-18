@@ -561,7 +561,6 @@ function vladimir_ss_t( $key, $lang = null ) {
                 'it' => 'Google Ads: Conversioni',
                 'pl' => 'Google Ads: Konwersje',
             ),
-            ),
             'reset_confirm' => array(
                 'en' => 'Are you sure you want to permanently clear all site statistics history?',
                 'ru' => 'Вы уверены, что хотите полностью очистить всю историю статистики?',
