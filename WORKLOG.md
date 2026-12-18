@@ -445,3 +445,12 @@
   - `whatsapp_click`: tracks clicks on `whatsapp://`, `wa.me/`, `api.whatsapp.com`, `chat.whatsapp.com`, `web.whatsapp.com`.
   - `contact_page_view`: fires automatically on `/kontakt/`, `/kontakty/`, `/contact/`, `/contacts/` (Czech, English, Russian).
 - **Updated:** 9-language labels & step-2 guide in `wp-site-stats.php`, bumped `updates.json` to `2026-12__1.06`, rebuilt `zips/wp-site-stats.zip`, deployed via binary `scp` to `autoservis-praha.eu` (`DE-222`), and verified live HTML.
+
+## 2026-12-18 17:31 — `wp-site-stats` v2026-12__1.07: Smart Referrer Domain Masking & Aggregation
+
+- **Problem:** Long tracking/hash sub-sub-subdomains (e.g. `a90ff51a855d6a43db0428f375798f52.safeframe.googlesyndication.com`) overflowed the Traffic Sources card in the 4-column dashboard grid.
+- **Changes (`wp-site-stats.php`):**
+  - Added `vladimir_ss_format_referrer_domain()`: preserves root domains (including 2-level public suffixes like `.co.uk`, `.com.au`, `.com.ua`, etc.), keeps at most 1 compact subdomain (`<= 16` chars, total `<= 30` chars), and masks deep sub-sub-subdomains or long hash prefixes with `*.` (e.g. `*.googlesyndication.com`, `*.news.bbc.co.uk`).
+  - Added `vladimir_ss_aggregate_referrers()`: fetches top 50 raw referrers, groups & sums views by formatted display domain, preserves original domains in the `title` hover tooltip, and slices top 10.
+  - Updated both the **Traffic Sources (Referrers)** table and **Top Source** KPI card to use formatted domains + `title` tooltip + `table-layout: fixed` / `text-overflow: ellipsis` CSS guard (`.vladimir-ss-referrers-table`, `.vladimir-ss-ref-cell`).
+- **Packaging & Deployment:** Bumped `updates.json` and plugin header to `2026-12__1.07`, rebuilt `zips/wp-site-stats.zip`, deployed via `scp` to `autoservis-praha.eu` (`DE-222`), and verified `php -l` + CLI domain test cases.

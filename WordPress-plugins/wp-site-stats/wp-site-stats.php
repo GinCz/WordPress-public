@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.06
+ * Version:     2026-12__1.07
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -1020,6 +1020,105 @@ function vladimir_ss_add_admin_menu() {
     );
 }
 
+/**
+ * Format referrer domain for compact Traffic Sources display:
+ * - Preserves root domain (including multi-part TLDs like .co.uk, .com.au).
+ * - Keeps at most 1 short subdomain (<= 16 chars, total <= 30 chars).
+ * - Masks deep sub-sub-subdomains or long hash prefixes with "*." prefix.
+ */
+function vladimir_ss_format_referrer_domain( $domain ) {
+    $domain = strtolower( trim( (string) $domain ) );
+    $domain = preg_replace( '/^www\./i', '', $domain );
+
+    if ( $domain === '' || $domain === 'direct / internal' || filter_var( $domain, FILTER_VALIDATE_IP ) ) {
+        return $domain;
+    }
+
+    $parts = explode( '.', $domain );
+    $count = count( $parts );
+    if ( $count <= 2 ) {
+        return $domain;
+    }
+
+    // Detect common 2-level public suffixes so root domain stays intact
+    $multi_tlds = array(
+        'co.uk', 'org.uk', 'ac.uk', 'gov.uk',
+        'com.au', 'net.au', 'org.au',
+        'com.br', 'com.tr', 'com.ua', 'co.jp', 'ne.jp',
+        'co.kr', 'com.cn', 'com.pl', 'com.mx', 'co.in',
+        'com.sg', 'co.za', 'co.il', 'com.es', 'com.ar',
+    );
+    $last_two = $parts[ $count - 2 ] . '.' . $parts[ $count - 1 ];
+    $root_len = ( $count >= 3 && in_array( $last_two, $multi_tlds, true ) ) ? 3 : 2;
+
+    $root_domain = implode( '.', array_slice( $parts, -$root_len ) );
+    $sub_parts   = array_slice( $parts, 0, $count - $root_len );
+
+    if ( empty( $sub_parts ) ) {
+        return $domain;
+    }
+
+    // 1 subdomain: keep if compact, otherwise mask with *.root.tld
+    if ( count( $sub_parts ) === 1 ) {
+        if ( strlen( $sub_parts[0] ) <= 16 && strlen( $domain ) <= 30 ) {
+            return $domain;
+        }
+        return '*.' . $root_domain;
+    }
+
+    // 2+ subdomains: mask deep prefix with "*." and keep nearest subdomain only if compact
+    $last_sub     = end( $sub_parts );
+    $with_one_sub = '*.' . $last_sub . '.' . $root_domain;
+    if ( strlen( $last_sub ) <= 12 && strlen( $with_one_sub ) <= 28 ) {
+        return $with_one_sub;
+    }
+
+    return '*.' . $root_domain;
+}
+
+/**
+ * Aggregate raw referrer rows by formatted display domain and sum views.
+ */
+function vladimir_ss_aggregate_referrers( $rows, $limit = 10 ) {
+    if ( empty( $rows ) || ! is_array( $rows ) ) {
+        return array();
+    }
+
+    $grouped = array();
+    foreach ( $rows as $row ) {
+        $raw   = isset( $row['referrer_domain'] ) ? (string) $row['referrer_domain'] : '';
+        $views = isset( $row['views'] ) ? (int) $row['views'] : 0;
+        if ( $raw === '' ) {
+            continue;
+        }
+
+        $display = vladimir_ss_format_referrer_domain( $raw );
+        if ( ! isset( $grouped[ $display ] ) ) {
+            $grouped[ $display ] = array(
+                'referrer_domain' => $display,
+                'views'           => 0,
+                'raw_domains'     => array(),
+            );
+        }
+        $grouped[ $display ]['views'] += $views;
+        if ( count( $grouped[ $display ]['raw_domains'] ) < 5 && ! in_array( $raw, $grouped[ $display ]['raw_domains'], true ) ) {
+            $grouped[ $display ]['raw_domains'][] = $raw;
+        }
+    }
+
+    usort( $grouped, function( $a, $b ) {
+        return $b['views'] <=> $a['views'];
+    } );
+
+    $result = array_slice( $grouped, 0, $limit );
+    foreach ( $result as &$item ) {
+        $item['raw_title'] = implode( ', ', $item['raw_domains'] );
+        unset( $item['raw_domains'] );
+    }
+
+    return $result;
+}
+
 function vladimir_ss_render_dashboard() {
     if ( ! current_user_can( 'manage_options' ) ) {
         wp_die( esc_html( vladimir_ss_t( 'access_denied' ) ) );
@@ -1120,16 +1219,17 @@ function vladimir_ss_render_dashboard() {
         $start_date, $today
     ), ARRAY_A );
 
-    // Top Referrers
-    $top_referrers = $wpdb->get_results( $wpdb->prepare(
+    // Top Referrers (fetch up to 50 raw domains, then format & aggregate)
+    $raw_referrers = $wpdb->get_results( $wpdb->prepare(
         "SELECT referrer_domain, COUNT(*) as views
          FROM $table_name
          WHERE hit_date >= %s AND hit_date <= %s AND referrer_domain != '' AND referrer_domain != 'Direct / Internal'
          GROUP BY referrer_domain
          ORDER BY views DESC
-         LIMIT 10",
+         LIMIT 50",
         $start_date, $today
     ), ARRAY_A );
+    $top_referrers = vladimir_ss_aggregate_referrers( $raw_referrers, 10 );
 
     // Top Countries
     $top_countries = $wpdb->get_results( $wpdb->prepare(
@@ -1255,8 +1355,12 @@ function vladimir_ss_render_dashboard() {
             </div>
             <div class="vladimir-ss-card">
                 <div class="card-label"><?php echo esc_html( vladimir_ss_t( 'top_source' ) ); ?></div>
-                <div class="card-val" style="font-size: 20px;">
-                    <?php echo ! empty( $top_referrers[0]['referrer_domain'] ) ? esc_html( $top_referrers[0]['referrer_domain'] ) : esc_html( vladimir_ss_t( 'direct' ) ); ?>
+                <?php
+                $top_ref_label = ! empty( $top_referrers[0]['referrer_domain'] ) ? $top_referrers[0]['referrer_domain'] : vladimir_ss_t( 'direct' );
+                $top_ref_title = ! empty( $top_referrers[0]['raw_title'] ) ? $top_referrers[0]['raw_title'] : $top_ref_label;
+                ?>
+                <div class="card-val" style="font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="<?php echo esc_attr( $top_ref_title ); ?>">
+                    <?php echo esc_html( $top_ref_label ); ?>
                 </div>
                 <div class="card-sub"><?php echo ! empty( $top_referrers[0]['views'] ) ? esc_html( $top_referrers[0]['views'] . ' ' . vladimir_ss_t( 'transitions' ) ) : '100% Direct'; ?></div>
             </div>
@@ -1383,17 +1487,17 @@ function vladimir_ss_render_dashboard() {
                 <?php if ( empty( $top_referrers ) ): ?>
                     <p class="description"><?php echo esc_html( vladimir_ss_t( 'no_referrers' ) ); ?></p>
                 <?php else: ?>
-                    <table class="widefat striped vladimir-ss-compact-table">
+                    <table class="widefat striped vladimir-ss-compact-table vladimir-ss-referrers-table">
                         <thead>
                             <tr>
                                 <th><?php echo esc_html( vladimir_ss_t( 'source' ) ); ?></th>
-                                <th style="width: 80px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'views' ) ); ?></th>
+                                <th style="width: 70px; text-align: right;"><?php echo esc_html( vladimir_ss_t( 'views' ) ); ?></th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ( $top_referrers as $r ): ?>
                             <tr>
-                                <td><strong><?php echo esc_html( $r['referrer_domain'] ); ?></strong></td>
+                                <td class="vladimir-ss-ref-cell" title="<?php echo esc_attr( ! empty( $r['raw_title'] ) ? $r['raw_title'] : $r['referrer_domain'] ); ?>"><strong><?php echo esc_html( $r['referrer_domain'] ); ?></strong></td>
                                 <td style="text-align: right; font-weight: 600; color: #2271b1;"><?php echo number_format_i18n( $r['views'] ); ?></td>
                             </tr>
                             <?php endforeach; ?>
@@ -1643,7 +1747,8 @@ function vladimir_ss_render_dashboard() {
     .vladimir-ss-span-2 { grid-column: span 2; }
     .vladimir-ss-kv-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f0f0f1; font-size: 13px; }
     .vladimir-ss-compact-table th, .vladimir-ss-compact-table td { padding: 7px 10px; font-size: 13px; }
-    .vladimir-ss-pages-table { table-layout: fixed; width: 100%; }
+    .vladimir-ss-pages-table, .vladimir-ss-referrers-table { table-layout: fixed; width: 100%; }
+    .vladimir-ss-ref-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .vladimir-ss-page-cell { overflow: hidden; }
     .vladimir-ss-page-title { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
     .vladimir-ss-page-slug { display: block; font-size: 11px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
