@@ -459,3 +459,12 @@
 
 - **UX Simplification (`wp-site-stats.php`):** Replaced the 404 `/aw/tag` button with working direct links (`Google Site Kit` inside WP Admin, `ads.google.com/aw/datamanager` with `(AW-ID)` hint, `analytics.google.com`, `ads.google.com/aw/conversions/all`) and rewrote the 9-language guide into 4 crystal-clear numbered steps showing exactly where to copy `AW-XXXXXXXXXX`.
 - **Packaging & Deployment:** Bumped `updates.json` to `2026-12__1.08`, rebuilt `zips/wp-site-stats.zip` (preserving `1.07` referrer domain masking), deployed via binary `scp` (UTF-8) to `autoservis-praha.eu` (`DE-222`), and verified `php -l` + `charset=utf-8`.
+
+## 2026-12-19 15:46 — `wp-site-stats` v2026-12__1.09: Paid `ADS` Channel Breakdown in Traffic Sources
+
+- **Feature (`wp-site-stats.php`):** Added `vladimir_ss_classify_traffic_source()` and `vladimir_ss_aggregate_traffic_sources()` to separate paid ad traffic from organic/direct inside the **Traffic Sources** box with a green **`ADS`** badge and `views (unique visitors)` count:
+  - **Google ADS:** `gclid`, `gad_source`, `wbraid`, `gbraid`, `gclsrc`, `googlesyndication.com`, `doubleclick.net`, `googleadservices.com`, `utm_source=google` + paid `utm_medium`.
+  - **Seznam ADS:** `sznclid`, `sklik.cz`, `utm_source=seznam|sklik` + paid `utm_medium`.
+  - **Yandex ADS:** `yclid`, `yabs.yandex`, `utm_source=yandex` + paid `utm_medium`.
+  - **Instagram ADS / Facebook ADS:** `fbclid` / paid `utm_medium` matched with `instagram.com` / `facebook.com` / `utm_source`.
+- **Packaging & Deployment:** Bumped `updates.json` to `2026-12__1.09`, rebuilt `zips/wp-site-stats.zip`, deployed via binary `scp` (UTF-8) to `autoservis-praha.eu` (`DE-222`), and verified `php -l` + live query output.

@@ -3,7 +3,7 @@
  * Plugin Name: Site Traffic & Visitor Analytics (VladiMIR+AI✅)
  * Plugin URI:  https://github.com/GinCz/WordPress-public/tree/main/WordPress-plugins/wp-site-stats
  * Description: Ultra-lightweight, privacy-friendly, self-hosted web analytics dashboard. Zero cookies, zero third-party tracking, zero bloat. Dedicated admin-only statistics.
- * Version:     2026-12__1.08
+ * Version:     2026-12__1.09
  * Author:      VladiMIR (GinCz) + AI
  * Author URI:  https://github.com/GinCz
  * License:     GPL-2.0-or-later
@@ -1088,6 +1088,136 @@ function vladimir_ss_format_referrer_domain( $domain ) {
 }
 
 /**
+ * Classify a hit into a paid ADS channel or organic/referral display source.
+ */
+function vladimir_ss_classify_traffic_source( $page_url, $referrer_domain ) {
+    $url = strtolower( (string) $page_url );
+    $ref = strtolower( (string) $referrer_domain );
+
+    $is_paid_utm = (bool) preg_match( '/(?:^|[?&])utm_medium=(?:cpc|ppc|paid|display|cpm)(?:&|$)/i', $url );
+    $utm_source  = '';
+    if ( preg_match( '/(?:^|[?&])utm_source=([^&#]+)/i', $url, $m ) ) {
+        $utm_source = strtolower( urldecode( $m[1] ) );
+    }
+
+    // 1. Google ADS
+    if (
+        preg_match( '/(?:^|[?&])(gclid|gad_source|wbraid|gbraid|gclsrc)=/i', $url ) ||
+        false !== strpos( $ref, 'googlesyndication.com' ) ||
+        false !== strpos( $ref, 'doubleclick.net' ) ||
+        false !== strpos( $ref, 'googleadservices.com' ) ||
+        ( $is_paid_utm && false !== strpos( $utm_source, 'google' ) )
+    ) {
+        return array( 'label' => 'Google', 'is_ads' => true );
+    }
+
+    // 2. Seznam ADS (Sklik)
+    if (
+        preg_match( '/(?:^|[?&])sznclid=/i', $url ) ||
+        false !== strpos( $ref, 'sklik.cz' ) ||
+        ( $is_paid_utm && ( false !== strpos( $utm_source, 'seznam' ) || false !== strpos( $utm_source, 'sklik' ) ) )
+    ) {
+        return array( 'label' => 'Seznam', 'is_ads' => true );
+    }
+
+    // 3. Yandex ADS
+    if (
+        preg_match( '/(?:^|[?&])yclid=/i', $url ) ||
+        false !== strpos( $ref, 'yabs.yandex' ) ||
+        ( $is_paid_utm && false !== strpos( $utm_source, 'yandex' ) )
+    ) {
+        return array( 'label' => 'Yandex', 'is_ads' => true );
+    }
+
+    // 4. Instagram ADS vs Facebook ADS
+    $has_fbclid = (bool) preg_match( '/(?:^|[?&])fbclid=/i', $url );
+    if (
+        ( false !== strpos( $ref, 'instagram.com' ) && ( $has_fbclid || $is_paid_utm ) ) ||
+        ( $is_paid_utm && ( 'instagram' === $utm_source || 'ig' === $utm_source ) )
+    ) {
+        return array( 'label' => 'Instagram', 'is_ads' => true );
+    }
+    if (
+        ( ( false !== strpos( $ref, 'facebook.com' ) || false !== strpos( $ref, 'fb.com' ) ) && ( $has_fbclid || $is_paid_utm ) ) ||
+        ( $is_paid_utm && ( false !== strpos( $utm_source, 'facebook' ) || 'fb' === $utm_source || 'meta' === $utm_source ) )
+    ) {
+        return array( 'label' => 'Facebook', 'is_ads' => true );
+    }
+    if ( $has_fbclid ) {
+        return array( 'label' => 'Facebook / IG', 'is_ads' => true );
+    }
+
+    // 5. Any other paid UTM source
+    if ( $is_paid_utm && '' !== $utm_source ) {
+        return array( 'label' => ucfirst( $utm_source ), 'is_ads' => true );
+    }
+
+    // 6. Organic / Referral
+    if ( '' === $ref || 'direct / internal' === $ref ) {
+        return null;
+    }
+
+    return array(
+        'label'  => vladimir_ss_format_referrer_domain( $referrer_domain ),
+        'is_ads' => false,
+    );
+}
+
+/**
+ * Aggregate raw hit rows into top traffic sources (including ADS channels) with unique visitors.
+ */
+function vladimir_ss_aggregate_traffic_sources( $rows, $limit = 10 ) {
+    if ( empty( $rows ) || ! is_array( $rows ) ) {
+        return array();
+    }
+
+    $grouped = array();
+    foreach ( $rows as $row ) {
+        $url  = isset( $row['page_url'] ) ? (string) $row['page_url'] : '';
+        $raw  = isset( $row['referrer_domain'] ) ? (string) $row['referrer_domain'] : '';
+        $hash = isset( $row['visitor_hash'] ) ? (string) $row['visitor_hash'] : '';
+
+        $classified = vladimir_ss_classify_traffic_source( $url, $raw );
+        if ( null === $classified ) {
+            continue;
+        }
+
+        $key = ( $classified['is_ads'] ? 'ADS:' : 'ORG:' ) . $classified['label'];
+        if ( ! isset( $grouped[ $key ] ) ) {
+            $grouped[ $key ] = array(
+                'referrer_domain' => $classified['label'] . ( $classified['is_ads'] ? ' ADS' : '' ),
+                'display_name'    => $classified['label'],
+                'is_ads'          => $classified['is_ads'],
+                'views'           => 0,
+                'visitors_map'    => array(),
+                'raw_domains'     => array(),
+            );
+        }
+        $grouped[ $key ]['views']++;
+        if ( '' !== $hash ) {
+            $grouped[ $key ]['visitors_map'][ $hash ] = true;
+        }
+        if ( '' !== $raw && count( $grouped[ $key ]['raw_domains'] ) < 5 && ! in_array( $raw, $grouped[ $key ]['raw_domains'], true ) ) {
+            $grouped[ $key ]['raw_domains'][] = $raw;
+        }
+    }
+
+    usort( $grouped, function( $a, $b ) {
+        return $b['views'] <=> $a['views'];
+    } );
+
+    $result = array_slice( $grouped, 0, $limit );
+    foreach ( $result as &$item ) {
+        $item['visitors']  = count( $item['visitors_map'] );
+        $item['raw_title'] = ! empty( $item['raw_domains'] ) ? implode( ', ', $item['raw_domains'] ) : $item['referrer_domain'];
+        unset( $item['visitors_map'] );
+    }
+    unset( $item );
+
+    return $result;
+}
+
+/**
  * Aggregate raw referrer rows by formatted display domain and sum views.
  */
 function vladimir_ss_aggregate_referrers( $rows, $limit = 10 ) {
@@ -1230,17 +1360,25 @@ function vladimir_ss_render_dashboard() {
         $start_date, $today
     ), ARRAY_A );
 
-    // Top Referrers (fetch up to 50 raw domains, then format & aggregate)
-    $raw_referrers = $wpdb->get_results( $wpdb->prepare(
-        "SELECT referrer_domain, COUNT(*) as views
+    // Top Referrers & Paid ADS Channels (Google / Seznam / Yandex / Facebook / Instagram)
+    $raw_hits_for_sources = $wpdb->get_results( $wpdb->prepare(
+        "SELECT page_url, referrer_domain, visitor_hash
          FROM $table_name
-         WHERE hit_date >= %s AND hit_date <= %s AND referrer_domain != '' AND referrer_domain != 'Direct / Internal'
-         GROUP BY referrer_domain
-         ORDER BY views DESC
-         LIMIT 50",
+         WHERE hit_date >= %s AND hit_date <= %s
+           AND (
+               (referrer_domain != '' AND referrer_domain != 'Direct / Internal')
+               OR page_url LIKE '%%gclid=%%'
+               OR page_url LIKE '%%gad_source=%%'
+               OR page_url LIKE '%%wbraid=%%'
+               OR page_url LIKE '%%gbraid=%%'
+               OR page_url LIKE '%%sznclid=%%'
+               OR page_url LIKE '%%yclid=%%'
+               OR page_url LIKE '%%fbclid=%%'
+               OR page_url LIKE '%%utm_medium=%%'
+           )",
         $start_date, $today
     ), ARRAY_A );
-    $top_referrers = vladimir_ss_aggregate_referrers( $raw_referrers, 10 );
+    $top_referrers = vladimir_ss_aggregate_traffic_sources( $raw_hits_for_sources, 10 );
 
     // Top Countries
     $top_countries = $wpdb->get_results( $wpdb->prepare(
@@ -1508,8 +1646,16 @@ function vladimir_ss_render_dashboard() {
                         <tbody>
                             <?php foreach ( $top_referrers as $r ): ?>
                             <tr>
-                                <td class="vladimir-ss-ref-cell" title="<?php echo esc_attr( ! empty( $r['raw_title'] ) ? $r['raw_title'] : $r['referrer_domain'] ); ?>"><strong><?php echo esc_html( $r['referrer_domain'] ); ?></strong></td>
-                                <td style="text-align: right; font-weight: 600; color: #2271b1;"><?php echo number_format_i18n( $r['views'] ); ?></td>
+                                <td class="vladimir-ss-ref-cell" title="<?php echo esc_attr( ! empty( $r['raw_title'] ) ? $r['raw_title'] : $r['referrer_domain'] ); ?>">
+                                    <?php if ( ! empty( $r['is_ads'] ) ): ?>
+                                        <strong><?php echo esc_html( $r['display_name'] ); ?></strong> <span class="vladimir-ss-ads-badge">ADS</span>
+                                    <?php else: ?>
+                                        <strong><?php echo esc_html( $r['referrer_domain'] ); ?></strong>
+                                    <?php endif; ?>
+                                </td>
+                                <td style="text-align: right; font-weight: 600; color: #2271b1; white-space: nowrap;" title="<?php echo ! empty( $r['visitors'] ) ? esc_attr( $r['visitors'] . ' uniq' ) : ''; ?>">
+                                    <?php echo number_format_i18n( $r['views'] ); ?><?php if ( ! empty( $r['visitors'] ) ): ?> <span style="font-weight: 400; color: #646970; font-size: 11px;">(<?php echo number_format_i18n( $r['visitors'] ); ?>)</span><?php endif; ?>
+                                </td>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -1763,6 +1909,7 @@ function vladimir_ss_render_dashboard() {
     .vladimir-ss-compact-table th, .vladimir-ss-compact-table td { padding: 7px 10px; font-size: 13px; }
     .vladimir-ss-pages-table, .vladimir-ss-referrers-table { table-layout: fixed; width: 100%; }
     .vladimir-ss-ref-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vladimir-ss-ads-badge { display: inline-block; background: #00a32a; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; vertical-align: middle; margin-left: 3px; letter-spacing: 0.3px; }
     .vladimir-ss-page-cell { overflow: hidden; }
     .vladimir-ss-page-title { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
     .vladimir-ss-page-slug { display: block; font-size: 11px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
